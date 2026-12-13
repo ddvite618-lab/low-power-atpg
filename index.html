@@ -6,6 +6,40 @@
 .read-group .books,.books tbody,.books .notes-row,.books .notes-row td{display:block;width:100%}.books thead{display:none}.books .refrow{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;padding:16px 14px 8px;border-left:1px solid #cfdee2;border-right:1px solid #cfdee2;background:white}.books tbody.done .refrow{background:#eef8f3}.books .refrow>*:nth-child(n){display:block;width:100%;padding:0;border:0;min-width:0;text-align:left}.books .refrow .checkcell{width:42px}.books .refrow .checkcell label{min-height:46px;width:42px;justify-content:center;flex-direction:column;gap:2px;font-size:11px}.books .checkcell span{display:block}.books .titlecell a{font-size:16px}.books .refrow .why,.books .refrow .how{grid-column:1 / -1}.books td strong{display:inline;font-size:13px;color:#096661;margin-right:8px}.books .notes-row td{padding:4px 13px 15px}.group-notes{padding:8px 13px 15px}.books .notes-row{margin:0}.collapsed-notes .refrow{border-bottom:1px solid #cfdee2}.read-group h2{font-size:20px}.readpad textarea{padding:12px;resize:vertical}.readingbar{gap:6px;flex-wrap:nowrap}.readingbar b,.readingbar #all-count{display:block;font-size:13px;margin:0;white-space:nowrap}.readingbar #all-count{font-size:12px}#go-reading{width:clamp(98px,35vw,200px);font-size:14px;padding:8px 4px}.readingbar button,.read-controls button{padding:7px 9px;font-size:13px}.read-controls{gap:7px}.group-links{gap:8px 13px}.group-links a{font-size:13px}.shelf{padding-top:7px}.notehead{gap:4px}.read-group .books tbody{scroll-margin-top:140px}}
 @media print{.shelf,.group-links,.read-controls,#read-save,.checktools,.readpad textarea{display:none!important}.printnote{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.read-group .books,.books tbody,.books .refrow,.books .notes-row,.books .notes-row td,.read-group .readpad{display:block;width:100%;break-inside:auto}.books .refrow>*:nth-child(n){display:block;width:100%;padding:3px;border:none}.books thead{display:none}.books .checkcell span{display:inline}.read-group .books,.notehead{font-size:10pt}.read-group .refrow{break-inside:avoid}.notehead small{font-size:8pt}.read-group .books .notes-row td{padding:4px}}
 @media screen{#page-read.collapsed-notes .books .notes-row{display:none}}
+
+/* Local, inline reading illustrations */
+.readpad .note-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:5px 0 9px}
+.note-actions .add-image{font-size:14px;display:inline-flex;gap:6px;align-items:center;padding:6px 11px;border:1px solid #98c9c1;color:#065853;background:#f1faf7;font-weight:600;line-height:1.4}
+.note-actions .add-image:hover{background:#dff2ed}
+.note-actions .add-image svg{width:18px;height:18px}
+.note-actions .paste-tip{font-size:13px;color:#516b79;line-height:1.45;flex:1;min-width:150px}
+.readpad .note-editor{border:1px solid #adc8ca;border-radius:8px;overflow:hidden;background:#fcfdfd}
+.note-editor:focus-within,.readpad.dropping .note-editor{border-color:#007569;box-shadow:0 0 0 2px #07817730}
+.readpad.dropping .note-editor{background:#dbf1ea}
+.readpad .note-editor textarea{border:0;background:transparent;border-radius:0;box-shadow:none}
+.readpad .note-editor textarea:focus{outline:none}
+.readpad .note-editor.illustrated textarea{min-height:calc(2 * 1.65em + 26px);resize:vertical}
+.readpad .note-editor.illustrated textarea:first-child:placeholder-shown{min-height:53px;height:53px}
+.note-editor figure{background:#f0f5f5;border:1px solid #d6e2e3;border-radius:7px;margin:3px 12px;overflow:hidden;break-inside:avoid}
+.note-editor .view-image{border:none;background:white;display:block;width:100%;padding:0;border-radius:0;cursor:zoom-in;line-height:1}
+.view-image img{width:auto;max-width:100%;max-height:min(48vh,460px);display:block;margin:auto;object-fit:contain}
+.note-editor figcaption{padding:5px 10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font:13px/1.5 "Microsoft YaHei",sans-serif;color:#345363}
+.note-editor figcaption span{flex:1}
+.readpad .img-remove{font-size:13px;color:#91401e;padding:4px 6px;border:none;background:transparent}
+.readpad .img-remove:hover{background:#ffeede}
+.readpad .img-error{font-weight:600;color:#9e380f}
+.notehead small{overflow-wrap:anywhere}
+#pic-viewer{border:none;background:#f8fbfb;padding:0;color:#133e4b;box-shadow:0 12px 100px #18394654;border-radius:12px;width:fit-content;max-width:95vw;max-height:95dvh}
+#pic-viewer::backdrop{background:#061b28cf}
+#pic-viewer header{padding:10px 14px;display:flex;align-items:center;gap:10px;letter-spacing:0;font-size:14px}
+#pic-viewer header span{margin-right:auto}
+#pic-viewer button{padding:7px 10px}
+#pic-scroll{overflow:auto;max-height:calc(90dvh - 70px);max-width:94vw;background:white;overscroll-behavior:contain}
+#pic-scroll img{display:block;max-height:calc(90dvh - 70px);max-width:94vw;cursor:zoom-in;margin:auto}
+#pic-scroll.full img{max-height:none;max-width:none;cursor:zoom-out}
+@media(max-width:550px){.readpad .note-actions{gap:8px}.note-actions .paste-tip{font-size:12px}.note-editor figure{margin:2px 6px}.note-editor figcaption{font-size:12px;padding:5px 7px}.note-actions .add-image{font-size:13px;padding:8px 9px}#pic-viewer header{gap:8px;padding:8px 9px;font-size:13px}#pic-viewer button{font-size:13px;padding:6px 8px}}
+@media print{.note-actions,.readpad .note-actions,.note-editor figcaption,.printnote,#pic-viewer{display:none!important}.readpad .note-editor{background:white;border:0;overflow:visible}.note-editor .printsegment{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere}.note-editor figure{margin:8px auto}.note-editor button.view-image{display:block!important}.note-editor .view-image img{max-height:400px}}
+@media screen{.printsegment{display:none}}
 </style></head>
 <body><nav id="sections" aria-label="项目导航"><div class="nav-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-width="2" stroke="currentColor"><rect width="32" height="32" rx="8" stroke="none" fill="#006b63"/><path stroke="#fff" d="M6 20h6l4-11 4 14 3-8h4"/><circle cx="6" cy="20" r="2" fill="#fff" stroke="none"/></svg>低功耗 ATPG</div><div class="switch"><a id="tab-report" href="#report" aria-controls="page-report" aria-current="page">开题报告</a><a id="tab-plan" href="#plan" aria-controls="page-plan" >项目路线</a><a id="tab-read" href="#read" aria-controls="page-read" >文献阅读</a><a id="tab-quiz" href="#quiz" aria-controls="page-quiz" >研究方向选择题</a></div></div></nav>
 <main><div class="topline"><span>低功耗 ATPG　／　2026.12.13</span><div class="act"><button type="button" id="share-site">复制网站链接</button><button type="button" onclick="window.print()">打印当前页</button></div></div>
@@ -49,7 +83,7 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
 <button id="foldnotes" type="button" aria-pressed="false">收起笔记</button></div>
 <div class="r-track"><div id="read-fill"></div></div></div>
 <div class="read-controls"><button id="backup" type="button">导出备份</button><button id="restore" type="button">导入备份</button><button id="read-md" type="button">下载笔记</button><input id="note-file" type="file" accept=".json,application/json" hidden></div>
-<p id="read-save" role="status">勾选和笔记自动保存在当前浏览器。换设备或清理浏览数据前请导出备份。</p>
+<p id="read-save" role="status">图文笔记和勾选只保存在当前浏览器。换设备或清理浏览数据前，请导出含图片的备份。</p>
 <div class="group-links"><a href="#books-core">优先精读 · 8</a><a href="#books-focus">按问题选读 · 5</a><a href="#books-later">条件具备后再读 · 5</a></div>
 <section class="read-group" data-group="core" id="books-core">
 <h2>1　优先精读<small>先做出候选，再比较观察点</small></h2><p>前 3 篇对应当前的重排与 X 填充实验。第 4–7 篇用于选点和代理，第 8 篇用于检验局部风险。</p>
@@ -203,7 +237,7 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
 <h1 id="低功耗-atpg-开题方向选择题">低功耗 ATPG 开题方向选择题</h1><div class="tools"><span data-ui="summary" aria-live="polite" aria-atomic="true"></span><button data-ui="share" type="button">复制答卷链接</button><button data-ui="export" type="button">下载答卷</button><small data-ui="note"></small></div><div id="sync-message" role="status" hidden></div><aside id="shared-preview" hidden></aside><p class="hint">点击选项即可保存到当前浏览器。跨设备查看或交给 Codex 时，请复制答卷链接。普通网址不带答案，持有答卷链接的人能看到你分享的那次选择。</p><p>每题单选。建议在正式实验前确认。五题分别决定论文主张、峰值容忍度、向量长度、生成方式和证据范围。故障检测集合必须保持，所有方案共用这条要求。</p><h2 id="第一篇论文必须证明什么">1　第一篇论文必须证明什么？</h2><p>这决定 S3 之后的主实验，以及负结果出现时还能支持什么结论。</p><ul class="task-list"><li><label><input type="radio" name="q0" value="A"><span>A　选点有用。在同样 K 个内部点下，用决策损失选点比相关性或重构误差更少选错，最终序列也要独立验证。</span></label></li><li><label><input type="radio" name="q0" value="B"><span>B　计算更快。在相同检出和活动质量下，端到端时间优于增量完整评分。取值、训练、推理和验证都计时。</span></label></li><li><label><input type="radio" name="q0" value="C"><span>C　改变搜索本身。让代理参与 PODEM 分支与回溯，补做部分赋值、搜索节点数、超时和求解成功率实验。</span></label></li></ul><h2 id="累计明显下降但峰值升高能否算成功">2　累计明显下降，但峰值升高，能否算成功？</h2><p>c880 的输入近邻重排让累计下降 42.81%，全局峰值从 238 升到 272。c1355 的局部峰值从 25 升到 31。</p><ul class="task-list"><li><label><input type="radio" name="q1" value="A"><span>A　两种峰值都不许超过 G1。在合格方案中选累计最低者。两个例子都不通过。</span></label></li><li><label><input type="radio" name="q1" value="B"><span>B　允许小幅升高。两种峰值均最多增加 5%，在合格方案中选累计最低者。这两个例子仍不通过。</span></label></li><li><label><input type="radio" name="q1" value="C"><span>C　展示权衡。绘制累计、全局峰值和局部峰值的非支配解，允许保留有得有失的方案，放弃单一胜者。</span></label></li></ul><h2 id="为了降低峰值能否增加向量数">3　为了降低峰值，能否增加向量数？</h2><p>设原来 100 条。改成 104 条后，两种峰值和累计活动都下降，故障集合保持。</p><ul class="task-list"><li><label><input type="radio" name="q2" value="A"><span>A　不允许增加。按首次去重后的条数比较，104 条方案不能入选。</span></label></li><li><label><input type="radio" name="q2" value="B"><span>B　最多增加 5%。上述方案可继续比较。扫描实验要补计新增移位、捕获和测试时长。</span></label></li><li><label><input type="radio" name="q2" value="C"><span>C　直接限制实际测试时长。必须先有扫描链长、时钟和调度协议，才能判断 104 条是否可用。</span></label></li></ul><h2 id="生成向量时能提前看到后面的候选吗">4　生成向量时能提前看到后面的候选吗？</h2><p>c17 里第一步少 1 分，下一步却多花 5 分。是否允许等待下一条，会改变算法能够利用的信息。</p><ul class="task-list"><li><label><input type="radio" name="q3" value="A"><span>A　先做逐条生成，结束后统一验收。允许离线重排做对照，主方法按真实前态选当前向量。</span></label></li><li><label><input type="radio" name="q3" value="B"><span>B　允许预存下一池。增加两步比较，报告额外仿真和等待时间，禁止读取更远的未来。</span></label></li><li><label><input type="radio" name="q3" value="C"><span>C　要求边生成边施加。首版加入软件仿真队列和提交前验证。已施加部分不可重排或撤销，离线方法只供参考。</span></label></li></ul><h2 id="第一篇论文必须交付到哪种证据">5　第一篇论文必须交付到哪种证据？</h2><p>这决定 S6 的范围和需要补齐的输入。如果写“温度下降”，必须提供对应的热仿真依据。</p><ul class="task-list"><li><label><input type="radio" name="q4" value="A"><span>A　组合门级活动。用已跑通的 ISCAS’85，结论限定为累计与峰值 WSA。</span></label></li><li><label><input type="radio" name="q4" value="B"><span>B　逐周期扫描活动。增加 ISCAS’89、扫描链、装载与捕获协议，分别报告 shift 与 capture 活动。</span></label></li><li><label><input type="radio" name="q4" value="C"><span>C　带物理模型的功率与温度。除扫描外还要有单元库、时序活动、功率标定、布局、封装和热边界。</span></label></li></ul><h2 id="我的选择">我的选择</h2><p data-ui="answers"></p><p><strong>推荐起步组合为 1A、2A、3A、4A、5A。</strong> 这与报告中的暂定配置一致，能直接使用现有 G1，并把“观察点是否有用”拆出来验证。若导师明确要求 shift 和 capture，把第 5 题改为 B，并把扫描协议提前至 S1。</p><ul><li>第 3 题选 C 时，第 5 题至少选 B，且需要实际的时序设置。</li><li>第 4 题选 C 时，增加提交前风险检查及不可撤销前缀的故障补齐策略。G5 的离线结果不参与流式速度排名。</li><li>第 2 题选 B 时同步调整训练、候选排序和最终验收的阈值。选 C 时需按不同峰值预算重跑各组，报告非支配解。</li><li>同时选择 1C、4C 或 5C 中的多项时，建议拆成两个研究阶段，重新估算 16 周排期。</li></ul><p>K、Q、学习器、复核比例和 Python/C++ 的选择由对照实验与实际耗时决定，无需现在押注。</p>
 <footer>低功耗 ATPG 研究项目　·　<a href="#report">开题报告</a>　·　<a href="#plan">项目路线</a>　·　<a href="#read">文献阅读</a>　·　<a href="#quiz">研究方向选择题</a></footer>
 </article>
-</main><div id="toast" role="status" hidden></div><script>(function(){
+</main><dialog id="pic-viewer" aria-label="阅读笔记图片预览"><header><span>图片预览</span><a id="pic-save" download>下载图片</a><button type="button" id="pic-zoom">原图大小</button><button type="button" id="pic-close" autofocus>关闭</button></header><div id="pic-scroll"><img id="pic-large" alt="笔记图片"></div></dialog><div id="toast" role="status" hidden></div><script>(function(){
 'use strict';
 const sections=Array.from(document.querySelectorAll('.paper')), tabs=Array.from(document.querySelectorAll('.switch a'));
 const memory=new Map();
@@ -230,13 +264,14 @@ function initReading(){
   const previous=parseFloat(t.style.height)||0;
   if(t.value||previous){t.style.height='auto';t.style.height=Math.max(min,t.scrollHeight+3)+'px'}
  }
- function fitAll(){if(!page.hidden)map.forEach(e=>fit(e.text))}
+ function fitAll(){if(!page.hidden)map.forEach(e=>fields(e).forEach(fit))}
  function fmt(ts){return new Date(ts).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}
  function show(e){
   e.node.classList.toggle('done',!!e.check?.checked);
-  e.node.querySelector('.printnote').textContent=e.text.value;
+  updatePrinted(e);
+  const state=record(e);
   e.when.classList.toggle('failed',unsaved.has(e.id));
-  e.when.textContent=unsaved.has(e.id)?'未保存，请导出备份':(e.ts?'已保存 '+fmt(e.ts):'')+(e.text.value.length?'　'+e.text.value.length+' 字':'');
+  e.when.textContent=unsaved.has(e.id)?'未保存，请导出备份':e.busy?'图片保存中…':(e.ts?'已保存 '+fmt(e.ts):'')+(state.note.length?'　'+state.note.length+' 字':'')+(state.figures.length?'　'+state.figures.length+' 张图':'');
  }
  function counts(){
   let total=0,read=0;
@@ -252,15 +287,161 @@ function initReading(){
  }
  function status(){
   hint.classList.toggle('failed',unsaved.size>0);
-  hint.textContent=unsaved.size?'有记录未写入浏览器，请先导出备份再离开。':'勾选和笔记自动保存在当前浏览器。换设备或清理浏览数据前请导出备份。';
+  hint.textContent=unsaved.size?'有记录未写入浏览器，请先导出备份再离开。':'图文笔记和勾选只保存在当前浏览器。换设备或清理浏览数据前，请导出含图片的备份。';
  }
- function record(e){return {done:!!e.check?.checked,note:e.text.value,updated:e.ts}}
+ // Keep text and checkboxes in their original keys. Store only image IDs and
+ // character offsets there. The image bytes stay in the browser's IndexedDB.
+ let pendingDB;
+ function database(){
+  if(!pendingDB)pendingDB=new Promise((resolve,reject)=>{
+   const req=indexedDB.open('lp-atpg-reading-images-v1',1);
+   req.onupgradeneeded=()=>req.result.createObjectStore('images');
+   req.onsuccess=()=>{
+    const db=req.result;
+    db.onversionchange=()=>{db.close();pendingDB=null};
+    resolve(db)
+   };
+   req.onerror=()=>reject(req.error);
+   req.onblocked=()=>reject(Error('blocked'))
+  }).catch(err=>{pendingDB=null;throw err});
+  return pendingDB
+ }
+ async function imageOp(action,key,blob){
+  const db=await database();
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction('images',action==='get'?'readonly':'readwrite');
+   const store=tx.objectStore('images');
+   const request=action==='add'?store.add(blob,key):store[action](key);
+   tx.oncomplete=()=>resolve(request.result);
+   tx.onabort=()=>reject(tx.error||Error('图片保存失败'))
+  })
+ }
+ const safeType=/^image\/(png|jpeg|gif|webp|avif|bmp|heic|heif|x-png|jpg)$/i;
+ const idOK=id=>typeof id==='string'&&/^[a-f0-9]{32}$/.test(id);
+ const makeId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+ const imgKey=(e,id)=>e.id+':'+id;
+ async function validateImage(blob){
+  if(!blob.size||!safeType.test(blob.type))throw Error('请使用 PNG、JPEG 等浏览器支持的图片。');
+  const url=URL.createObjectURL(blob);
+  try{
+   const img=new Image();img.src=url;await img.decode();
+   if(!img.naturalWidth)throw Error()
+  }catch{throw Error('无法读取这张图片，请试着粘贴截图或选择 PNG、JPEG。')}
+  finally{URL.revokeObjectURL(url)}
+ }
+ function asData(blob){
+  return new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);
+   reader.readAsDataURL(blob)
+  })
+ }
+ function decodeData(data){
+  if(typeof data!=='string')throw Error();
+  const header=/^data:(image\/[a-z0-9+-]+);base64,/i.exec(data);
+  if(!header||!safeType.test(header[1]))throw Error();
+  const s=atob(data.slice(header[0].length)), bytes=new Uint8Array(s.length);
+  for(let i=0;i<s.length;i++)bytes[i]=s.charCodeAt(i);
+  return new Blob([bytes],{type:header[1]})
+ }
+ const viewer=get('pic-viewer'),large=get('pic-large'),scrollBox=get('pic-scroll');
+ const zoom=full=>{
+  scrollBox.classList.toggle('full',full);
+  get('pic-zoom').textContent=full?'适应屏幕':'原图大小';
+  scrollBox.scrollTo(0,0)
+ };
+ get('pic-close').onclick=()=>viewer.close();
+ large.onclick=get('pic-zoom').onclick=()=>zoom(!scrollBox.classList.contains('full'));
+ viewer.addEventListener('click',ev=>{if(ev.target===viewer)viewer.close()});
+ viewer.onclose=()=>{large.removeAttribute('src');get('pic-save').removeAttribute('href')};
+ function view(e,url,blob,index){
+  large.src=url;
+  const a=get('pic-save');a.href=url;
+  a.download=e.id+'-图'+index+'.'+blob.type.split('/')[1].replace('x-png','png');
+  viewer.querySelector('header span').textContent=e.id+' · 图 '+index;
+  zoom(false);viewer.showModal()
+ }
+ const make=(tag,css,text)=>{
+  const el=document.createElement(tag);if(css)el.className=css;
+  if(text)el.textContent=text;if(tag==='button')el.type='button';
+  return el
+ };
+ const fields=e=>Array.from(e.editor.querySelectorAll('textarea'));
+ function record(e){
+  let note='';const figures=[];
+  for(const el of e.editor.children){
+   if(el.tagName==='TEXTAREA')note+=el.value;
+   if(el.tagName==='FIGURE')figures.push({id:el.dataset.img,at:note.length})
+  }
+  return {done:!!e.check?.checked,note,updated:e.ts,figures}
+ }
+ function figureList(data){
+  const list=data.figures??[];
+  if(!Array.isArray(list)||!list.every((f,j)=>idOK(f?.id)&&Number.isSafeInteger(f.at)&&f.at>=0&&f.at<=data.note.length&&(!j||list[j-1].at<=f.at))||new Set(list.map(f=>f.id)).size!==list.length)throw Error('无效的图片位置');
+  return list
+ }
+ function updatePrinted(e){
+  for(const t of fields(e))t.nextElementSibling.textContent=t.value
+ }
+ function addField(e,value,first=false){
+  const t=first?e.text:make('textarea');
+  t.value=value;
+  if(!first){
+   t.rows=2;t.spellcheck=false;t.placeholder='在图片下方继续记录，或粘贴下一张图…';
+   t.setAttribute('aria-label',e.id+' 图后笔记')
+  }
+  e.editor.append(t,make('div','printsegment',value));fit(t);return t
+ }
+ function drawFigure(e,f,index){
+  const figure=make('figure');figure.dataset.img=f.id;
+  const viewButton=make('button','view-image'),img=make('img');
+  img.alt=e.id+' 笔记图 '+index;img.loading='lazy';img.decoding='async';
+  viewButton.append(img);viewButton.disabled=true;viewButton.title='查看大图';
+  const cap=make('figcaption'),label=make('span','','图 '+index+' · 正在读取…');
+  const del=make('button','img-remove','移除图片');
+  del.setAttribute('aria-label','移除 '+e.id+' 的图 '+index);
+  cap.append(label,del);figure.append(viewButton,cap);e.editor.append(figure);
+  function missing(){
+   label.classList.add('img-error');label.textContent='图 '+index+' 暂时无法读取，请使用备份恢复。';
+   img.hidden=true;viewButton.disabled=true
+  }
+  imageOp('get',imgKey(e,f.id)).then(blob=>{
+   if(!figure.isConnected)return;
+   if(!blob||!safeType.test(blob.type)){missing();return}
+   const url=URL.createObjectURL(blob);e.urls.push(url);img.onerror=missing;img.src=url;
+   label.textContent='图 '+index+' · 点击放大';
+   viewButton.disabled=false;viewButton.onclick=()=>view(e,url,blob,index)
+  }).catch(missing);
+  del.onclick=()=>{
+   if(e.busy||!confirm('从这条笔记移除图 '+index+'？图片前后的文字会保留。'))return;
+   const current=record(e),pos=current.figures.findIndex(x=>x.id===f.id);
+   if(pos<0)return;
+   current.figures.splice(pos,1);
+   render(e,current);save(e);
+   if(!unsaved.has(e.id))imageOp('delete',imgKey(e,f.id)).catch(()=>toast('图片已移除，浏览器未释放其存储空间。'))
+  }
+ }
+ function render(e,data){
+  const list=figureList(data);
+  e.urls.forEach(url=>URL.revokeObjectURL(url));e.urls=[];
+  e.editor.replaceChildren();e.editor.classList.toggle('illustrated',list.length>0);
+  e.text.placeholder=list.length?'在图片上方添加文字…':e.placeholder;
+  e.text.rows=list.length?2:e.rows;
+  e.text.style.height='';
+  let start=0;
+  for(let j=0;j<=list.length;j++){
+   const stop=list[j]?.at??data.note.length;
+   addField(e,data.note.slice(start,stop),j===0);
+   if(j<list.length)drawFigure(e,list[j],j+1);
+   start=stop
+  }
+  e.current=fields(e).at(-1)
+ }
  function apply(e,data){
   if(typeof data?.note!=='string'||typeof data?.done!=='boolean')return;
-  e.text.value=data.note;
+  render(e,data);
   if(e.check)e.check.checked=data.done;
-  e.ts=Number.isFinite(data.updated)?data.updated:0;
-  show(e);fit(e.text)
+  e.ts=Number.isFinite(data.updated)?data.updated:0;show(e)
  }
  function save(e){
   e.ts=Date.now();
@@ -268,12 +449,78 @@ function initReading(){
   catch{unsaved.add(e.id)}
   status();show(e)
  }
+ async function insert(e,files,target){
+  if(!files.length)return;
+  if(e.busy){toast('上一张图片仍在保存，请稍后再试。');return}
+  e.busy=true;show(e);
+  let t=target?.tagName==='TEXTAREA'?target:e.current;
+  if(!e.editor.contains(t))t=fields(e).at(-1);
+  const index=fields(e).indexOf(t),cursor=t===e.current&&e.hadFocus?t.selectionStart:t.value.length;
+  const added=[];
+  try{
+   for(const file of files){
+    await validateImage(file);
+    const id=makeId();await imageOp('add',imgKey(e,id),file);added.push(id);
+   }
+   if(!e.editor.contains(t))throw Error('笔记位置发生变化，请重新粘贴。');
+   const entry=record(e),at=(index?entry.figures[index-1].at:0)+Math.min(cursor,t.value.length);
+   entry.figures.splice(index,0,...added.map(id=>({id,at})));
+   const focusHere=!page.hidden&&(e.node.contains(document.activeElement)||document.activeElement===document.body);
+   render(e,entry);save(e);
+   if(focusHere){
+    const next=fields(e)[index+added.length];
+    next.focus({preventScroll:true});next.setSelectionRange(0,0)
+   }
+   const figure=e.editor.querySelectorAll('figure')[index];
+   if(focusHere&&figure)figure.scrollIntoView({block:'nearest'});
+   toast(unsaved.has(e.id)?'图文未完整保存，请立即导出备份。':'已保存 '+added.length+' 张图片到这条笔记。')
+  }catch(error){
+   for(const id of added)imageOp('delete',imgKey(e,id)).catch(()=>{});
+   toast(error.name==='QuotaExceededError'?'浏览器空间不足，图片未保存。':error.name==='Error'&&error.message!=='blocked'?error.message:'无法保存图片，请检查浏览器存储权限和剩余空间。')
+  }finally{e.busy=false;show(e)}
+ }
+ function attach(e){
+  const pad=e.text.closest('.readpad'),editor=make('div','note-editor'),bar=make('div','note-actions');
+  const pick=make('button','add-image'),file=make('input');
+  pick.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-5 4 4 4-6 5 6"/></svg>添加图片';
+  pick.setAttribute('aria-label',e.id+' 添加图片');
+  file.type='file';file.accept='image/*';file.multiple=true;file.hidden=true;
+  file.onchange=()=>{const files=Array.from(file.files);file.value='';insert(e,files)};
+  pick.onclick=()=>file.click();
+  bar.append(pick,file,make('span','paste-tip','可直接在笔记里粘贴截图，也可拖入图片。'));
+  e.text.before(bar,editor);e.editor=editor;e.urls=[];e.placeholder=e.text.placeholder;e.rows=e.text.rows;
+  render(e,{note:e.text.value,figures:[]});
+  editor.addEventListener('focusin',ev=>{
+   if(ev.target.tagName==='TEXTAREA'){e.current=ev.target;e.hadFocus=true}
+  });
+  editor.addEventListener('input',ev=>{
+   if(ev.target.tagName==='TEXTAREA'){save(e);fit(ev.target)}
+  });
+  pad.addEventListener('paste',ev=>{
+   const c=ev.clipboardData;if(!c)return;
+   let pics=Array.from(c.files||[]).filter(f=>f.type.startsWith('image/'));
+   if(!pics.length)pics=Array.from(c.items||[]).filter(it=>it.kind==='file'&&it.type.startsWith('image/')).map(it=>it.getAsFile()).filter(Boolean);
+   if(!pics.length&&!c.getData('text/plain')){
+    const html=c.getData('text/html');
+    const matches=Array.from(html.matchAll(/<img\b[^>]*?\bsrc\s*=\s*["'](data:image\/[a-z0-9+-]+;base64,[a-z0-9+/=]+)["']/gi));
+    if(matches.length)try{pics=matches.map(m=>decodeData(m[1]))}catch{}
+   }
+   if(!pics.length)return;
+   ev.preventDefault();insert(e,pics,ev.target)
+  });
+  const hasFiles=ev=>Array.from(ev.dataTransfer?.types||[]).includes('Files');
+  pad.addEventListener('dragover',ev=>{if(hasFiles(ev)){ev.preventDefault();pad.classList.add('dropping')}});
+  pad.addEventListener('dragleave',ev=>{if(!pad.contains(ev.relatedTarget))pad.classList.remove('dropping')});
+  pad.addEventListener('drop',ev=>{
+   pad.classList.remove('dropping');if(!hasFiles(ev))return;
+   ev.preventDefault();insert(e,Array.from(ev.dataTransfer.files),ev.target)
+  });
+ }
  page.querySelectorAll('[data-entry]').forEach(node=>{
   const id=node.dataset.entry;
   const e={node,id,ts:0,text:node.querySelector('textarea'),check:node.querySelector('.checkcell input'),when:node.querySelector('[data-when]')};
-  map.set(id,e);
+  map.set(id,e);attach(e);
   try{apply(e,JSON.parse(localStorage.getItem(ns+id)||'null'))}catch{unsaved.add(id);show(e)}
-  e.text.addEventListener('input',()=>{save(e);fit(e.text)});
   if(e.check)e.check.addEventListener('change',()=>{save(e);counts()});
  });
  groups.forEach(g=>g.querySelector('.group-all').addEventListener('change',event=>{
@@ -300,47 +547,92 @@ function initReading(){
   a.download=name+'_'+stamp+'.'+type;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  }
  const checklist=Array.from(page.querySelectorAll('.task-list input'));
- get('backup').onclick=()=>{
-  const entries={};map.forEach(e=>{entries[e.id]=record(e)});
-  download(JSON.stringify({format:'atpg-reading-1',entries,checklist:checklist.map(c=>c.checked)},null,2),'低功耗ATPG阅读备份','json')
- };
- get('read-md').onclick=()=>{
-  const lines=['# 低功耗 ATPG 阅读笔记','',get('core-count').textContent+'　'+get('all-count').textContent,''];
-  for(const e of map.values()){
-   if(!e.check)lines.push('## '+e.node.closest('section').querySelector('h2').firstChild.textContent,'');
-   else lines.push('### '+e.id+' · '+e.node.dataset.title,'',e.check.checked?'已读':'未读','');
-   if(e.text.value)lines.push(e.text.value,'');
-  }
-  lines.push('## 阅读自查','',...checklist.map(c=>'- ['+(c.checked?'x':' ')+'] '+c.parentElement.textContent.trim()));
-  download(lines.join('\n'),'低功耗ATPG阅读笔记','md')
- };
+ function busy(){return [...map.values()].some(e=>e.busy)}
+ async function exportNotes(markdown){
+  if(busy()){toast('图片正在保存，请稍后再导出。');return}
+  const entries={},lines=['# 低功耗 ATPG 阅读笔记','',get('core-count').textContent+'　'+get('all-count').textContent,''];
+  map.forEach(e=>{entries[e.id]=record(e)});
+  let pictures=false;
+  try{
+   for(const e of map.values()){
+    const item=entries[e.id];let pos=0;
+    if(!e.check)lines.push('## '+e.node.closest('section').querySelector('h2').firstChild.textContent,'');
+    else lines.push('### '+e.id+' · '+e.node.dataset.title,'',item.done?'已读':'未读','');
+    for(const [index,f] of item.figures.entries()){
+     const blob=await imageOp('get',imgKey(e,f.id));
+     if(!blob)throw Error('missing');
+     const data=await asData(blob);pictures=true;
+     if(markdown)lines.push(item.note.slice(pos,f.at),'','!['+e.id+' 图 '+(index+1)+']('+data+')','');
+     else f.data=data;
+     pos=f.at
+    }
+    if(item.note.length>pos)lines.push(item.note.slice(pos),'')
+   }
+   if(markdown){
+    lines.push('## 阅读自查','',...checklist.map(c=>'- ['+(c.checked?'x':' ')+'] '+c.parentElement.textContent.trim()));
+    download(lines.join('\n'),'低功耗ATPG阅读笔记','md')
+   }else{
+    download(JSON.stringify({format:pictures?'atpg-reading-2':'atpg-reading-1',entries,checklist:checklist.map(c=>c.checked)},null,2),'低功耗ATPG阅读备份','json')
+   }
+  }catch{toast('无法完整导出。请检查各图是否能打开，或释放设备内存后重试。')}
+ }
+ get('backup').onclick=()=>exportNotes(false);
+ get('read-md').onclick=()=>exportNotes(true);
  const file=get('note-file');get('restore').onclick=()=>file.click();
  file.onchange=async()=>{
   const chosen=file.files[0];if(!chosen)return;
   try{
-   if(chosen.size>24000000)throw Error();
+   if(busy()){toast('图片正在保存，请稍后再导入。');return}
    const raw=JSON.parse(await chosen.text());
-   if(raw?.format!=='atpg-reading-1'||!raw.entries)throw Error();
+   if(!['atpg-reading-1','atpg-reading-2'].includes(raw?.format)||!raw.entries)throw Error();
    const pairs=Object.entries(raw.entries).filter(([key])=>map.has(key));
    if(!pairs.length||!pairs.every(([,x])=>typeof x?.note==='string'&&typeof x.done==='boolean'))throw Error();
-   if(!confirm('导入备份将合并勾选状态。内容不同的笔记会追加在原文后面，保留两份内容。继续吗？'))return;
+   if(!confirm('导入备份将合并文字、图片和勾选，保留当前笔记。继续吗？'))return;
+   const blobs=[];
    for(const [id,data] of pairs){
-     const e=map.get(id);
-     if(e.check&&data.done)e.check.checked=true;
-     if(data.note&&!e.text.value)e.text.value=data.note;
-     else if(data.note&&e.text.value!==data.note&&!e.text.value.endsWith('\n\n—— 导入的笔记 ——\n'+data.note))e.text.value+='\n\n—— 导入的笔记 ——\n'+data.note;
-     if(data.done||data.note)save(e)
+    for(const f of figureList(data)){
+     const blob=decodeData(f.data);await validateImage(blob);
+     blobs.push([imgKey(map.get(id),f.id),blob])
+    }
+   }
+   if(blobs.length){
+    const db=await database();
+    await new Promise((resolve,reject)=>{
+     const tx=db.transaction('images','readwrite'),store=tx.objectStore('images');
+     tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+     for(const [key,blob] of blobs){
+      const probe=store.getKey(key);
+      probe.onsuccess=()=>{if(probe.result===undefined)store.add(blob,key)}
+     }
+    })
+   }
+   for(const [id,data] of pairs){
+    const e=map.get(id),merged=record(e);
+    if(e.check&&data.done)e.check.checked=true;
+    const sep='\n\n—— 导入的笔记 ——\n';
+    let offset=0;
+    if(data.note&&merged.note!==data.note){
+     if(merged.note.endsWith(sep+data.note))offset=merged.note.length-data.note.length;
+     else{
+      if(merged.note)merged.note+=sep;
+      offset=merged.note.length;merged.note+=data.note
+     }
+    }else if(!data.note)offset=merged.note.length;
+    const known=new Set(merged.figures.map(f=>f.id));
+    for(const f of figureList(data))if(!known.has(f.id))merged.figures.push({id:f.id,at:f.at+offset});
+    merged.figures.sort((a,b)=>a.at-b.at);
+    if(data.done||data.note||data.figures?.length){render(e,merged);save(e)}
    }
    if(Array.isArray(raw.checklist))checklist.forEach((c,i)=>{if(raw.checklist[i]===true)c.checked=true});
    checklist[0]?.dispatchEvent(new Event('change',{bubbles:true}));
-   fitAll();counts();toast(unsaved.size?'导入已完成，仍有记录未保存。':'已合并阅读进度和笔记。')
-  }catch{toast('无法读取，请选择本页导出的 JSON 备份。')}
+   fitAll();counts();toast(unsaved.size?'导入已完成，仍有记录未保存。':'已合并阅读进度和图文笔记。')
+  }catch(error){toast(error?.name==='QuotaExceededError'?'空间不足，无法恢复图片。':'无法导入，请选择本页导出的完整 JSON 备份。')}
   finally{file.value=''}
  };
  window.addEventListener('storage',ev=>{
   if(!ev.key?.startsWith(ns)||!ev.newValue)return;
   const e=map.get(ev.key.slice(ns.length));if(!e)return;
-  try{const data=JSON.parse(ev.newValue);if(data.updated>=e.ts&&document.activeElement!==e.text){apply(e,data);counts()}}catch{}
+  try{const data=JSON.parse(ev.newValue);if(data.updated>=e.ts&&!e.node.contains(document.activeElement)&&!e.busy){apply(e,data);counts()}}catch{}
  });
  window.addEventListener('resize',fitAll);
  window.addEventListener('beforeprint',fitAll);
