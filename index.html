@@ -44,6 +44,7 @@
 /* Full-viewport drawing area, scoped to the fifth tab. */
 html:has(body.mm-on){scrollbar-gutter:auto;overflow:hidden}
 body.mm-on{overflow:hidden;overscroll-behavior:none}
+body.mm-on #toast{pointer-events:none;bottom:calc(82px + env(safe-area-inset-bottom));font-size:13px;line-height:1.6}
 body.mm-on main{max-width:none;min-height:0;padding:0}
 body.mm-on .topline,body.mm-on.mm-zen #sections{display:none}
 body.mm-on #sections .nav-inner{max-width:none;padding:0 26px}
@@ -75,7 +76,17 @@ body.mm-on #sections .switch a{padding:0 17px}
 #mm-title{max-width:min(280px,26vw);overflow:hidden;text-overflow:ellipsis}
 #page-map #mm-boards>.mm-icon{width:22px;height:22px;color:var(--green)}
 .mm-cut{display:block;background:#dbe4e8;height:20px;width:1px;flex:none;margin:0 6px}
-.mm-grow{flex:1}
+.mm-clipbar,.mm-clips{display:flex;align-items:center;gap:2px}
+.mm-clipbar{flex:1;justify-content:space-between}
+#page-map .mm-clips button:disabled{cursor:default}
+#page-map .mm-clips #mm-paste.ready{color:#006b62;background:#e6f6f2}
+@media(min-width:681px) and (max-width:1020px) and (min-height:551px){
+ #page-map .mm-clips button span{display:none}
+ #page-map #mm-boards{max-width:calc(100% - 583px)}
+}
+@media(min-width:681px) and (max-width:840px) and (min-height:551px){
+ #page-map #mm-boards{max-width:calc(100% - 485px)}
+}
 .mm-autosave{font-size:12px;margin-left:9px;color:#526e76;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .mm-autosave:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#7e9ba0}
 .mm-autosave[data-state=ok]:before{background:#15977c}
@@ -159,8 +170,12 @@ body.mm-on #sections .switch a{padding:0 17px}
  #page-map .mm-head button{padding:6px;min-width:31px}
  #page-map #mm-save{padding-inline:10px}
  #mm-save svg{display:none}
- #page-map .mm-autosave{position:absolute;left:0;bottom:-1px;transform:translateY(100%);width:100%;background:#f8fbfb;justify-content:center;font-size:11px;padding:3px 0;border-block:1px solid #edf3f3;margin:0;min-height:21px}
- #page-map .mm-head{margin-bottom:22px}
+ #page-map .mm-clipbar{position:absolute;left:0;bottom:-1px;transform:translateY(100%);width:100%;background:#f8fbfb;padding:1px 9px;border-block:1px solid #e3eeed;height:39px}
+ #page-map .mm-autosave{font-size:11px;white-space:normal;margin:0}
+ #page-map .mm-clips button{font-size:13px;gap:4px;padding:5px 7px}
+ #page-map .mm-clips .mm-icon{width:16px;height:16px}
+ #page-map #mm-rename{margin-right:auto}
+ #page-map .mm-head{margin-bottom:39px}
  #mm-guide{font-size:12px}
  #page-map #mm-context .mm-icon{width:16px;height:16px}
  #mm-stage{background-image:radial-gradient(circle,#cddadd 1px,transparent 1px)}
@@ -371,8 +386,15 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
 <div class="mm-head">
  <button id="mm-boards" data-i="mind" title="切换或新建导图"><span id="mm-title">未命名导图</span><i data-i="down"></i></button>
  <button id="mm-rename" data-i="pencil" title="重命名导图"></button>
- <span class="mm-autosave" id="mm-status" role="status">正在打开…</span>
- <div class="mm-grow"></div>
+ <div class="mm-clipbar">
+  <span class="mm-autosave" id="mm-status" role="status">正在打开…</span>
+  <div class="mm-clips" role="group" aria-label="导图剪贴板">
+   <button id="mm-cut" data-i="scissors" title="剪切主题及子分支 (Ctrl+X)" disabled><span>剪切</span></button>
+   <button id="mm-copy" data-i="copy" title="复制主题及子分支 (Ctrl+C)" disabled><span>复制</span></button>
+   <button id="mm-paste" data-i="paste" title="粘贴导图分支或文字 (Ctrl+V)"><span>粘贴</span></button>
+  </div>
+ </div>
+ <i class="mm-cut"></i>
  <button id="mm-undo" data-i="undo" title="撤销 (Ctrl+Z)" disabled></button>
  <button id="mm-redo" data-i="redo" title="重做 (Ctrl+Shift+Z)" disabled></button>
  <i class="mm-cut"></i>
@@ -927,6 +949,9 @@ const $ = id => document.getElementById('mm-'+id);
 const page = document.getElementById('page-map'), stage=$('stage'),world=$('world'),wires=$('wires'),context=$('context');
 const toast = (()=>{let timer;return message=>{let t=document.getElementById('toast');clearTimeout(timer);t.hidden=false;t.textContent=message;timer=setTimeout(()=>t.hidden=true,3000)}})();
 const iconPaths={
+ scissors:'M8 8l13 13M8 16L21 3M9 6a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M9 18a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+ copy:'M10 9h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v2',
+ paste:'M8 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6a1 1 0 0 1 1 1v3H8V3a1 1 0 0 1 1-1M8 12h8M8 16h6',
  mind:'M8 12h3a2 2 0 0 0 2-2V6a2 2 0 0 1 2-2h2M8 12h9m-6 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2M2 9h6v6H2zM17 2h5v4h-5zM17 10h5v4h-5zM17 18h5v4h-5z',
  down:'M6 9l6 6 6-6',pencil:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
  undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6M21 11H10q-7 0-7 8',
@@ -1016,6 +1041,7 @@ async function save(explicit=false){
    const tx=db.transaction(['maps','meta'],'readwrite'),s=tx.objectStore('maps'),q=s.get(record.id);
    tx.onabort=()=>resolve(false);
    tx.oncomplete=()=>resolve(true);
+   saveCut(tx,record);
    q.onsuccess=()=>{
     if((q.result?.rev||0)!==record.rev){
      conflict=true;record.id=id();record.title=record.title.slice(0,68)+'（本机副本）';record.rev=0;
@@ -1034,6 +1060,7 @@ async function save(explicit=false){
 }
 function selectMap(data){
  model=data;undo=[];redo=[];selection=model.nodes.length===1?model.nodes[0].id:null;
+ pastePoint=null;repeatPaste=null;
  changed=false;source=null;mode='select';drag=null;
  $('title').textContent=model.title;
  draw();status('已保存到本机','ok');
@@ -1043,6 +1070,7 @@ async function launch(){
  loaded=true;stage.inert=true;
  try{
   db=await openDB();
+  await restoreCut();
   const last=await read('meta','last');
   const data=last?await read('maps',last):null;
   if(data)selectMap(data);
@@ -1177,6 +1205,8 @@ function closeColors(){$('palette').hidden=true;$('color').setAttribute('aria-ex
 function refresh(){
  closeColors();
  const n=node(),e=edge();
+ $('cut').disabled=$('copy').disabled=!n||mode!=='select';
+ $('paste').classList.toggle('ready',!!clip);
  stage.dataset.mode=space?'hand':mode;
  tools.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
@@ -1202,7 +1232,7 @@ function refresh(){
  if(n)$('color').querySelector('i').style.background=palette[n.color][4];
  lines();floatBar();
 }
-function choose(key){selection=key;refresh()}
+function choose(key){pastePoint=null;repeatPaste=null;selection=key;refresh()}
 function changeMode(next){
  if(!model)return;
  source=null;mode=next;
@@ -1216,14 +1246,17 @@ function commit(prev){
 }
 function historyStep(from,to){
  if(!from.length)return;
+ pastePoint=null;repeatPaste=null;
  to.push(snapshot());[model.nodes,model.edges]=JSON.parse(from.pop());
  selection=null;mode='select';source=null;drag=null;draw();dirty();
 }
 function zoom(z,anchor){
+ pastePoint=null;
  const {w,h}=stageSize();anchor=anchor||{x:w/2,y:h/2};
  pin(toWorld(anchor),anchor,limit(z,.08,4));position();dirty(240);
 }
 function fit(){
+ pastePoint=null;
  if(!model.nodes.length)model.view={x:0,y:0,z:1};
  else{
   const b=bounds(),{w,h}=stageSize(),mobile=w<=680;
@@ -1277,6 +1310,201 @@ function add(parent=null,side=1,at=null){
  selection=n.id;mode='select';source=null;
  draw();reveal(n.id);editTopic(prev,true);
 }
+// Keep the branch separate from the diagram and all reading/quiz data.
+// Only the selected subtree and its internal connections go to the system clipboard.
+const clipKey='lp-atpg-branch-v1';
+let pastePoint=null,clip=null,pendingCut=null,repeatPaste=null;
+// Persist the most recent unpasted cut in the same transaction as the map edit.
+// It stays private in IndexedDB and is never included in an exported diagram.
+function saveCut(tx,record){
+ const change=pendingCut;
+ if(!change||change.map!==record.id)return;
+ const meta=tx.objectStore('meta');
+ if(change.value)meta.put(change.value,'pending-cut');
+ else{
+  const check=meta.get('pending-cut');
+  check.onsuccess=()=>{if(check.result?.token===change.token)meta.delete('pending-cut')};
+ }
+ tx.addEventListener('complete',()=>{if(pendingCut===change)pendingCut=null});
+}
+async function restoreCut(){
+ try{
+  if(clip)return;
+  const data=await read('meta','pending-cut');
+  if(!data?.cut)return;
+  checkedBranch(data.branch);
+  const original=await read('maps',data.map);
+  if(original?.nodes.some(n=>n.id===data.branch.nodes[0].id))return;
+  cacheBranch(data);
+  toast('有上次剪切的分支，点目标位置后可粘贴');
+ }catch{}
+}
+function checkedBranch(data){
+ const copy=validateImport({format:'lp-atpg-map-1',map:{...data,title:'分支'}});
+ const incoming=new Set(copy.edges.filter(e=>e.kind==='branch').map(e=>e.b));
+ if(!copy.nodes.length||incoming.size!==copy.nodes.length-1||incoming.has(copy.nodes[0].id))throw Error('invalid branch');
+ return copy;
+}
+try{
+ const saved=JSON.parse(sessionStorage.getItem(clipKey));
+ if(saved){checkedBranch(saved.branch);clip=saved}
+}catch{}
+function cacheBranch(value){
+ clip=value;
+ try{sessionStorage.setItem(clipKey,JSON.stringify(value))}
+ catch{try{sessionStorage.removeItem(clipKey)}catch{}}
+ $('paste').classList.add('ready');
+}
+function captureBranch(cut){
+ const children=new Map(),ids=new Set(),list=[],outline=[];
+ for(const e of model.edges)if(e.kind==='branch'){
+  if(!children.has(e.a))children.set(e.a,[]);
+  children.get(e.a).push(e.b);
+ }
+ const stack=[[selection,0]];
+ while(stack.length){
+  const [k,depth]=stack.pop(),n=nodes.get(k);
+  ids.add(k);list.push({...n});
+  outline.push('\t'.repeat(Math.min(64,depth))+n.text.replace(/\n/g,' '));
+  const group=(children.get(k)||[]).sort((a,b)=>nodes.get(b).y-nodes.get(a).y);
+  for(const child of group)stack.push([child,depth+1]);
+ }
+ const edges=[],outside=[];
+ for(const e of model.edges){
+  const a=ids.has(e.a),b=ids.has(e.b);
+  if(a&&b)edges.push({...e});
+  else if(cut&&a!==b&&e.kind==='line')outside.push({...e});
+ }
+ const branch={nodes:list,edges};
+ const text=list.length===1?list[0].text:outline.join('\n');
+ return {branch,text,cut,outside,map:model.id,token:id(),arrow:!!parentOf(selection)?.arrow};
+}
+function encodeBranch(data){
+ const htmlText=data.text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ return '<pre data-lp-atpg-branch="'+encodeURIComponent(JSON.stringify(data.branch))+'">'+htmlText+'</pre>';
+}
+function copyBranch(cut,event){
+ if(!node()||mode!=='select'||editing||drag)return;
+ const value=captureBranch(cut),items=value.branch.nodes;
+ if(items.length>6000||value.branch.edges.length>20000){toast('分支太大，请分批复制');return}
+ cacheBranch(value);
+ const html=encodeBranch(value);
+ if(event?.clipboardData){
+  event.preventDefault();
+  event.clipboardData.setData('text/plain',value.text);
+  event.clipboardData.setData('text/html',html);
+ }else{
+  // Toolbar actions remain usable when the browser denies system clipboard access.
+  try{
+   if(window.ClipboardItem&&navigator.clipboard?.write){
+    const part=(type,s)=>new Blob([s],{type});
+    navigator.clipboard.write([new ClipboardItem({'text/plain':part('text/plain',value.text),'text/html':part('text/html',html)})]).catch(()=>{});
+   }else navigator.clipboard?.writeText(value.text).catch(()=>{});
+  }catch{}
+ }
+ lastTap=null;
+ repeatPaste={key:selection,parent:parentOf(selection)?.a||null};
+ if(cut){
+  pendingCut={map:model.id,value};
+  const prev=snapshot(),ids=new Set(items.map(n=>n.id));
+  model.nodes=model.nodes.filter(n=>!ids.has(n.id));
+  model.edges=model.edges.filter(e=>!ids.has(e.a)&&!ids.has(e.b));
+  pastePoint={x:items[0].x,y:items[0].y};
+  selection=null;commit(prev);
+ }
+ toast((cut?'已剪切 ':'已复制 ')+items.length+' 个主题，点目标主题或空白处后粘贴');
+}
+function pasteBranch(value){
+ if(!model||editing||drag)return;
+ let copy;
+ try{copy=checkedBranch(value.branch)}catch{toast('分支数据不完整，未更改导图');return}
+ if(model.nodes.length+copy.nodes.length>6000||model.edges.length+copy.edges.length+1>20000){
+  toast('导图过大，请分批粘贴到新导图');return
+ }
+ const sameTarget=repeatPaste&&repeatPaste.key===selection&&value===clip;
+ const prev=snapshot(),root=copy.nodes[0],p=sameTarget?nodes.get(repeatPaste.parent):node(),original=value.branch.nodes[0];
+ const dims=copy.nodes.map(metrics),side=p?direction(p.id):1;
+ // Preserve relative positions. Slide the whole selection if it would cover another topic.
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+ copy.nodes.forEach((n,i)=>{
+  const d=dims[i],x=n.x-root.x,y=n.y-root.y;
+  left=Math.min(left,x-d.w/2);right=Math.max(right,x+d.w/2);
+  top=Math.min(top,y-d.h/2);bottom=Math.max(bottom,y+d.h/2);
+ });
+ const target=pastePoint||(sameTarget&&node())||model.view;
+ const x=p?p.x+side*(layout.get(p.id).w/2+90)-(side>0?left:right):target.x;
+ let y=p?p.y:target.y;
+ const bands=[];
+ for(const n of model.nodes){
+  const d=layout.get(n.id);
+  if(n.x+d.w/2<x+left-18||n.x-d.w/2>x+right+18)continue;
+  bands.push([n.y-d.h/2-bottom-30,n.y+d.h/2-top+30]);
+ }
+ bands.sort((a,b)=>a[0]-b[0]);
+ for(const [a,b] of bands)if(y>a&&y<b)y=b;
+ const dx=x-root.x,dy=y-root.y;
+ for(const n of copy.nodes){n.x+=dx;n.y+=dy}
+ if(p)copy.edges.push({id:id(),kind:'branch',a:p.id,b:root.id,arrow:!!value.arrow});
+ // Reattach cross-links once when moving a branch within its own diagram.
+ if(value.cut&&value.map===model.id&&!nodes.has(original.id)){
+  const keys=new Map(value.branch.nodes.map((n,i)=>[n.id,copy.nodes[i].id]));
+  for(const e of value.outside||[]){
+   const a=keys.get(e.a)||e.a,b=keys.get(e.b)||e.b;
+   if(!(keys.has(e.a)?nodes.has(b):nodes.has(a))||a===b)continue;
+   if(p&&((a===p.id&&b===root.id)||(b===p.id&&a===root.id)))continue;
+   copy.edges.push({id:id(),a,b,kind:'line',arrow:!!e.arrow});
+  }
+ }
+ model.nodes.push(...copy.nodes);model.edges.push(...copy.edges);
+ if(value.cut){
+  pendingCut={map:model.id,token:value.token};
+  cacheBranch({...value,cut:false,outside:[]});
+ }
+ mode='select';source=null;lastTap=null;pastePoint=null;selection=root.id;
+ repeatPaste={key:root.id,parent:p?.id||null};
+ commit(prev);reveal(root.id);dirty(100);stage.focus({preventScroll:true});
+ toast('已粘贴 '+copy.nodes.length+' 个主题');
+}
+function pasteData(plain,html=''){
+ const match=/\bdata-lp-atpg-branch="([^"]+)"/.exec(html);
+ if(match&&match[1].length<=24*1024*1024){
+  try{
+   const branch=JSON.parse(decodeURIComponent(match[1]));
+   if(clip&&JSON.stringify(branch)===JSON.stringify(clip.branch))pasteBranch(clip);
+   else pasteBranch({branch});
+   return;
+  }catch{}
+ }
+ if(clip&&plain.replace(/\r\n/g,'\n')===clip.text){pasteBranch(clip);return}
+ const text=plain.replace(/\r\n/g,'\n').trim();
+ if(!text){toast('请复制一个主题或一段文字');return}
+ if(text.length>600){toast('单个主题最多 600 字，请分段粘贴');return}
+ const n={id:id(),x:0,y:0,text,color:node()?1:0,root:!node()};
+ pasteBranch({branch:{nodes:[n],edges:[]}});
+}
+function pasteButton(){
+ if(clip){pasteBranch(clip);return}
+ ask('粘贴文字', '', text=>pasteData(text),true);
+ const field=content.querySelector('textarea');
+ field.placeholder='在这里粘贴文字，或先选中导图主题，点「复制」再粘贴。';
+ field.addEventListener('paste',e=>{
+  const data=e.clipboardData;
+  if(!data)return;
+  e.preventDefault();hide();pasteData(data.getData('text/plain'),data.getData('text/html'));
+ });
+}
+function handlesBranch(e){
+ return active&&model&&!box.open&&!editing&&!drag&&mode==='select'&&!e.defaultPrevented&&
+  !e.target.closest('input,textarea,select,[contenteditable]')&&!window.getSelection()?.toString();
+}
+for(const type of ['copy','cut'])document.addEventListener(type,e=>{
+ if(handlesBranch(e)&&node())copyBranch(type==='cut',e);
+});
+document.addEventListener('paste',e=>{
+ if(!handlesBranch(e)||!e.clipboardData)return;
+ e.preventDefault();pasteData(e.clipboardData.getData('text/plain'),e.clipboardData.getData('text/html'));
+});
+
 function sibling(){
  const e=parentOf(selection);
  if(e)add(e.a,direction(selection));else if(node())add(selection,direction(selection));
@@ -1500,6 +1728,8 @@ function help(){
  for(const [a,b] of [
   ['主题','双击空白处新建，双击主题编辑。Enter 确认，Shift + Enter 换行。'],
   ['分支','点主题两侧的 ＋，或按 Tab 加子主题，按 Enter 加同级。'],
+  ['剪切与复制','选中主题，点剪切或复制，或按 Ctrl / ⌘ + X、C。包括全部子主题和分支内的连线。双击编辑时只处理文字。'],
+  ['粘贴','复制后直接粘贴可生成同级副本。点目标主题后粘贴为子分支，点空白后可粘贴为独立主题。可切换导图后粘贴。Ctrl / ⌘ + V 也可粘贴外部文字。'],
   ['连线','点「连线」后依次选两个主题，也可把 ＋ 拖到另一个主题。点线可设箭头或删除。'],
   ['移动','拖动主题调整位置，拖动空白平移。按住空格可在任意位置拖动画布。'],
   ['缩放','滚轮或双指缩放，按 0 查看全部，点百分比恢复原始大小。'],
@@ -1546,6 +1776,7 @@ function finishPointer(e,cancel=false){
  const double=lastTap&&lastTap.id===d.id&&performance.now()-lastTap.t<370&&Math.hypot(p.x-lastTap.x,p.y-lastTap.y)<20;
  lastTap=double?null:{...p,id:d.id,t:performance.now()};
  choose(n?n.id:null);
+ if(!n&&!double)pastePoint=toWorld(p);
  if(double){
   if(n)editTopic();else add(null,1,toWorld(p));
  }
@@ -1581,6 +1812,7 @@ stage.addEventListener('pointermove',e=>{
  const dx=p.x-drag.p.x,dy=p.y-drag.p.y,z=model.view.z;
  if(!drag.moved&&Math.hypot(dx,dy)<(e.pointerType==='touch'?6:3))return;
  if(!drag.moved){
+  pastePoint=null;
   drag.moved=true;context.hidden=true;$('guide').hidden=true;
   if(drag.kind==='target'){drag.kind='connector';drag.linkTool=true}
   if(drag.kind==='move')choose(drag.id);
@@ -1612,6 +1844,7 @@ page.addEventListener('pointerdown',e=>{
 },true);
 function focusMode(){document.body.classList.toggle('mm-zen');position()}
 const actions={
+ copy:()=>copyBranch(false),cut:()=>copyBranch(true),paste:pasteButton,
  boards,rename,help,tidy,save:()=>save(true),import:()=>$('file').click(),export:exportMap,
  undo:()=>historyStep(undo,redo),redo:()=>historyStep(redo,undo),
  add:()=>add(),child:()=>add(selection,direction(selection)),sibling,edit:()=>editTopic(),delete:removeSelection,
