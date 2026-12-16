@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>低功耗 ATPG 研究项目总览</title><meta name="description" content="低功耗 ATPG 开题报告、项目路线、文献阅读与研究方向选择题"><meta name="theme-color" content="#006861"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><style>*{box-sizing:border-box}body{margin:0;color:#1b3443;background:#f1f5f6;font:16px/1.83 "Microsoft YaHei","PingFang SC",sans-serif}a{color:#006b71;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#b45026}main{margin:0 auto;max-width:1070px;background:white;padding:44px clamp(16px,5.2vw,72px) 100px;border-top:6px solid #08635f}header{font:600 13px/2.1 system-ui;display:flex;align-items:center;justify-content:space-between;gap:14px;letter-spacing:1px;color:#336766}button{border:1px solid #94bdb8;background:#fff;color:#095550;padding:7px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:14px}button:hover{background:#ccede3}h1,h2,h3{color:#132f45;line-height:1.43;text-wrap:balance}h1{font-size:clamp(25px,3.3vw,34px);margin:20px 0}h2{font-size:23px;border-bottom:2px solid #a1c8c4;padding-bottom:10px;margin-top:43px}h3{font-size:18px;margin-top:28px;color:#13625c}p{margin:13px 0}nav{font-size:15px;padding:10px 0 15px;border-bottom:1px solid #bed2d5;margin-bottom:22px}nav strong{color:#143e53}blockquote{margin:18px 0 27px;border-left:4px solid #058379;background:#eef8f5;padding:4px 19px}li{margin-bottom:7px}ul{padding-left:24px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}th,td{vertical-align:top;text-align:left;padding:10px 12px;border-bottom:1px solid #d1dfe3}thead{background:#174354;color:white}th{min-width:80px}td:first-child{font-weight:600;color:#193949;min-width:82px}tr:nth-child(even){background:#f1f7f7}td strong,.alert{color:#ab4127}.scroller{overflow:auto;margin:17px 0 20px}pre{background:#153948;color:#edf9f8;font:14px/1.8 Consolas,monospace;padding:16px;overflow:auto;border-radius:6px}code{font-family:Consolas,monospace;font-size:0.96em;overflow-wrap:anywhere}math{font-family:"Cambria Math","STIX Two Math",math}math[display=block]{margin:0 auto;padding:16px 0;font-size:1.16em;width:max-content;max-width:none}.formula{background:#f7f9fb;overflow-x:auto;display:flex;align-items:center;margin:15px 0;padding:0 12px;gap:20px}.formula small{color:#618383}.flow{padding:17px 20px;background:#f4f8f9;text-align:center;border:1px solid #d2e1e6;font-size:14px;margin:12px 0 25px}.flow b{display:block;color:#0a5454;font-size:16px}.row{display:flex;align-items:stretch;gap:8px;justify-content:center}.step{flex:1;background:white;border:1px solid #acc6ce;border-radius:5px;padding:9px 6px;display:flex;flex-direction:column;justify-content:center}.arrow{display:grid;place-items:center;color:#0d7069;font-weight:bold;font-size:20px;line-height:1.25}.flow .accent{background:#def2ed;border:1px solid #81b9ab}.flow .note{margin-top:10px;color:#9a4629;font-weight:600}.flow .bar{background:#164451;color:#fff;font-weight:600;padding:7px;border-radius:5px}.task-list{list-style:none;padding:0}.task-list li label{cursor:pointer;padding:10px 14px;border:1px solid #d1dfe3;border-radius:6px;display:flex;align-items:flex-start;gap:11px;line-height:1.65}.task-list label:has(:checked){border-color:#148578;background:#eaf8f4}.task-list input{accent-color:#08716b;flex:none;width:18px;height:18px;margin:4px 0 0}.tools{display:flex;align-items:center;gap:15px;flex-wrap:wrap;background:#e6f4f1;padding:10px 18px;font-weight:600;position:sticky;top:0;z-index:1}.tools small{font-weight:400;color:#486969}.chart{margin:16px 0 23px;border:1px solid #cfe3e2;padding:13px 19px;font-size:14px}.chartline{display:grid;grid-template-columns:62px 1fr 68px 110px;gap:10px;align-items:center;margin:7px 0;font-variant-numeric:tabular-nums}.track{background:#ebf2f2}.track i{display:block;background:#168578;height:12px}.chartline .alert{font-size:13px}.chartline strong{text-align:right}footer{font-size:13px;color:#516878;margin-top:36px;border-top:1px solid #d2e1e6;padding-top:12px}details{padding:8px 14px;background:#f2f7f8;font-size:14px}summary{cursor:pointer;color:#12655e}details a{display:block;margin:6px 0}@media(max-width:680px){.row{flex-direction:column}.row .arrow{transform:rotate(90deg)}.chartline{grid-template-columns:48px 1fr 58px 80px;gap:4px}main{padding-top:22px}th,td{min-width:105px}body{font-size:15px}.tools{gap:5px}.tools small{display:none}}@page{size:A4;margin:16mm}@media print{body,main{margin:0;padding:0;background:#fff;font-size:10.4pt}main{border:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}button,nav,details,.tools{display:none}h1{font-size:19pt}h2{font-size:15pt;margin-top:17px}h2,h3,thead{break-after:avoid}.scroller,.formula{overflow:visible}table,pre,.flow{font-size:9pt}td,th{padding:6px 7px}tr,.formula,.flow,.chart,pre,li{break-inside:avoid}a{text-decoration:none}math[display=block]{font-size:11pt}}
+<title>低功耗 ATPG 研究项目总览</title><meta name="description" content="低功耗 ATPG 开题报告、项目路线、文献阅读、研究方向选择题与思维导图"><meta name="theme-color" content="#006861"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><style>*{box-sizing:border-box}body{margin:0;color:#1b3443;background:#f1f5f6;font:16px/1.83 "Microsoft YaHei","PingFang SC",sans-serif}a{color:#006b71;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#b45026}main{margin:0 auto;max-width:1070px;background:white;padding:44px clamp(16px,5.2vw,72px) 100px;border-top:6px solid #08635f}header{font:600 13px/2.1 system-ui;display:flex;align-items:center;justify-content:space-between;gap:14px;letter-spacing:1px;color:#336766}button{border:1px solid #94bdb8;background:#fff;color:#095550;padding:7px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:14px}button:hover{background:#ccede3}h1,h2,h3{color:#132f45;line-height:1.43;text-wrap:balance}h1{font-size:clamp(25px,3.3vw,34px);margin:20px 0}h2{font-size:23px;border-bottom:2px solid #a1c8c4;padding-bottom:10px;margin-top:43px}h3{font-size:18px;margin-top:28px;color:#13625c}p{margin:13px 0}nav{font-size:15px;padding:10px 0 15px;border-bottom:1px solid #bed2d5;margin-bottom:22px}nav strong{color:#143e53}blockquote{margin:18px 0 27px;border-left:4px solid #058379;background:#eef8f5;padding:4px 19px}li{margin-bottom:7px}ul{padding-left:24px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}th,td{vertical-align:top;text-align:left;padding:10px 12px;border-bottom:1px solid #d1dfe3}thead{background:#174354;color:white}th{min-width:80px}td:first-child{font-weight:600;color:#193949;min-width:82px}tr:nth-child(even){background:#f1f7f7}td strong,.alert{color:#ab4127}.scroller{overflow:auto;margin:17px 0 20px}pre{background:#153948;color:#edf9f8;font:14px/1.8 Consolas,monospace;padding:16px;overflow:auto;border-radius:6px}code{font-family:Consolas,monospace;font-size:0.96em;overflow-wrap:anywhere}math{font-family:"Cambria Math","STIX Two Math",math}math[display=block]{margin:0 auto;padding:16px 0;font-size:1.16em;width:max-content;max-width:none}.formula{background:#f7f9fb;overflow-x:auto;display:flex;align-items:center;margin:15px 0;padding:0 12px;gap:20px}.formula small{color:#618383}.flow{padding:17px 20px;background:#f4f8f9;text-align:center;border:1px solid #d2e1e6;font-size:14px;margin:12px 0 25px}.flow b{display:block;color:#0a5454;font-size:16px}.row{display:flex;align-items:stretch;gap:8px;justify-content:center}.step{flex:1;background:white;border:1px solid #acc6ce;border-radius:5px;padding:9px 6px;display:flex;flex-direction:column;justify-content:center}.arrow{display:grid;place-items:center;color:#0d7069;font-weight:bold;font-size:20px;line-height:1.25}.flow .accent{background:#def2ed;border:1px solid #81b9ab}.flow .note{margin-top:10px;color:#9a4629;font-weight:600}.flow .bar{background:#164451;color:#fff;font-weight:600;padding:7px;border-radius:5px}.task-list{list-style:none;padding:0}.task-list li label{cursor:pointer;padding:10px 14px;border:1px solid #d1dfe3;border-radius:6px;display:flex;align-items:flex-start;gap:11px;line-height:1.65}.task-list label:has(:checked){border-color:#148578;background:#eaf8f4}.task-list input{accent-color:#08716b;flex:none;width:18px;height:18px;margin:4px 0 0}.tools{display:flex;align-items:center;gap:15px;flex-wrap:wrap;background:#e6f4f1;padding:10px 18px;font-weight:600;position:sticky;top:0;z-index:1}.tools small{font-weight:400;color:#486969}.chart{margin:16px 0 23px;border:1px solid #cfe3e2;padding:13px 19px;font-size:14px}.chartline{display:grid;grid-template-columns:62px 1fr 68px 110px;gap:10px;align-items:center;margin:7px 0;font-variant-numeric:tabular-nums}.track{background:#ebf2f2}.track i{display:block;background:#168578;height:12px}.chartline .alert{font-size:13px}.chartline strong{text-align:right}footer{font-size:13px;color:#516878;margin-top:36px;border-top:1px solid #d2e1e6;padding-top:12px}details{padding:8px 14px;background:#f2f7f8;font-size:14px}summary{cursor:pointer;color:#12655e}details a{display:block;margin:6px 0}@media(max-width:680px){.row{flex-direction:column}.row .arrow{transform:rotate(90deg)}.chartline{grid-template-columns:48px 1fr 58px 80px;gap:4px}main{padding-top:22px}th,td{min-width:105px}body{font-size:15px}.tools{gap:5px}.tools small{display:none}}@page{size:A4;margin:16mm}@media print{body,main{margin:0;padding:0;background:#fff;font-size:10.4pt}main{border:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}button,nav,details,.tools{display:none}h1{font-size:19pt}h2{font-size:15pt;margin-top:17px}h2,h3,thead{break-after:avoid}.scroller,.formula{overflow:visible}table,pre,.flow{font-size:9pt}td,th{padding:6px 7px}tr,.formula,.flow,.chart,pre,li{break-inside:avoid}a{text-decoration:none}math[display=block]{font-size:11pt}}
 :root{--nav-height:65px;--shade:#103947;--teal:#006861}body{background:#edf2f4}html{scrollbar-gutter:stable;overflow-anchor:none}main{padding-top:0;border-top:0;min-height:100vh}#sections{position:sticky;top:0;z-index:10;margin:0;background:#fff;padding:0;box-shadow:0 1px 0 #c7d8da,0 4px 18px #0e32390a;border:none}.nav-inner{display:flex;align-items:center;gap:10px;max-width:1070px;margin:auto;padding:0 clamp(16px,5.2vw,72px);height:var(--nav-height)}.brand{font-weight:800;color:#153946;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:16px;margin-right:auto}.brand svg{height:28px;width:28px}.switch{display:flex;gap:4px;align-items:stretch;height:100%}.switch a{display:flex;align-items:center;color:#335260;font-size:15px;text-decoration:none;padding:0 15px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent;font-weight:600}.switch a:hover{background:#f0f8f7;color:#005c58}.switch a[aria-current]{background:#ebf6f3;color:#005c56;border-bottom-color:#00796c}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b86b1b;outline-offset:-3px}.topline{display:flex;align-items:center;justify-content:space-between;padding:26px 0 2px;font-size:13px;font-weight:600;color:#3b6c6b;letter-spacing:.8px}.topline button{font-weight:400;padding:4px 12px}h1{margin:14px 0 20px}.tools{top:var(--nav-height);border-bottom:1px solid #c4e3de;z-index:4;border-radius:4px}.paper[hidden]{display:none!important}.paper{min-width:0}.paper h2{scroll-margin-top:calc(var(--nav-height) + 14px)}table{overflow-wrap:anywhere}.task-list label span{min-width:0}article[id=page-quiz] li:has(:checked) label{background:#e3f5f0;border-color:#168578}.tools [data-ui=summary]{font-variant-numeric:tabular-nums}.scroller,.formula{max-width:100%}.formula math{flex-shrink:0}footer{line-height:2.1}details{margin-top:19px} @media(max-width:850px){.brand{display:none}.nav-inner{justify-content:center;padding:0}.switch{width:100%;justify-content:center;gap:0}.switch a{justify-content:center;padding:0 2.4vw}}@media(max-width:540px){:root{--nav-height:53px}.switch{display:grid;grid-template-columns:1fr 1fr 1fr 1.64fr}.switch a{padding:0 3px;font-size:clamp(12px,3.4vw,15px)}.topline{padding-top:16px;letter-spacing:0}.tools{padding:9px 10px;font-size:13px;justify-content:space-between}.tools button{padding:5px 8px}h2{font-size:21px}.chart{padding:12px}.chartline{font-size:12px}.chartline .alert{font-size:12px}}@media print{#sections,.topline button,.tools{display:none!important}.topline{padding-top:0}.paper[hidden]{display:none!important}.scroller,.formula{overflow:visible}body,main{background:white}.paper{break-before:auto}}[hidden]{display:none!important}#toast{position:fixed;z-index:50;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;color:white;background:#103947;border-radius:8px;padding:11px 18px;box-shadow:0 6px 25px #17334d1f;text-align:center}.hint{color:#415d68;font-size:14px}#shared-preview{border:1px solid #5aaea2;background:#eff9f6;border-radius:8px;padding:14px 17px;margin-top:18px}#shared-preview h3{margin-top:0}.act{display:flex;gap:6px}#page-quiz .tools{column-gap:8px}#page-quiz [data-ui=share],#shared-preview button{color:white;background:#006861;border-color:#006861}#page-quiz .task-list label{touch-action:manipulation}#page-quiz label:has(:checked) span{color:#034e4e}#page-quiz input{accent-color:#007063}button:disabled{opacity:.55;cursor:default}.formula math{margin:auto}.tools{row-gap:4px}.tools [data-ui=note]{font-size:12px}.tools [data-ui=summary]{margin-right:auto}.tools [data-ui=share]{padding:7px 12px}main{overflow-wrap:anywhere}th,td{word-break:normal}table{overflow-wrap:normal}@media(max-width:680px){.topline>span{font-size:12px;letter-spacing:0}.topline .act button:last-child{display:none}.topline .act button{font-size:13px}.tools{padding:8px 10px}#page-quiz .tools [data-ui=note]{display:block;width:100%;font-size:12px}#page-quiz .tools button{padding:5px 8px;font-size:13px}#page-quiz [data-ui=summary]{font-size:13px;white-space:nowrap}#page-quiz [data-ui=export]{display:none}.scroller{overscroll-behavior-x:contain}.scroller table{min-width:560px}td,th{min-width:66px}pre{white-space:pre;overflow-wrap:normal}h1{font-size:24px}}@media print{.act,#toast,.hint{display:none!important}}.shelf{position:sticky;z-index:5;top:var(--nav-height);background:#fff;padding:10px 0 8px;box-shadow:0 4px 5px -6px #35586a}.readingbar,.read-controls,.group-links,.notehead,.group-bar,.checktools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.readingbar>div{margin-right:auto;font-variant-numeric:tabular-nums;line-height:1.5}.readingbar b{color:#075e59}.readingbar #all-count{font-size:14px;color:#486678;margin-left:15px}#go-reading{width:200px;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #a1bfbf;border-radius:6px;background:#fff;color:#164354}.r-track{background:#e5edee;height:5px;overflow:hidden;border-radius:10px;margin-top:9px}#read-fill{background:#0b8276;width:0;height:100%}.read-controls{margin-top:17px}.read-controls button:first-child{background:#06645f;color:white}#read-save{font-size:14px;color:#4c626e;margin:8px 0 14px}#read-save.failed,[data-when].failed{color:#a6340e;font-weight:700}.group-links{gap:16px;font-size:14px}.read-group,.books tbody{scroll-margin-top:154px}.read-group h2 small{display:block;font-size:14px;font-weight:400;color:#587477;margin-top:5px}.group-notes{background:#edf6f5;padding:10px 16px 14px;border:1px solid #ccdedd;border-radius:7px 7px 0 0}.group-bar,.notehead{justify-content:space-between}.group-bar label,.books .checkcell label{display:flex;align-items:center;gap:8px;cursor:pointer;color:#0e4d4b;font-weight:600;min-height:36px}.group-bar label{font-size:15px}.group-count{font-size:14px;color:#2e5e5d}.read-group input[type=checkbox]{width:21px;height:21px;accent-color:#007265;cursor:pointer;margin:0;flex:none}.read-group .books{width:100%;table-layout:fixed;line-height:1.65;font-size:15px;border-collapse:separate;border-spacing:0}.books thead th{background:#174354}.books th:first-child,.books td.checkcell{width:7%;text-align:center;min-width:0}.books th:nth-child(2){width:26%}.books th:nth-child(3){width:31%}.books .checkcell label{justify-content:center}.books .checkcell span,.books td strong,.printnote{display:none}.books .titlecell{font-weight:600;overflow-wrap:anywhere}.titlecell small,.readtag{display:block;font-size:13px;color:#526876;font-weight:400}.titlecell small{margin-top:4px}.readtag{font-weight:600;color:#0d625f;margin-bottom:5px}.books .refrow>*{padding:16px 11px 10px;vertical-align:top;background:#fff;border-bottom:none}.books .refrow>*:first-child{border-left:1px solid #cfdee2}.books .refrow>*:last-child{border-right:1px solid #cfdee2}.books .notes-row td{font-weight:400;padding:6px 16px 20px;border:1px solid #cfdee2;border-top:none;background:white}.books tbody.done .refrow>*{background:#eef8f3}.books tbody.done .readtag:after{content:"　✓ 已读";color:#087043}.readpad{margin-top:5px}.readpad textarea{display:block;width:100%;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;min-height:calc(8 * 1.65em + 28px);background:#fcfdfd;resize:vertical;padding:12px 14px;overflow:auto;color:#1b3648;border:1px solid #adcbcb;border-radius:7px;scroll-margin-top:170px}.group-notes textarea{min-height:calc(3 * 1.65em + 26px);background:white}.readpad textarea:focus,select:focus-visible{outline:2px solid #078177;outline-offset:1px;background:#fff}.readpad textarea::placeholder{color:#677d87}.notehead{font-size:14px;line-height:1.65;margin:4px 0 7px}.notehead label{color:#0a625b;font-weight:600}.notehead small{color:#456873;font-size:12px}.collapsed-notes .notes-row,.collapsed-notes .group-notes .readpad{display:none}.collapsed-notes .refrow>*{border-bottom:1px solid #c4d8d9}.checkref{margin-top:28px}.checktools{margin-top:10px}.read-group h2{margin-top:30px}#page-read textarea{white-space:pre-wrap}#page-read .books td{text-align:left}
 @media(max-width:780px){
 .read-group .books,.books tbody,.books .notes-row,.books .notes-row td{display:block;width:100%}.books thead{display:none}.books .refrow{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;padding:16px 14px 8px;border-left:1px solid #cfdee2;border-right:1px solid #cfdee2;background:white}.books tbody.done .refrow{background:#eef8f3}.books .refrow>*:nth-child(n){display:block;width:100%;padding:0;border:0;min-width:0;text-align:left}.books .refrow .checkcell{width:42px}.books .refrow .checkcell label{min-height:46px;width:42px;justify-content:center;flex-direction:column;gap:2px;font-size:11px}.books .checkcell span{display:block}.books .titlecell a{font-size:16px}.books .refrow .why,.books .refrow .how{grid-column:1 / -1}.books td strong{display:inline;font-size:13px;color:#096661;margin-right:8px}.books .notes-row td{padding:4px 13px 15px}.group-notes{padding:8px 13px 15px}.books .notes-row{margin:0}.collapsed-notes .refrow{border-bottom:1px solid #cfdee2}.read-group h2{font-size:20px}.readpad textarea{padding:12px;resize:vertical}.readingbar{gap:6px;flex-wrap:nowrap}.readingbar b,.readingbar #all-count{display:block;font-size:13px;margin:0;white-space:nowrap}.readingbar #all-count{font-size:12px}#go-reading{width:clamp(98px,35vw,200px);font-size:14px;padding:8px 4px}.readingbar button,.read-controls button{padding:7px 9px;font-size:13px}.read-controls{gap:7px}.group-links{gap:8px 13px}.group-links a{font-size:13px}.shelf{padding-top:7px}.notehead{gap:4px}.read-group .books tbody{scroll-margin-top:140px}}
@@ -40,8 +40,137 @@
 @media(max-width:550px){.readpad .note-actions{gap:8px}.note-actions .paste-tip{font-size:12px}.note-editor figure{margin:2px 6px}.note-editor figcaption{font-size:12px;padding:5px 7px}.note-actions .add-image{font-size:13px;padding:8px 9px}#pic-viewer header{gap:8px;padding:8px 9px;font-size:13px}#pic-viewer button{font-size:13px;padding:6px 8px}}
 @media print{.note-actions,.readpad .note-actions,.note-editor figcaption,.printnote,#pic-viewer{display:none!important}.readpad .note-editor{background:white;border:0;overflow:visible}.note-editor .printsegment{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere}.note-editor figure{margin:8px auto}.note-editor button.view-image{display:block!important}.note-editor .view-image img{max-height:400px}}
 @media screen{.printsegment{display:none}}
+
+/* Full-viewport drawing area, scoped to the fifth tab. */
+html:has(body.mm-on){scrollbar-gutter:auto;overflow:hidden}
+body.mm-on{overflow:hidden;overscroll-behavior:none}
+body.mm-on main{max-width:none;min-height:0;padding:0}
+body.mm-on .topline,body.mm-on.mm-zen #sections{display:none}
+body.mm-on #sections .nav-inner{max-width:none;padding:0 26px}
+body.mm-on #sections .switch a{padding:0 17px}
+@media(max-width:960px){.nav-inner .brand{display:none}.nav-inner,body.mm-on #sections .nav-inner{justify-content:center;padding:0}}
+@media(max-width:640px){
+ #sections .switch{display:flex;align-items:stretch;justify-content:space-evenly;gap:0;width:100%}
+ #sections .switch a,body.mm-on #sections .switch a{justify-content:center;padding:0 3px;font-size:clamp(12px,3.42vw,15px)}
+ #tab-quiz .mm-long{display:none}
+}
+@media(max-width:360px){#sections .switch a,body.mm-on #sections .switch a{padding:0 1px;font-size:12px}}
+#page-map{--deep:#0c4548;--green:#087970;--faint:#e6f4f1;--line:#d6e1e4;--ink:#2c4753;position:relative;height:calc(100vh - var(--nav-height));height:calc(100dvh - var(--nav-height));display:flex;flex-flow:column;line-height:1.45;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+.mm-zen #page-map{height:100vh;height:100dvh}
+#page-map .mm-sr{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden;margin:0}
+#page-map button,#page-map .mm-head,#page-map .mm-footer,#page-map .mm-panel,#page-map .mm-dialog-top{display:flex;align-items:center}
+#page-map button{gap:6px;justify-content:center;min-width:34px;min-height:34px;font:500 14px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;padding:6px 8px;border-radius:8px;color:var(--ink);border:0;background:transparent;white-space:nowrap;touch-action:manipulation;transition:color .13s,background .13s}
+#page-map button:disabled{opacity:.36}
+#page-map button:focus-visible{outline:2px solid #238979;outline-offset:1px}
+#page-map button:not(:disabled):hover{background:#edf5f5;color:var(--green)}
+#page-map button.mm-primary,#page-map button.mm-primary:hover{background:var(--green);color:#fff;padding-inline:15px}
+#page-map button.mm-primary:hover{background:#05645e}
+#page-map button.mm-danger{color:#a44631}
+#page-map button.mm-danger:hover{background:#fff1eb}
+#page-map button[aria-pressed=true],#page-map button[aria-expanded=true]{color:#006b62;background:#dcf2ec}
+#page-map .mm-icon{height:19px;width:19px;flex:none;vertical-align:middle}
+#page-map i[data-i]{display:inline-flex}#page-map i[data-i] .mm-icon{width:14px;height:14px}
+#page-map .mm-head{min-height:59px;gap:4px;padding:9px 23px;border-bottom:1px solid var(--line);background:white;position:relative;z-index:3}
+#page-map #mm-boards{font-weight:700;gap:9px;font-size:16px;min-width:0;padding-left:3px;color:var(--deep)}
+#mm-title{max-width:min(280px,26vw);overflow:hidden;text-overflow:ellipsis}
+#page-map #mm-boards>.mm-icon{width:22px;height:22px;color:var(--green)}
+.mm-cut{display:block;background:#dbe4e8;height:20px;width:1px;flex:none;margin:0 6px}
+.mm-grow{flex:1}
+.mm-autosave{font-size:12px;margin-left:9px;color:#526e76;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.mm-autosave:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#7e9ba0}
+.mm-autosave[data-state=ok]:before{background:#15977c}
+.mm-autosave[data-state=error]{color:#a43821}
+.mm-autosave[data-state=error]:before{background:#cf4d25}
+#mm-workspace{position:relative;overflow:hidden;flex:1;min-height:0;background:#f8fafb;isolation:isolate;user-select:none;-webkit-user-select:none}
+#mm-stage,#mm-links,#mm-world{position:absolute;left:0;top:0;transform-origin:0 0}
+#mm-stage{width:100%;height:100%;overflow:hidden;touch-action:none;cursor:grab;outline:none;background-image:radial-gradient(circle,#cad8dc 1px,transparent 1.15px);background-size:24px 24px;-webkit-tap-highlight-color:transparent}
+#mm-stage[data-mode=link],#mm-stage[data-mode=link] .mm-node{cursor:crosshair}
+#mm-stage.grabbing,#mm-stage.grabbing *{cursor:grabbing!important}
+#mm-stage[data-mode=hand] .mm-node{cursor:grab}
+#mm-stage[data-mode=hand] .mm-port{display:none}
+#mm-links{pointer-events:none;width:100%;height:100%;overflow:visible}
+#mm-links .mm-hit{pointer-events:stroke;cursor:pointer;stroke:transparent;stroke-width:16;fill:none;vector-effect:non-scaling-stroke}
+#mm-links .mm-hit:hover+path{stroke:#119e8c}
+#mm-world{width:0;height:0;overflow:visible}
+.mm-node{position:absolute;display:grid;place-items:center;cursor:move;white-space:pre;box-shadow:0 2px 5px #2445590d;border:1.5px solid;border-radius:12px;text-align:center;overflow-wrap:normal}
+.mm-node[data-kind=root]{border-radius:16px;box-shadow:0 5px 12px #034d481c}
+.mm-node:hover{box-shadow:0 3px 10px #173a491a}
+.mm-node.active,.mm-node:focus-visible{outline:2px solid #16a18a;outline-offset:4px}
+.mm-node.aim{outline:3px dashed #db8328;outline-offset:5px}
+.mm-node:has(.mm-editor){z-index:5}
+#page-map .mm-editor{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;resize:none;padding:12px 14px;border:2px solid #168a7e;border-radius:12px;color:#183747;background:white;outline:3px solid #ccede3;font:inherit;line-height:inherit;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;touch-action:auto;text-align:center;max-height:42dvh}
+#page-map button.mm-port{padding:0;position:absolute;top:50%;transform:translateY(-50%);background:white;color:var(--green);border:1px solid #94c6bd;border-radius:50%;box-shadow:0 2px 4px #17374716;font:400 19px/1 system-ui;width:25px;height:25px;min-height:0;min-width:0;cursor:crosshair}
+#page-map button.mm-port:hover{color:white;background:var(--green)}
+#page-map .mm-port.left{left:-40px}#page-map .mm-port.right{right:-40px}
+#page-map .mm-panel,#page-map button.mm-panel{background:#fff;border-radius:13px;box-shadow:0 3px 15px #1a3c5010,0 1px 2px #16394208;border:1px solid #dce6e9;padding:5px;gap:3px;z-index:2}
+#mm-tools{position:absolute;left:22px;top:50%;transform:translateY(-50%);flex-direction:column}
+#page-map #mm-tools button{width:48px;height:51px;gap:3px;flex-direction:column;font-size:11px}
+#page-map #mm-tools .mm-icon{width:21px;height:21px}
+#mm-tools .mm-cut{width:30px;height:1px;margin:3px 0}
+#page-map #mm-context{position:absolute;padding:4px;gap:2px;border-radius:11px}
+#page-map #mm-context button{font-size:13px;gap:4px;min-width:32px;padding:6px}
+#mm-context .mm-icon{width:17px;height:17px}
+#mm-context .mm-cut{margin:0 2px}
+#mm-palette{position:absolute;right:0;top:calc(100% + 6px)}
+#mm-palette.above{top:auto;bottom:calc(100% + 6px)}
+#page-map #mm-palette button{padding:4px}
+.mm-ink{display:block;border-radius:50%;width:18px;height:18px;border:1px solid #0002}
+#mm-guide,#mm-prompt{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;color:#547078;text-align:center;white-space:nowrap;pointer-events:none}
+#mm-guide{top:calc(50% + 75px)}
+#mm-guide b{color:var(--green)}
+#mm-prompt{top:20px;padding:8px 14px;background:#143f49;color:white;box-shadow:0 2px 5px #1d3f4612;border-radius:20px}
+.mm-mobile{display:none}
+#page-map .mm-footer{pointer-events:none;justify-content:space-between;position:absolute;left:22px;right:22px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:1}
+.mm-footer>*{pointer-events:auto}
+#page-map #mm-help{padding:8px 12px;font-size:13px;color:#41626b;gap:6px}
+#page-map #mm-scale{width:55px;font-variant-numeric:tabular-nums}
+#mm-dialog{width:min(420px,94vw);background:white;border:1px solid #dbe6e6;border-radius:17px;color:#1b3c48;padding:18px 21px 22px;max-height:88dvh;box-shadow:0 12px 60px #052c3733;font-size:14px}
+#mm-dialog::backdrop{background:#0d303844}
+.mm-dialog-top{font-size:18px;justify-content:space-between;margin-bottom:14px}
+#mm-dialog p{color:#4c6976;line-height:1.7;margin:8px 0 16px}
+#mm-dialog :is(input,textarea){box-sizing:border-box;display:block;width:100%;font:inherit;font-size:16px;padding:10px 12px;line-height:1.6;border:1px solid #a8c0c3;border-radius:8px;color:#143b45;outline-color:var(--green)}
+#mm-dialog textarea{resize:vertical;min-height:96px;max-height:40vh}
+#mm-dialog .mm-row{display:flex;gap:10px;margin:16px 0 0;justify-content:flex-end;align-items:center}
+#mm-dialog .mm-choice{display:flex;justify-content:flex-start;gap:12px;white-space:normal;text-align:left;min-width:0;width:100%;padding:12px 10px}
+#mm-dialog .mm-choice>span{min-width:0;overflow-wrap:anywhere}
+#mm-dialog small{display:block;margin-top:4px;color:#53727d;font-size:12px}
+#mm-dialog .mm-list{max-height:42vh;overflow:auto}
+#mm-dialog .mm-list .mm-row{gap:3px;margin:0}
+#mm-dialog .mm-list .mm-row+.mm-row{border-top:1px solid #edf2f1}
+#mm-dialog .mm-list .mm-choice[aria-current]{color:#007268;background:#ebf8f4}
+#mm-dialog dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;font-size:14px}
+#mm-dialog dd{margin:0;color:#4d6875}
+#mm-dialog dt{font-weight:bold}
+#mm-dialog .mm-rule{padding:12px;background:#f0f7f6;border-radius:9px;margin:18px 0 0;color:#315854}
+@media(max-width:840px){#page-map .mm-head{padding:7px 12px;gap:1px;min-height:52px}#page-map #mm-boards{font-size:15px}#page-map #mm-import span,#page-map #mm-export span{display:none}#page-map .mm-autosave{margin-left:6px;font-size:11px}}
+@media(max-width:680px),(max-height:550px){
+ #mm-tools{top:12px;left:50%;transform:translateX(-50%);flex-direction:row}
+ #page-map #mm-tools button{width:47px;height:43px;gap:1px}
+ #page-map #mm-tools .mm-icon{width:19px;height:19px}
+ #mm-tools .mm-cut{height:24px;width:1px;margin:0 3px}
+ #mm-prompt{top:77px;font-size:12px}
+ #page-map .mm-footer{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+ #mm-help span,.mm-desktop{display:none}
+ .mm-mobile{display:inline}
+ #page-map .mm-head .mm-cut{display:none}
+ #page-map .mm-head{flex-wrap:wrap;gap:1px;min-height:0;padding:7px 9px}
+ #page-map #mm-boards{font-size:14px;max-width:calc(100% - 219px);gap:5px}
+ #mm-title{max-width:none}
+ #page-map .mm-head button{padding:6px;min-width:31px}
+ #page-map #mm-save{padding-inline:10px}
+ #mm-save svg{display:none}
+ #page-map .mm-autosave{position:absolute;left:0;bottom:-1px;transform:translateY(100%);width:100%;background:#f8fbfb;justify-content:center;font-size:11px;padding:3px 0;border-block:1px solid #edf3f3;margin:0;min-height:21px}
+ #page-map .mm-head{margin-bottom:22px}
+ #mm-guide{font-size:12px}
+ #page-map #mm-context .mm-icon{width:16px;height:16px}
+ #mm-stage{background-image:radial-gradient(circle,#cddadd 1px,transparent 1px)}
+}
+@media(max-width:365px){#page-map #mm-boards>.mm-icon{display:none}#page-map #mm-boards{padding:0 2px}#page-map #mm-context button{font-size:12px;padding:4px}}
+@media(max-height:550px){#mm-tools{left:9px;top:7px;transform:none}#page-map #mm-tools button{width:34px;height:34px}#mm-tools span{display:none}#mm-prompt{top:60px}#mm-guide{display:none}}
+@media print{body.mm-on #page-map .mm-head,body.mm-on #page-map .mm-panel,#mm-guide,#mm-prompt,.mm-port{display:none!important}}
+
 </style></head>
-<body><nav id="sections" aria-label="项目导航"><div class="nav-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-width="2" stroke="currentColor"><rect width="32" height="32" rx="8" stroke="none" fill="#006b63"/><path stroke="#fff" d="M6 20h6l4-11 4 14 3-8h4"/><circle cx="6" cy="20" r="2" fill="#fff" stroke="none"/></svg>低功耗 ATPG</div><div class="switch"><a id="tab-report" href="#report" aria-controls="page-report" aria-current="page">开题报告</a><a id="tab-plan" href="#plan" aria-controls="page-plan" >项目路线</a><a id="tab-read" href="#read" aria-controls="page-read" >文献阅读</a><a id="tab-quiz" href="#quiz" aria-controls="page-quiz" >研究方向选择题</a></div></div></nav>
+<body><nav id="sections" aria-label="项目导航"><div class="nav-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-width="2" stroke="currentColor"><rect width="32" height="32" rx="8" stroke="none" fill="#006b63"/><path stroke="#fff" d="M6 20h6l4-11 4 14 3-8h4"/><circle cx="6" cy="20" r="2" fill="#fff" stroke="none"/></svg>低功耗 ATPG</div><div class="switch"><a id="tab-report" href="#report" aria-controls="page-report" aria-current="page">开题报告</a><a id="tab-plan" href="#plan" aria-controls="page-plan" >项目路线</a><a id="tab-read" href="#read" aria-controls="page-read" >文献阅读</a><a id="tab-quiz" href="#quiz" aria-controls="page-quiz" aria-label="研究方向选择题"><span class="mm-long">研究方向</span>选择题</a><a id="tab-map" href="#map" aria-controls="page-map">思维导图</a></div></div></nav>
 <main><div class="topline"><span>低功耗 ATPG　／　2026.12.13</span><div class="act"><button type="button" id="share-site">复制网站链接</button><button type="button" onclick="window.print()">打印当前页</button></div></div>
 <article class="paper" id="page-report" data-key="report" aria-labelledby="tab-report" >
 <h1 id="面向低功耗-atpg-的稀疏区域活动估计与候选选择">面向低功耗 ATPG 的稀疏区域活动估计与候选选择</h1><p><strong>开题报告 · 精简修订版　2026 年 12 月 13 日</strong></p><details><summary>跳转至章节</summary><a href="#研究依据与待验证问题">1　研究依据与待验证问题</a><a href="#主项目与对照流程">2　主项目与对照流程</a><a href="#指标计算与目标函数">3　指标、计算与目标函数</a><a href="#atpg-和代理模型怎样交互">4　ATPG 和代理模型怎样交互</a><a href="#实验与验收">5　实验与验收</a><a href="#阶段路线与交付">6　阶段路线与交付</a><a href="#核心文献先后顺序">7　核心文献先后顺序</a><a href="#参考文献与-ieee-检索说明">8　参考文献与 IEEE 检索说明</a></details><blockquote><p><strong>研究目标</strong>　在保持原有故障检测能力的前提下，让 ATPG 在生成向量时从多个可行解中选出使整条序列活动更低的解。检验少量内部信号能否帮助做对这个选择，并量清获取这些信号要花多少时间。</p></blockquote><h2 id="研究依据与待验证问题">1　研究依据与待验证问题</h2><h3 id="为什么要把填入什么和按什么顺序施加拆开">1.1 为什么要把“填入什么”和“按什么顺序施加”拆开</h3><p>普通 PODEM 用输入赋值激活目标故障，并把故障效应传播到输出。一次成功搜索可能留下可自由填充的位 X。这里把含 0、1、X 的部分赋值称为<strong>测试立方</strong>。例如，立方 10X 可尝试填成 100 或 101。实际候选均须通过目标故障检查。内部软件观察信号只提供估计依据，它们的电平由输入和门逻辑决定，项目不插入硬件测试点。</p><p>先对12 月 11 日 G1 归档做了一个隔离实验。保留每条二值向量，从全零主输入开始，每次抽取与当前输入汉明距离最小的剩余向量，同距取原序靠前者。逐步复算原序列后，仅改变施加顺序。</p><div class="scroller"><table><thead><tr class="header"><th>电路</th><th style="text-align: right;">累计 WSA，原序 → 重排</th><th style="text-align: right;">降幅</th><th style="text-align: right;">全局峰值</th><th style="text-align: right;">原始 FFR 局部峰值</th></tr></thead><tbody><tr class="odd"><td>c880</td><td style="text-align: right;">16 346 → 9 348</td><td style="text-align: right;">42.81%</td><td style="text-align: right;"><strong>238 → 272</strong></td><td style="text-align: right;">19 → 19</td></tr><tr class="even"><td>c1355</td><td style="text-align: right;">60 690 → 42 615</td><td style="text-align: right;">29.78%</td><td style="text-align: right;">588 → 479</td><td style="text-align: right;"><strong>25 → 31</strong></td></tr><tr class="odd"><td>c2670</td><td style="text-align: right;">130 218 → 55 434</td><td style="text-align: right;">57.43%</td><td style="text-align: right;">1 289 → 1 084</td><td style="text-align: right;">151 → 88</td></tr><tr class="even"><td>c7552</td><td style="text-align: right;">1 735 268 → 558 571</td><td style="text-align: right;">67.81%</td><td style="text-align: right;"><strong>4 376 → 4 422</strong></td><td style="text-align: right;">29 → 29</td></tr></tbody></table></div><section class="chart"><b>只改变输入顺序，累计 WSA 降幅有多大？</b><div>八个适用电路　·　横条按 0–100% 绘制　·　右侧标记原始分区中的反向变化</div><div class="chartline"><span>c880</span><div class="track"><i style="width:42.8117%"></i></div><strong>42.81%</strong><span class="alert">全局峰值 ↑</span></div><div class="chartline"><span>c1355</span><div class="track"><i style="width:29.7825%"></i></div><strong>29.78%</strong><span class="alert">局部峰值 ↑</span></div><div class="chartline"><span>c1908</span><div class="track"><i style="width:43.3795%"></i></div><strong>43.38%</strong><span class="alert"></span></div><div class="chartline"><span>c2670</span><div class="track"><i style="width:57.4298%"></i></div><strong>57.43%</strong><span class="alert"></span></div><div class="chartline"><span>c3540</span><div class="track"><i style="width:48.4481%"></i></div><strong>48.45%</strong><span class="alert"></span></div><div class="chartline"><span>c5315</span><div class="track"><i style="width:54.7382%"></i></div><strong>54.74%</strong><span class="alert"></span></div><div class="chartline"><span>c6288</span><div class="track"><i style="width:38.5025%"></i></div><strong>38.50%</strong><span class="alert"></span></div><div class="chartline"><span>c7552</span><div class="track"><i style="width:67.8107%"></i></div><strong>67.81%</strong><span class="alert">全局峰值 ↑</span></div></section><p>八个正式电路的累计量都下降，三条序列至少一种峰值上升。八个电路原始 FFR 的最大翻转比例在两种顺序下都为 1。故需把<strong>单纯重排设为强对照</strong>，分别保留全局与局部峰值，并检查合并后的区域。此处只测组合活动。固定二值集合在无状态单固定故障模型下保持检出并集，大电路本次没有重跑全部故障。正式实验须独立复核。</p><h3 id="拟验证的贡献">1.2 拟验证的贡献</h3><div class="scroller"><table><thead><tr class="header"><th>问题</th><th>实验如何回答</th></tr></thead><tbody><tr class="odd"><td>同样只看 K 个信号，怎样选才少犯代价高的错误？</td><td>给各选点法同一批候选。看它选中的向量比池中最好方案多翻转多少。</td></tr><tr class="even"><td>少看几个点能否节省时间？</td><td>把求出信号值所需的上游门仿真也计时，与仅用已知输入、全门增量计算比较。</td></tr><tr class="odd"><td>完整仿真次数有限，何时值得复核？</td><td>让三种策略使用相同次数，比较高风险漏报、选错损失以及最终序列。</td></tr></tbody></table></div><p>原稿的 FFR 分区、Ridge 回归与 PODEM 反馈主线保留。首版先做固定候选对比、实际计时和闭环生成验证。下文的阈值、预算与周次是建议配置，正式实验前按<a href="#quiz">方向选择题</a>冻结。</p><h2 id="主项目与对照流程">2　主项目与对照流程</h2><p><strong>图 1　主项目的离线准备与生成反馈</strong></p><section class="flow"><div class="bar">BENCH 网表与原始命名网故障</div><div class="arrow">↓</div><div class="row"><div class="step"><b>普通 PODEM</b>G1 检出集合与活动上限</div><div class="step"><b>FFR 划分与合并</b>固定门到区域的映射</div><div class="step"><b>训练立方与前态</b>填 X 后全仿真获得标签</div></div><div class="arrow">↓</div><div class="step accent"><b>离线选点与校准</b>比较观察信号组合 → 拟合 Ridge → 冻结参数</div><div class="arrow">↓</div><div class="row"><div class="step"><b>当前目标</b>生成候选</div><div class="arrow">→</div><div class="step accent"><b>代理筛选</b>必要时精确复核</div><div class="arrow">→</div><div class="step"><b>提交向量</b>更新前态，循环至结束</div></div><div class="arrow">↓</div><div class="bar">独立重放整条序列　·　输出原结果与回退结果</div><div class="note">若活动偏好与检出冲突，优先保留故障检出。</div></section><p><strong>图 2　对照组共用同一套输入和验收程序</strong></p><section class="flow"><div class="bar">相同网表、故障、初态、位序、分区与时间上限</div><div class="arrow">↓</div><div class="row"><div class="step"><b>G1　原始生成</b>PODEM 默认填 0</div><div class="step"><b>G2　随机选择</b>同一候选接口</div><div class="step accent"><b>G3　稀疏代理</b>PI 或 PI 加内部点</div><div class="step"><b>G4　完整评分</b>含增量计算对照</div><div class="step"><b>G5　后处理</b>只重排 G1 的向量</div></div><div class="arrow">↓</div><div class="step accent"><b>共同验收</b>独立故障检查 → 活动重放 → 检出差集、累计、峰值、长度和时间</div><div class="note">额外把 G3 与 G1 交给同一个排序器，检验生成本身的收益。</div></section><p>G2 控制多生成候选带来的影响，G4 衡量相同候选池内的评分机会，G5 衡量纯顺序收益。再给 G3 施加与 G5 完全相同的排序器，比较 <strong>G3 重排后与 G5</strong>，检验生成阶段是否仍有额外收益。闭环一旦选了不同向量，后续前态会分叉，只有冻结候选实验能保证每池完全相同。</p><h2 id="指标计算与目标函数">3　指标、计算与目标函数</h2><h3 id="从一次翻转算到一条序列">3.1 从一次翻转算到一条序列</h3><p>对序列 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>p</mi><mi>N</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T=(p_1,\ldots,p_N)</annotation></semantics></math>，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>0</mn></msub><annotation encoding="application/x-tex">p_0</annotation></semantics></math> 为全零主输入。先仿真到稳定，得到各门初值。计入从初态到第一条的变化，末尾不额外归零。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_i(p)</annotation></semantics></math> 为输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 下原始门 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 的稳定输出，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>i</mi></msub><annotation encoding="application/x-tex">f_i</annotation></semantics></math> 是连接到下游门输入脚的次数。</p><p><div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle mathvariant="bold"><mn>1</mn></mstyle><mo stretchy="false" form="prefix">{</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -66,13 +195,13 @@ C_{\mathrm{obs}}(S)=\frac{1}{m}\sum_{j=1}^{m}\frac{|U_j(S)|}{|G|},
 \min_{\beta_r,c_r}\sum_t (y_{tr}-c_r-x_t^\top\beta_r)^2+\lambda\|\beta_r\|_2^2,\qquad
 \hat A_r=\min(W_r,\max(0,c_r+x^\top\beta_r)).
 </annotation></semantics></math><small>(7)</small></div></p><p>特征用训练集统计量标准化，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 在开发集选择。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>r</mi></msub><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\sum_r\hat A_r</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>max</mo><mi>r</mi></msub><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\max_r\hat A_r</annotation></semantics></math> 代入第 3 章的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>。目标故障能否检出始终由逻辑检查决定。若目标检查已经产生全部门值，完整评分对照可直接复用，取值和验证时间仍须计入。</p><p><strong>何时复核。</strong> 用独立校准集统计一步全局预测绝对误差的第 95 百分位 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>a</mi></msub><annotation encoding="application/x-tex">e_a</annotation></semantics></math>，同理求区域最大值误差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>h</mi></msub><annotation encoding="application/x-tex">e_h</annotation></semantics></math>。两个领先候选同档且全局差不超过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>e</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">2e_a</annotation></semantics></math>，或全局预测距全局限值不超过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>a</mi></msub><annotation encoding="application/x-tex">e_a</annotation></semantics></math>，或局部预测距局部限值不超过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>h</mi></msub><annotation encoding="application/x-tex">e_h</annotation></semantics></math> 时，优先复核。误差带只作触发信号。冻结池共 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> 个候选时给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>0.05</mn><mi>M</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor0.05M\rfloor</annotation></semantics></math> 次完整评分，按靠近限值、领先差小、固定 ID 的次序分配。随机与周期组用同等次数。在线只能花已累积的额度，另报实际次数。每次查询只查一条候选，所有组都做末次独立验收。</p><p><strong>为何要预留下一步。</strong> c17 中，固定后八条，比较能检出网 22 固定为 0 故障的两个首向量。两组最终都检出 22 个故障。</p><div class="scroller"><table><thead><tr class="header"><th>首向量</th><th style="text-align: right;">从 00000 进入</th><th style="text-align: right;">到下一条 00110</th><th style="text-align: right;">前两步</th><th style="text-align: right;">全序列</th></tr></thead><tbody><tr class="odd"><td>10110</td><td style="text-align: right;">6</td><td style="text-align: right;">3</td><td style="text-align: right;"><strong>9</strong></td><td style="text-align: right;"><strong>45</strong></td></tr><tr class="even"><td>01010</td><td style="text-align: right;"><strong>5</strong></td><td style="text-align: right;">8</td><td style="text-align: right;">13</td><td style="text-align: right;">49</td></tr></tbody></table></div><p>只看第一步会多付 4 分。这里两条向量来自穷举的合法输入，未假定来自同一立方。另将 G1 的九条原向量穷举 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>!</mi><mo>=</mo><mn>362880</mn></mrow><annotation encoding="application/x-tex">9!=362880</annotation></semantics></math> 个顺序，最低累计为 21，普通输入近邻重排为 31。两者均只适用于这个固定集合。</p><p>首版逐条选。若能缓存下一池，再试两步代价 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mo>min</mo><mi>q</mi></msub><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a(s,p)+\min_q a(p,q)</annotation></semantics></math>，两跳都检查峰值，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> 为前态。比较一个向量与多个替代向量时，用同一入口与出口，计入中间每步、总长度和全序列检出。若选择流式施加，已提交部分不得回改，重排对照要另列为离线参考。</p><h2 id="实验与验收">5　实验与验收</h2><h3 id="固定条件与对照">5.1 固定条件与对照</h3><div class="scroller"><table><thead><tr class="header"><th>实验</th><th>改变什么</th><th>输出什么</th></tr></thead><tbody><tr class="odd"><td>E0 可行空间</td><td>G1、纯重排、同立方多填法</td><td>非单解池比例、真实代价有差异的池比例、可改善空间</td></tr><tr class="even"><td>E1 选点价值</td><td>同 K、同 Ridge，随机、相关去冗余、重构贪心、决策贪心</td><td>后悔值、绝对多付分、区域误差、高活动漏报</td></tr><tr class="odd"><td>E2 计算成本</td><td>PI、内部点、完整与增量仿真，冷缓存和实际缓存</td><td>训练成本、取值、推理、复核、验证、总墙钟和内存</td></tr><tr class="even"><td>E3 生成效果</td><td>G1–G5，另给 G3 同样的重排</td><td>检出差集、累计、两种峰值、向量数、回退率</td></tr><tr class="odd"><td>E4 复核价值</td><td>查询比例 0、1%、5%、10%、100%，随机、周期、自适应</td><td>实际查询数、纠正与改错次数、选错损失、超限率</td></tr><tr class="even"><td>E5 消融</td><td>去成本约束、去复核、只看当前或预看一步、旧加权分</td><td>哪个环节产生改善，是否值得增加复杂度</td></tr></tbody></table></div><p>相关去冗余法用候选点翻转与区域活动的绝对相关，减去与已选点平均绝对相关的 0.5 倍，首次冗余取 0，常量特征单列。重构法按各区 RMSE 除以训练标签标准差后的宏平均选点，常量区单报 MAE。危险事件定义为区域实际活动严格超过校准集该区第 95 百分位。漏报率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>N</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">FN/(TP+FN)</annotation></semantics></math>，没有正例报 NA。同时报误报率，避免把全部候选都标危险。</p><p><strong>旧目标的用途。</strong> 复跑原稿综合分 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>A</mi></msub><mo>=</mo><mi>A</mi><mi>/</mi><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mn>0.5</mn><msub><mo>max</mo><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>r</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>B</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.1</mn><mi>N</mi><mi>/</mi><msub><mi>N</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">J_A=A/A_0+0.5\max_{r,k}(A_r(k)/B_r)+0.1N/N_0</annotation></semantics></math>，其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>r</mi></msub><annotation encoding="application/x-tex">B_r</annotation></semantics></math> 为该区校准活动第 99 百分位与 1 的较大值。原选点分为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mrow><mi>n</mi><mi>R</mi></mrow><mo accent="true">¯</mo></mover><mo>+</mo><mn>2</mn><mspace width="0.167em"></mspace><mi>F</mi><mi>N</mi><mi>R</mi><mo>+</mo><mn>0.1</mn><mspace width="0.167em"></mspace><mi>N</mi><mi>R</mi><mi>M</mi><mi>S</mi><mi>E</mi><mo>+</mo><mn>0.1</mn><mspace width="0.167em"></mspace><msub><mi>C</mi><mstyle mathvariant="normal"><mi>o</mi><mi>b</mi><mi>s</mi></mstyle></msub></mrow><annotation encoding="application/x-tex">\overline{nR}+2\,FNR+0.1\,NRMSE+0.1\,C_{\mathrm{obs}}</annotation></semantics></math>。两式都越小越好，权重是实验假设。未取得校准数据时不填综合分。</p><h3 id="复现与防止高估">5.2 复现与防止高估</h3><ul><li><strong>电路</strong>　c17 只调试。正式组合组为 c880、c1355、c1908、c2670、c3540、c5315、c6288、c7552。c432、c499 的 XOR 暂未通过生成器验证，保留不适用状态。故障为原始 PI 和门输出命名网干线的 SA0、SA1，共 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mstyle mathvariant="normal"><mi>P</mi><mi>I</mi></mstyle></msub><mo>+</mo><msub><mi>n</mi><mstyle mathvariant="normal"><mi>g</mi><mi>a</mi><mi>t</mi><mi>e</mi></mstyle></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2(n_{\mathrm{PI}}+n_{\mathrm{gate}})</annotation></semantics></math> 个，不重复计人工输出和扇出分支。</li><li><strong>样本</strong>　每电路目标 4096 个前后状态对，随机与中性 ATPG 候选各半。训练、选择、校准、锁定测试分别为 2048、1024、512、512。另以 256 个同目标池做决策评价，按开发、选择、测试分 128、64、64 池。相同轨迹、立方和重复状态对跨两套数据统一分组，优先隔离，样本不足报实际量。若全池均为四候选，64 个测试池的 5% 预算即 12 次。</li><li><strong>预算</strong>　每区初取 1 点，比较 2、4 点和固定总 K。每池默认 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">Q=4</annotation></semantics></math>，比较 2、4、8。优先保留填 0，再试沿用前态、全 1 与随机。逐故障 1 秒、整电路 900 秒为首轮上限。分别给同候选数和同总时间结果。数据生成、选点与训练计入首次运行，另报复用成本。</li><li><strong>统计</strong>　随机组用种子 0–9，先按电路汇总种子，再做电路等权的配对比较，列出每电路原值及按电路重采样的 95% 区间。固定 G1 不复制成十次独立样本。整电路超时、缺失故障、峰值越限、长度超限分别记录，保留回退前成绩。若宣称多数适用电路改善，要求八个中至少五个通过约束且累计改善超过 1%。该阈值沿用项目实用口径，另报相对 G5 的胜负。</li></ul><h3 id="怎样从活动扩展至热管理">5.3 怎样从活动扩展至热管理</h3><div class="scroller"><table><colgroup><col style="width: 50%" /><col style="width: 50%" /></colgroup><thead><tr class="header"><th>证据层级</th><th>必备输入与输出</th></tr></thead><tbody><tr class="odd"><td>当前组合逻辑</td><td>零延迟稳定门值 → WSA。没有延迟、毛刺、负载电容或真实时间，不能给出瓦特、焦耳或摄氏度。</td></tr><tr class="even"><td>全扫描仿真</td><td>先从 s298、s344 试点。固定链序、反相、初态、移入移出重叠和发射捕获时钟。逐移位周期累计并报告均值和峰值，捕获窗口单列活动峰值、尾部和超限次数。</td></tr><tr class="odd"><td>功率与温度</td><td>具备标定功率模型与时长后，分块轨迹 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>r</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_r(t)</annotation></semantics></math> 给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msub><mo>∑</mo><mrow><mi>r</mi><mo>,</mo><mi>t</mi></mrow></msub><msub><mi>P</mi><mi>r</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">E=\sum_{r,t}P_r(t)\Delta t</annotation></semantics></math>。结合布局、初温、边界和热阻热容做瞬态仿真，报告最高温度、热点位置、区间温差和超温时长。IR-drop 另需供电网络及电流波形。</td></tr></tbody></table></div><h2 id="阶段路线与交付">6　阶段路线与交付</h2><div class="scroller"><table><thead><tr class="header"><th>阶段与建议周次</th><th>最先做的事</th><th>可交付成果</th><th>通过条件</th></tr></thead><tbody><tr class="odd"><td>S0 · 第 1 周</td><td>校验 G1 的网表、位序和初态</td><td>基线清单、故障表、逐步活动表</td><td>c17 为 22/22、9 条、累计 45、峰值 8</td></tr><tr class="even"><td>S1 · 第 2 周</td><td>固定向量只改顺序，冻结逻辑分区</td><td>重排脚本、分区表、三种活动对比表</td><td>原序列逐步复算一致，重排前后向量集合相同</td></tr><tr class="odd"><td>S2 · 第 3–4 周</td><td>在 PODEM 填 0 前导出立方</td><td>候选池、目标检出记录、数据切分清单</td><td>每池同目标、同前态，能识别无选择空间的池</td></tr><tr class="even"><td>S3 · 第 5–7 周</td><td>固定候选池比较选点与代理</td><td>选点表、模型、留出集排名和误差表</td><td>每个结果能回到具体候选及其真实代价</td></tr><tr class="odd"><td>S4 · 第 8–9 周</td><td>测取值、推理、复核的实际开销</td><td>分段计时表、复核记录、成本曲线</td><td>同查询数对比，能解释省时或变慢的原因</td></tr><tr class="even"><td>S5 · 第 10–13 周</td><td>接入生成循环，运行 G1–G5</td><td>最终序列、故障差集、峰值与回退表</td><td>原始结果和回退结果分列，失败电路保留</td></tr><tr class="odd"><td>S6 · 第 14–16 周</td><td>锁定配置并跑完整电路组</td><td>论文图表、复现包、研究边界说明</td><td>一条命令复现主表，结论能追溯到日志</td></tr></tbody></table></div><p>阶段文件、复核命令、未通过时的排查和论文图表见<a href="#plan">可勾选的执行清单</a>。首版沿用 Python 和 PodemQuest，计时确认瓶颈后再考虑 C++。仅当输入与线性模型留下可重复的排序误差时，再检验 MLP 或图特征。若候选池本身缺少自由度，优先扩展多立方或 PODEM 分支排序。</p><h2 id="核心文献先后顺序">7　核心文献先后顺序</h2><p>先用前三篇做出固定重排和候选生成基线，随后检验观察信号的增量价值，最后复核最坏区域。到<a href="#read">文献阅读</a>逐篇勾选、写笔记，查看分阶段补读材料。</p><div class="scroller"><table><thead><tr><th>次序</th><th>文献与来源</th><th>精读重点</th><th>实验交付</th></tr></thead><tbody><tr><td>1 · S1</td><td><a href="https://www.jsjkx.com/CN/10.11896/j.issn.1002-137X.2018.02.043" target="_blank" rel="noreferrer noopener">R012 · 海明排序与无关位填充</a></td><td>只换顺序能省多少？先看排序与填充的先后关系。</td><td>固定 G1 二值集合，只重排。列出累计 WSA、全局峰值与区域峰值，单独记录耗时。</td></tr><tr><td>2 · S2</td><td><a href="https://doi.org/10.1109/VTS.2005.60" target="_blank" rel="noreferrer noopener">R004 · 低捕获活动的测试生成</a></td><td>读 §3.1 和 X 填充示例。哪些输入位能改，原文如何定义捕获变化？</td><td>在填 0 前导出立方，固定前态和目标，只改 X。逐条复核候选能否检出目标。</td></tr><tr><td>3 · S2</td><td><a href="https://doi.org/10.1109/VTS.2006.8" target="_blank" rel="noreferrer noopener">R005 · 生成中的功耗冲突与回溯</a></td><td>看 C-conflict 及冲突恢复。若低活动候选不能检出目标，怎样继续搜索？</td><td>画出 PODEM 保存状态、尝试替代、恢复原解的路径。记录检出失败和活动超限两类原因。</td></tr><tr><td>4 · S3</td><td><a href="https://doi.org/10.1109/TPAMI.2005.159" target="_blank" rel="noreferrer noopener">R017 · mRMR 互信息选点</a></td><td>读增量选择准则。信号和区域多相关？与已选信号重复了多少信息？</td><td>固定 K，对比互信息 mRMR、相关去冗余与决策损失。可试训练集分位数分箱，8 档仅作实验参数。</td></tr><tr><td>5 · S3</td><td><a href="https://doi.org/10.1145/3352460.3358322" target="_blank" rel="noreferrer noopener">R018 · Simmani 自动选信号</a></td><td>读轨迹聚类、回归建模和 §5.4。少量信号怎样代表区域变化？</td><td>构造状态对 × 信号矩阵，用聚类代表点加 Ridge 作对照。在留出 ATPG 候选上测区域误差和后悔值。</td></tr><tr><td>6 · S3–S4</td><td><a href="https://doi.org/10.1145/3466752.3480064" target="_blank" rel="noreferrer noopener">R019 · APOLLO 稀疏功耗建模</a></td><td>读 MCP 特征选择和逐周期建模。新增一个信号能换来多少精度？</td><td>画 K 与后悔值、漏报率、取值时间的曲线。另算扇入锥并集，区分硬件计数成本与软件求值成本。</td></tr><tr><td>7 · S3–S4</td><td><a href="https://doi.org/10.1109/ITC51656.2023.00037" target="_blank" rel="noreferrer noopener">R020 · ATPG 功率与温度预测</a></td><td>读图 3、§III.C–F 与 §IV.A。第 211 页明确实验只含移位周期。</td><td>先比较仅用 PI 与加入内部点，分列耗时、存储和误差。进入扫描阶段后，增加仅用已知 FF 状态的对照。</td></tr><tr><td>8 · S5</td><td><a href="https://doi.org/10.1109/ETS.2016.7519327" target="_blank" rel="noreferrer noopener">R013 · 区域捕获活动的 SAT 后处理</a></td><td>读风险区域识别和向量替换。全局活动下降时，局部会不会更糟？</td><td>同分区比较 G1、代理生成和后处理。列出最坏区域、逐区峰值与漏失故障。扫描版再复现 SAT 替换。</td></tr></tbody></table></div><h2 id="参考文献与-ieee-检索说明">8　参考文献与 IEEE 检索说明</h2><p>以下编号沿用文献总索引，<a href="#read">阅读表</a>另附按需扩展项。</p><ul><li>R001　Girard P, Nicolici N, Wen X, eds. <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1007/978-1-4419-0928-2">Power-Aware Testing and Test Strategies for Low Power Devices</a>. Springer, 2010.</li><li>R004　Wen X, et al. <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1109/VTS.2005.60">On Low-Capture-Power Test Generation for Scan Testing</a>. VTS, 2005.</li><li>R005　Wen X, et al. <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1109/VTS.2006.8">A New ATPG Method for Efficient Capture Power Reduction During Scan Testing</a>. VTS, 2006.</li><li>R009　Li J, et al. <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1109/TVLSI.2009.2019980">X-Filling for Simultaneous Shift- and Capture-Power Reduction in At-Speed Scan-Based Testing</a>. IEEE TVLSI, 2010.</li><li>R012　谈恩民、范玉祥．<a target="_blank" rel="noreferrer noopener" href="https://www.jsjkx.com/CN/10.11896/j.issn.1002-137X.2018.02.043">一种基于海明排序进行无关位填充的低功耗测试向量优化方法</a>．计算机科学，2018。</li><li>R013　Eggersglüß S, Miyase K, Wen X. <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1109/ETS.2016.7519327">SAT-Based Post-Processing for Regional Capture Power Reduction in At-Speed Scan Test Generation</a>. ETS, 2016.</li><li>R017　Peng H, Long F, Ding C. <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1109/TPAMI.2005.159">Feature Selection Based on Mutual Information</a>. IEEE TPAMI, 2005.</li><li>R018　Kim D, et al. <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1145/3352460.3358322">Simmani</a>. MICRO, 2019.</li><li>R020　Liang Z J, et al. <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1109/ITC51656.2023.00037">High-Speed, Low-Storage Power and Thermal Predictions for ATPG Test Patterns</a>. ITC, 2023, 206–215.</li><li>R026　Skadron K, et al. <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1145/859618.859620">Temperature-Aware Microarchitecture</a>. ISCA, 2003.</li><li>R038　Iwagaki T, Ohtake S. <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1109/IDT.2007.4437432">Generation of Power-Constrained Scan Tests and Its Difficulty</a>. IDT, 2007, 71–76.</li></ul><h3 id="年-12-月-13-日检索更新">2026 年 12 月 13 日检索更新</h3><p>以 low-power ATPG、scan-shift power、capture power、test generation、pattern compaction 等词核查 IEEE Xplore 可检索记录和 ITC、ATS 会议资料。未确认 12 月 9 日至 13 日新增且直接匹配的 IEEE 论文。下表区分近期记录与本地补收。</p><div class="scroller"><table><colgroup><col style="width: 33%" /><col style="width: 33%" /><col style="width: 33%" /></colgroup><thead><tr class="header"><th>记录</th><th>已核实的内容</th><th>对本研究的影响</th></tr></thead><tbody><tr class="odd"><td>R022 / R036</td><td><a target="_blank" rel="noreferrer noopener" href="https://ats2026.tw/oral-sessions">InF-ATPG 的 ATS 报告 RS5-2</a>与 <a target="_blank" rel="noreferrer noopener" href="https://doi.org/10.1109/ITC64303.2026.00016">DEFT，ITC 2026</a> 已有本地作者稿</td><td>借鉴 FFR 搜索与部分赋值，区分生成质量和活动降低</td></tr><tr class="even"><td>R037</td><td><a target="_blank" rel="noreferrer noopener" href="https://ats2026.tw/oral-sessions">ATS 2026，RS4-3</a> 公开摘要介绍汉明变化与扇出特征，全文待补</td><td>在移位实验加低成本输入对照</td></tr><tr class="odd"><td>R039</td><td><a target="_blank" rel="noreferrer noopener" href="https://ieeexplore.ieee.org/abstract/document/11779496">Chao 等，ITC 2026</a> 讨论测试生成效率，11 月 16 日收录。保留<a target="_blank" rel="noreferrer noopener" href="https://past.date-conference.com/proceedings-archive/2026/DATA/phdf-posters/4005_poster.pdf">同作者 DATE 海报</a>，ITC 全文待补</td><td>控制精简和仿真成本，单报新增检出</td></tr><tr class="even"><td>R020 / R038</td><td>前者由本机补全，后者从 <a target="_blank" rel="noreferrer noopener" href="https://dspace.jaist.ac.jp/dspace/handle/10119/7800">JAIST</a> 下载</td><td>R020 第 211 页限定移位周期。R038 表 4 说明需分别记录限值与可检测性</td></tr></tbody></table></div>
-<footer>低功耗 ATPG 研究项目　·　<a href="#report">开题报告</a>　·　<a href="#plan">项目路线</a>　·　<a href="#read">文献阅读</a>　·　<a href="#quiz">研究方向选择题</a></footer>
+<footer>低功耗 ATPG 研究项目　·　<a href="#report">开题报告</a>　·　<a href="#plan">项目路线</a>　·　<a href="#read">文献阅读</a>　·　<a href="#quiz">研究方向选择题</a>　·　<a href="#map">思维导图</a></footer>
 </article>
 <article class="paper" id="page-plan" data-key="plan" aria-labelledby="tab-plan" hidden>
 <h1 id="低功耗-atpg-项目阶段路线图与交付清单">低功耗 ATPG 项目阶段路线图与交付清单</h1><div class="tools"><span data-ui="summary" aria-live="polite" aria-atomic="true"></span><button data-ui="export" type="button">下载进度</button><small data-ui="note"></small></div><p><strong>当前位置在 S1。</strong> 普通 PODEM 已经有归档结果，固定向量重排已完成预实验。首先用 c17 排查计算，再用 c880 和 c1355 检查两类峰值。首次修改生成器只做一件事，保存填充前的 X。以下按 16 周安排，进度以交付物为准。</p><div class="scroller"><table><thead><tr class="header"><th>阶段与建议周次</th><th>最先做的事</th><th>可交付成果</th><th>通过条件</th></tr></thead><tbody><tr class="odd"><td>S0 · 第 1 周</td><td>校验 G1 的网表、位序和初态</td><td>基线清单、故障表、逐步活动表</td><td>c17 为 22/22、9 条、累计 45、峰值 8</td></tr><tr class="even"><td>S1 · 第 2 周</td><td>固定向量只改顺序，冻结逻辑分区</td><td>重排脚本、分区表、三种活动对比表</td><td>原序列逐步复算一致，重排前后向量集合相同</td></tr><tr class="odd"><td>S2 · 第 3–4 周</td><td>在 PODEM 填 0 前导出立方</td><td>候选池、目标检出记录、数据切分清单</td><td>每池同目标、同前态，能识别无选择空间的池</td></tr><tr class="even"><td>S3 · 第 5–7 周</td><td>固定候选池比较选点与代理</td><td>选点表、模型、留出集排名和误差表</td><td>每个结果能回到具体候选及其真实代价</td></tr><tr class="odd"><td>S4 · 第 8–9 周</td><td>测取值、推理、复核的实际开销</td><td>分段计时表、复核记录、成本曲线</td><td>同查询数对比，能解释省时或变慢的原因</td></tr><tr class="even"><td>S5 · 第 10–13 周</td><td>接入生成循环，运行 G1–G5</td><td>最终序列、故障差集、峰值与回退表</td><td>原始结果和回退结果分列，失败电路保留</td></tr><tr class="odd"><td>S6 · 第 14–16 周</td><td>锁定配置并跑完整电路组</td><td>论文图表、复现包、研究边界说明</td><td>一条命令复现主表，结论能追溯到日志</td></tr></tbody></table></div><h2 id="今天能完成的第一轮复核">今天能完成的第一轮复核</h2><p>在项目电脑上打开 G1 汇总表、本次重排结果和评分标准。在项目电脑的开题报告文件夹用 Python 3.10 以上运行。脚本只读归档，不覆盖任何结果。</p><pre class="powershell"><code>python &quot;.\复核G1与向量重排_20261213-1248.py&quot;</code></pre><p>在 Ubuntu 上需要重新生成原始 c17 时，使用现有入口，保留新的输出目录。</p><pre class="bash"><code>source ~/environment/atpg_selection/bin/activate
 cd ~/project/low_power
 python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list"><li><label><input type="checkbox"><span>看 c17 的逐步 WSA，预期为 6、3、8、5、0、3、8、6、6。</span></label></li><li><label><input type="checkbox"><span>看 c880。重排后累计 16346 → 9348，全局峰值 238 → 272。</span></label></li><li><label><input type="checkbox"><span>看 c1355。重排后累计 60690 → 42615，原始 FFR 区域峰值 25 → 31。</span></label></li><li><label><input type="checkbox"><span>填写<a href="#quiz">五道选择题</a>，把准备采用的约束和比较对象记录到实验配置。若尚未决定，前两阶段仍可继续。</span></label></li></ul><h2 id="s0-和-s1-先把对照做扎实">S0 和 S1　先把对照做扎实</h2><p><strong>起点</strong>　运行指南与归档代码。复核脚本和 CSV 已交付。下列其他文件名为后续建议产物。</p><ul class="task-list"><li><label><input type="checkbox"><span>冻结 G1 的网表哈希、故障清单、PI 位序、初态、去重和超时。保留 c432、c499 不适用的原因。</span></label></li><li><label><input type="checkbox"><span>实现 G5 的输入汉明近邻重排。原始 G1、重排后 G1 都用同一独立程序重放，比较故障 ID 集合。记录排序本身时间。</span></label></li><li><label><input type="checkbox"><span>从原始 FFR 开始，合并至约 64 门，输出每个门唯一所属区。对 G1 和 G5 重新计算相同划分的局部峰值。另留原 FFR 结果。</span></label></li></ul><p><strong>交付</strong>　<code>protocol.json</code>、<code>region_map.json</code>、<code>g1_g5.csv</code>、顺序文件和故障差集。若累计不同，先对齐第一处不同的门输出，检查全零 PI 仿真、初末边界和扇出计数。若分区改变引起累计变化，检查遗漏或重复计门。读 R001、R012。</p><h2 id="s2-让-podem-给出可比较的解">S2　让 PODEM 给出可比较的解</h2><ul class="task-list"><li><label><input type="checkbox"><span>在工作副本搜索 bounded_podem.py 中的生成调用，并追踪到 PODEM 成功返回、X 填 0 之前。已有二值文件无法恢复哪些位置曾经是 X。</span></label></li><li><label><input type="checkbox"><span>先在 c17 保留原填法，再试沿用上一向量、全 1 和固定种子随机填充。只改变 X，去除同池重复解，保留原填法的候选 ID。验证每个候选能检出当前故障。</span></label></li><li><label><input type="checkbox"><span>对 c880 和 c1355 统计可变位比例、至少有两个不同合法解的比例，以及池内活动差非零的比例。先查看 10 个池。单解和无代价差的比例必须报告。</span></label></li><li><label><input type="checkbox"><span>先按轨迹、立方与重复状态对分组再切分，离线全仿真标签只进评分端。检查各集合 ID 交集为空。</span></label></li></ul><p><strong>交付</strong>　<code>cubes.jsonl</code>、<code>pools.jsonl</code>、<code>labels.csv</code>、<code>splits.json</code>。每行至少含电路、目标、前态、立方、候选 ID、二值输入、目标检出和各区活动。若全是单解，先查 X 是否被提前填完。若确实没有选择空间，再引入同故障多立方，单列实验。读 R004、R005。</p><h2 id="s3-先做固定候选实验再决定是否需要神经网络">S3　先做固定候选实验，再决定是否需要神经网络</h2><ul class="task-list"><li><label><input type="checkbox"><span>用相同 PI 状态对特征训练 Ridge。只给模型已经可用的量。增加内部点后，特征按 00、01、10、11 表示。</span></label></li><li><label><input type="checkbox"><span>同 K、同分区、同训练量比较随机、相关去冗余、重构误差贪心、决策损失贪心。每次只替换选点规则。</span></label></li><li><label><input type="checkbox"><span>在锁定测试池上输出每个方法的选择、完整仿真最佳候选、代价差、峰值漏报与新增门数。保存一个拟合准却选错的反例。</span></label></li></ul><p><strong>交付</strong>　<code>selected_signals.json</code>、模型参数、<code>pool_scores.csv</code>、K 与后悔值曲线。若完整评分也几乎不能改善，回 S2 查候选多样性。若 PI 已经足够，保留这个结论。若模型在复杂区域稳定选错，再用同预算的 MLP 或图特征检验。读 R018、R020。</p><h2 id="s4-算清代理是否真的节约时间">S4　算清代理是否真的节约时间</h2><ul class="task-list"><li><label><input type="checkbox"><span>冷缓存、实际可复用缓存各测一轮。单列候选生成、目标验证、门求值、推理、完整复核、末次独立验收和内存峰值。</span></label></li><li><label><input type="checkbox"><span>与增量完整评分比较。如果验证已算出全部正常门值，给完整评分组同等缓存。分开报告一次性成本及每轮成本。</span></label></li><li><label><input type="checkbox"><span>按报告第 4 章比较随机、周期、低置信度复核。把每次候选 ID、触发原因、查询前后选择和实际查询数落盘。</span></label></li></ul><p><strong>交付</strong>　<code>timing.csv</code>、<code>queries.jsonl</code> 和查询比例曲线。若代理慢，优先减少重复计算或改用 PI。若仍慢，保留排序质量结果，删去加速主张。读 R039 摘要和相关海报。</p><h2 id="s5-让代理进入生成循环">S5　让代理进入生成循环</h2><ul class="task-list"><li><label><input type="checkbox"><span>用同样的故障顺序、起点、种子和资源跑 G1–G5。先 c17，再 c880 与 c1355。G3 另做一版与 G5 同样的末端重排。</span></label></li><li><label><input type="checkbox"><span>每次提交后更新前态。目标失败就尝试下一个，必要时回到 G1。若全部超过活动限制，先保检出并记录超限。对完整序列重放、检查漏失故障。</span></label></li><li><label><input type="checkbox"><span>记录优化原始结果、被拒原因、回退后实际交付结果。若回退，单独报告回退率。保守交付可仍用 G1，不能把这次记作优化获胜。</span></label></li></ul><p><strong>交付</strong>　每组的 <code>patterns.txt</code>、<code>faults.csv</code>、<code>activity.csv</code>、<code>decisions.jsonl</code>、<code>comparison.json</code>。若局部选得好而整条序列更差，先查下一跳代价和去重位置，再做两步预看实验。读 R013、R038。</p><h2 id="s6-完成正式比较和开题后的论文材料">S6　完成正式比较和开题后的论文材料</h2><ul class="task-list"><li><label><input type="checkbox"><span>冻结电路名、适用范围、资源、配置哈希及代码快照，批跑八个正式电路。调参用过的电路与真正未见过的电路分开报告。</span></label></li><li><label><input type="checkbox"><span>每电路先汇总随机种子，再按电路等权汇总。保留每个不适用、超时、失败及回退状态。</span></label></li><li><label><input type="checkbox"><span>保存从原始日志重建表格的命令，在新目录复现。逐条核对正文的结论、单位与证据等级。</span></label></li></ul><div class="scroller"><table><thead><tr class="header"><th>论文图表</th><th>横轴或分组</th><th>纵轴或必须列出的字段</th></tr></thead><tbody><tr class="odd"><td>表 1　基线与可优化空间</td><td>电路</td><td>门数、故障集合规模、向量数、多解比例、非零代价差比例</td></tr><tr class="even"><td>图 1　选择质量</td><td>K、四种选点、PI 对照</td><td>绝对和归一化后悔值、危险候选漏报率</td></tr><tr class="odd"><td>图 2　代理成本</td><td>完整、增量、PI、内部点</td><td>取值、推理、复核、验收和端到端时间</td></tr><tr class="even"><td>图 3　复核是否划算</td><td>实际精确查询比例</td><td>错选率、峰值超限、累计 WSA</td></tr><tr class="odd"><td>表 2　生成效果</td><td>G1–G5、同重排附加组</td><td>漏失故障数、累计、两种峰值、长度、用时、失败和回退</td></tr><tr class="even"><td>表 3　消融</td><td>去决策项、去成本项、去复核、开关预看</td><td>相对主方法的配对差与适用电路数</td></tr></tbody></table></div><p><strong>扩展入口</strong>　有扫描链和逐周期波形后另建扫描基线，读 R009、R037。具备功率标定、物理分区及热参数后读 R026。若选边生成边测试，先在软件仿真器做有界队列，分别报告首条向量延迟、总墙钟时间与等待时间。已施加向量不能撤回，需在提交前完成验证。</p>
-<footer>低功耗 ATPG 研究项目　·　<a href="#report">开题报告</a>　·　<a href="#plan">项目路线</a>　·　<a href="#read">文献阅读</a>　·　<a href="#quiz">研究方向选择题</a></footer>
+<footer>低功耗 ATPG 研究项目　·　<a href="#report">开题报告</a>　·　<a href="#plan">项目路线</a>　·　<a href="#read">文献阅读</a>　·　<a href="#quiz">研究方向选择题</a>　·　<a href="#map">思维导图</a></footer>
 </article>
 <article class="paper" id="page-read" data-key="read" aria-labelledby="tab-read" hidden>
 <h1 id="低功耗-atpg-核心文献阅读顺序">文献阅读与笔记</h1>
@@ -231,12 +360,73 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
 </table></section>
 <details class="checkref" id="一篇读完怎样验收"><summary>一篇读完怎样验收　·　保留原有的自查清单</summary><div class="checktools"><span data-ui="summary"></span><button data-ui="export" type="button">下载自查记录</button><small data-ui="note"></small></div><ul class="task-list"><li><label><input type="checkbox"><span>用一句话写出原文处理哪种电路、什么故障、在哪个阶段降活动。</span></label></li><li><label><input type="checkbox"><span>摘出一个可复算的指标，并写明输入、单位、何时拿得到，记录页码。</span></label></li><li><label><input type="checkbox"><span>写下一项能直接复用的设计和一项必须重做的假设。</span></label></li><li><label><input type="checkbox"><span>明确新增实验组和固定的变量，说明什么结果会推翻自己的预期。</span></label></li></ul><p>例如，R020 第 211 页限定了移位周期。读完应增加“只用移位时可知 FF 状态”的对照，并分别测 FF 读出和内部扇入锥耗时。若当前只有 c880 的组合输入，就先做 PI 状态版，在论文里注明这只是方法借鉴。</p><p>部分出版页面需学校或机构权限。</p></details>
 <p class="hint">勾选表示读过该条目所列材料。R037、R039 目前可读摘要，R039 另附同作者海报。笔记只留在本地，公开网站链接和答卷链接都不含阅读笔记。</p>
-<footer>低功耗 ATPG 研究项目　·　<a href="#report">开题报告</a>　·　<a href="#plan">项目路线</a>　·　<a href="#read">文献阅读</a>　·　<a href="#quiz">研究方向选择题</a></footer>
+<footer>低功耗 ATPG 研究项目　·　<a href="#report">开题报告</a>　·　<a href="#plan">项目路线</a>　·　<a href="#read">文献阅读</a>　·　<a href="#quiz">研究方向选择题</a>　·　<a href="#map">思维导图</a></footer>
 </article>
 <article class="paper" id="page-quiz" data-key="quiz" aria-labelledby="tab-quiz" hidden>
 <h1 id="低功耗-atpg-开题方向选择题">低功耗 ATPG 开题方向选择题</h1><div class="tools"><span data-ui="summary" aria-live="polite" aria-atomic="true"></span><button data-ui="share" type="button">复制答卷链接</button><button data-ui="export" type="button">下载答卷</button><small data-ui="note"></small></div><div id="sync-message" role="status" hidden></div><aside id="shared-preview" hidden></aside><p class="hint">点击选项即可保存到当前浏览器。跨设备查看或交给 Codex 时，请复制答卷链接。普通网址不带答案，持有答卷链接的人能看到你分享的那次选择。</p><p>每题单选。建议在正式实验前确认。五题分别决定论文主张、峰值容忍度、向量长度、生成方式和证据范围。故障检测集合必须保持，所有方案共用这条要求。</p><h2 id="第一篇论文必须证明什么">1　第一篇论文必须证明什么？</h2><p>这决定 S3 之后的主实验，以及负结果出现时还能支持什么结论。</p><ul class="task-list"><li><label><input type="radio" name="q0" value="A"><span>A　选点有用。在同样 K 个内部点下，用决策损失选点比相关性或重构误差更少选错，最终序列也要独立验证。</span></label></li><li><label><input type="radio" name="q0" value="B"><span>B　计算更快。在相同检出和活动质量下，端到端时间优于增量完整评分。取值、训练、推理和验证都计时。</span></label></li><li><label><input type="radio" name="q0" value="C"><span>C　改变搜索本身。让代理参与 PODEM 分支与回溯，补做部分赋值、搜索节点数、超时和求解成功率实验。</span></label></li></ul><h2 id="累计明显下降但峰值升高能否算成功">2　累计明显下降，但峰值升高，能否算成功？</h2><p>c880 的输入近邻重排让累计下降 42.81%，全局峰值从 238 升到 272。c1355 的局部峰值从 25 升到 31。</p><ul class="task-list"><li><label><input type="radio" name="q1" value="A"><span>A　两种峰值都不许超过 G1。在合格方案中选累计最低者。两个例子都不通过。</span></label></li><li><label><input type="radio" name="q1" value="B"><span>B　允许小幅升高。两种峰值均最多增加 5%，在合格方案中选累计最低者。这两个例子仍不通过。</span></label></li><li><label><input type="radio" name="q1" value="C"><span>C　展示权衡。绘制累计、全局峰值和局部峰值的非支配解，允许保留有得有失的方案，放弃单一胜者。</span></label></li></ul><h2 id="为了降低峰值能否增加向量数">3　为了降低峰值，能否增加向量数？</h2><p>设原来 100 条。改成 104 条后，两种峰值和累计活动都下降，故障集合保持。</p><ul class="task-list"><li><label><input type="radio" name="q2" value="A"><span>A　不允许增加。按首次去重后的条数比较，104 条方案不能入选。</span></label></li><li><label><input type="radio" name="q2" value="B"><span>B　最多增加 5%。上述方案可继续比较。扫描实验要补计新增移位、捕获和测试时长。</span></label></li><li><label><input type="radio" name="q2" value="C"><span>C　直接限制实际测试时长。必须先有扫描链长、时钟和调度协议，才能判断 104 条是否可用。</span></label></li></ul><h2 id="生成向量时能提前看到后面的候选吗">4　生成向量时能提前看到后面的候选吗？</h2><p>c17 里第一步少 1 分，下一步却多花 5 分。是否允许等待下一条，会改变算法能够利用的信息。</p><ul class="task-list"><li><label><input type="radio" name="q3" value="A"><span>A　先做逐条生成，结束后统一验收。允许离线重排做对照，主方法按真实前态选当前向量。</span></label></li><li><label><input type="radio" name="q3" value="B"><span>B　允许预存下一池。增加两步比较，报告额外仿真和等待时间，禁止读取更远的未来。</span></label></li><li><label><input type="radio" name="q3" value="C"><span>C　要求边生成边施加。首版加入软件仿真队列和提交前验证。已施加部分不可重排或撤销，离线方法只供参考。</span></label></li></ul><h2 id="第一篇论文必须交付到哪种证据">5　第一篇论文必须交付到哪种证据？</h2><p>这决定 S6 的范围和需要补齐的输入。如果写“温度下降”，必须提供对应的热仿真依据。</p><ul class="task-list"><li><label><input type="radio" name="q4" value="A"><span>A　组合门级活动。用已跑通的 ISCAS’85，结论限定为累计与峰值 WSA。</span></label></li><li><label><input type="radio" name="q4" value="B"><span>B　逐周期扫描活动。增加 ISCAS’89、扫描链、装载与捕获协议，分别报告 shift 与 capture 活动。</span></label></li><li><label><input type="radio" name="q4" value="C"><span>C　带物理模型的功率与温度。除扫描外还要有单元库、时序活动、功率标定、布局、封装和热边界。</span></label></li></ul><h2 id="我的选择">我的选择</h2><p data-ui="answers"></p><p><strong>推荐起步组合为 1A、2A、3A、4A、5A。</strong> 这与报告中的暂定配置一致，能直接使用现有 G1，并把“观察点是否有用”拆出来验证。若导师明确要求 shift 和 capture，把第 5 题改为 B，并把扫描协议提前至 S1。</p><ul><li>第 3 题选 C 时，第 5 题至少选 B，且需要实际的时序设置。</li><li>第 4 题选 C 时，增加提交前风险检查及不可撤销前缀的故障补齐策略。G5 的离线结果不参与流式速度排名。</li><li>第 2 题选 B 时同步调整训练、候选排序和最终验收的阈值。选 C 时需按不同峰值预算重跑各组，报告非支配解。</li><li>同时选择 1C、4C 或 5C 中的多项时，建议拆成两个研究阶段，重新估算 16 周排期。</li></ul><p>K、Q、学习器、复核比例和 Python/C++ 的选择由对照实验与实际耗时决定，无需现在押注。</p>
-<footer>低功耗 ATPG 研究项目　·　<a href="#report">开题报告</a>　·　<a href="#plan">项目路线</a>　·　<a href="#read">文献阅读</a>　·　<a href="#quiz">研究方向选择题</a></footer>
+<footer>低功耗 ATPG 研究项目　·　<a href="#report">开题报告</a>　·　<a href="#plan">项目路线</a>　·　<a href="#read">文献阅读</a>　·　<a href="#quiz">研究方向选择题</a>　·　<a href="#map">思维导图</a></footer>
 </article>
+<article class="paper" id="page-map" data-key="map" aria-labelledby="tab-map" hidden>
+<h1 class="mm-sr">思维导图</h1>
+<div class="mm-head">
+ <button id="mm-boards" data-i="mind" title="切换或新建导图"><span id="mm-title">未命名导图</span><i data-i="down"></i></button>
+ <button id="mm-rename" data-i="pencil" title="重命名导图"></button>
+ <span class="mm-autosave" id="mm-status" role="status">正在打开…</span>
+ <div class="mm-grow"></div>
+ <button id="mm-undo" data-i="undo" title="撤销 (Ctrl+Z)" disabled></button>
+ <button id="mm-redo" data-i="redo" title="重做 (Ctrl+Shift+Z)" disabled></button>
+ <i class="mm-cut"></i>
+ <button id="mm-import" data-i="upload" title="导入 JSON 备份"><span>导入</span></button>
+ <input type="file" accept="application/json,.json" id="mm-file" hidden>
+ <button id="mm-export" data-i="download" title="导出图片或备份"><span>导出</span></button>
+ <button id="mm-save" class="mm-primary" data-i="save" title="保存到本机 (Ctrl+S)">保存</button>
+</div>
+<div id="mm-workspace">
+ <div id="mm-stage" tabindex="0" role="region" aria-label="思维导图画布。双击空白新建主题，拖动空白平移，滚轮或双指缩放。">
+  <svg id="mm-links" xmlns="http://www.w3.org/2000/svg" aria-label="连接线"><defs>
+   <marker id="mm-tip" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path fill="#287a77" d="M0 0 10 5 0 10 2 5Z"/></marker>
+  </defs><g id="mm-wires"></g></svg>
+  <div id="mm-world"></div>
+ </div>
+ <div id="mm-tools" class="mm-panel" role="toolbar" aria-label="画布工具">
+  <button data-mode="select" data-i="pointer" title="选择 (V)" aria-pressed="true"><span>选择</span></button>
+  <button data-mode="hand" data-i="hand" title="平移 (H)"><span>平移</span></button>
+  <i class="mm-cut"></i>
+  <button id="mm-add" data-i="plusbox" title="在画布中新建独立主题"><span>主题</span></button>
+  <button data-mode="link" data-i="link" title="连线 (L)"><span>连线</span></button>
+  <i class="mm-cut"></i>
+  <button id="mm-tidy" data-i="layout" title="按分支整理布局"><span>整理</span></button>
+ </div>
+ <div id="mm-context" class="mm-panel" role="toolbar" aria-label="选中项操作" hidden>
+  <button id="mm-child" data-i="child" title="添加子主题 (Tab)">子主题</button>
+  <button id="mm-sibling" data-i="branch" title="添加同级主题 (Enter)">同级</button>
+  <button id="mm-edit" data-i="pencil" title="编辑文字 (F2)">编辑</button>
+  <button id="mm-color" title="更换主题颜色" aria-expanded="false"><i class="mm-ink"></i><i data-i="down"></i></button>
+  <button id="mm-arrow" data-i="arrow" title="切换箭头">箭头</button>
+  <i class="mm-cut"></i>
+  <button id="mm-delete" class="mm-danger" data-i="trash" title="删除所选 (Delete)"></button>
+  <div id="mm-palette" class="mm-panel" hidden></div>
+ </div>
+ <div id="mm-prompt" role="status" hidden></div>
+ <div id="mm-guide" hidden><span class="mm-desktop">双击修改文字，点击两侧的 <b>＋</b> 添加分支</span><span class="mm-mobile">双击编辑，点 <b>＋</b> 添加分支</span></div>
+ <div class="mm-footer">
+  <button id="mm-help" class="mm-panel" data-i="help" title="操作指南"><span>操作指南</span></button>
+  <div class="mm-panel" id="mm-zoom">
+   <button id="mm-minus" data-i="minus" title="缩小"></button>
+   <button id="mm-scale" title="重置为 100%">100%</button>
+   <button id="mm-plus" data-i="plus" title="放大"></button>
+   <i class="mm-cut"></i>
+   <button id="mm-fit" data-i="fit" title="查看全部 (0)"></button>
+   <button id="mm-focus" data-i="expand" title="切换专注模式"></button>
+  </div>
+ </div>
+</div>
+<dialog id="mm-dialog" aria-labelledby="mm-heading">
+ <div class="mm-dialog-top"><strong id="mm-heading"></strong><button id="mm-close" data-i="close" title="关闭"></button></div>
+ <div id="mm-content"></div>
+</dialog>
+</article>
+
 </main><dialog id="pic-viewer" aria-label="阅读笔记图片预览"><header><span>图片预览</span><a id="pic-save" download>下载图片</a><button type="button" id="pic-zoom">原图大小</button><button type="button" id="pic-close" autofocus>关闭</button></header><div id="pic-scroll"><img id="pic-large" alt="笔记图片"></div></dialog><div id="toast" role="status" hidden></div><script>(function(){
 'use strict';
 const sections=Array.from(document.querySelectorAll('.paper')), tabs=Array.from(document.querySelectorAll('.switch a'));
@@ -728,4 +918,759 @@ document.addEventListener('click',e=>{
 window.addEventListener('popstate',navigate);
 window.addEventListener('hashchange',navigate);
 navigate();
-})();</script></body></html>
+})();</script>
+<script>
+// Standalone editor. Private data never leaves this origin.
+(() => {
+'use strict';
+const $ = id => document.getElementById('mm-'+id);
+const page = document.getElementById('page-map'), stage=$('stage'),world=$('world'),wires=$('wires'),context=$('context');
+const toast = (()=>{let timer;return message=>{let t=document.getElementById('toast');clearTimeout(timer);t.hidden=false;t.textContent=message;timer=setTimeout(()=>t.hidden=true,3000)}})();
+const iconPaths={
+ mind:'M8 12h3a2 2 0 0 0 2-2V6a2 2 0 0 1 2-2h2M8 12h9m-6 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2M2 9h6v6H2zM17 2h5v4h-5zM17 10h5v4h-5zM17 18h5v4h-5z',
+ down:'M6 9l6 6 6-6',pencil:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
+ undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6M21 11H10q-7 0-7 8',
+ upload:'M3 14v6h18v-6M12 15V3m-5 5 5-5 5 5',download:'M3 14v6h18v-6M12 3v12m-5-5 5 5 5-5',
+ save:'M4 3h13l4 4v14H3V3zM7 3v6h9V3M7 21v-8h10v8',
+ pointer:'M4 3l16 10-7 1 4 7-3 1-4-7-5 5z',
+ hand:'M6 13V6a1.7 1.7 0 0 1 3.4 0v5-7.3a1.7 1.7 0 0 1 3.4 0V11 5a1.7 1.7 0 0 1 3.4 0v7-4a1.7 1.7 0 0 1 3.4 0v7.5q0 6.5-7 6.5-4.5 0-7-4l-3.4-5q-1-3 2-2z',
+ plusbox:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2zM12 8v8M8 12h8',
+ link:'M3 5h5v5H3zM16 14h5v5h-5zM8 7.5C17 7.5 7 16.5 16 16.5',
+ layout:'M9 2h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 7v5m-6 4v-4h12v4',
+ child:'M2 5h8v6H2zM6 11v6h8m4-4v8m-4-4h8',
+ branch:'M3 5h4v12h4M7 6h4M13 3h8v6h-8zM17 13v8m-4-4h8',
+ trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+ arrow:'M3 12h18m-6-6 6 6-6 6',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9c0-4 7-4 6 .5-.4 1.8-3 1.7-3 4M12 17v.2',
+ minus:'M5 12h14',plus:'M5 12h14M12 5v14',close:'m6 6 12 12M6 18 18 6',
+ fit:'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 8h10v8H7z',
+ expand:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
+ image:'M3 4h18v16H3zM3 17l5-5 4 4 3-3 6 6M13 9a1 1 0 1 0 .1 0',
+ file:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6'
+};
+function icon(node,key){
+ node.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="mm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+iconPaths[key]+'"/></svg>');
+}
+page.querySelectorAll('[data-i]').forEach(b=>icon(b,b.dataset.i));
+page.querySelectorAll('button[title]').forEach(b=>{if(!b.textContent.trim())b.setAttribute('aria-label',b.title)});
+const create=(tag,cls='',text='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;return el};
+const id=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const palette=[
+ ['松石绿','#086d65','#ffffff','#086d65','#43998e'],['薄荷','#def5ed','#11594e','#8acaba','#3eaa96'],
+ ['雾蓝','#e4efff','#254f85','#99bcec','#598fdb'],['琥珀','#fff0d8','#814814','#efbf79','#de9a40'],
+ ['紫藤','#eee9ff','#514088','#b9a9eb','#8c7ac7'],['蔷薇','#ffe8ec','#8c3a4e','#e7a4b6','#d7839a'],
+ ['白色','#ffffff','#24434e','#95afbc','#829da9']
+];
+const limit=(v,a,b)=>Math.min(b,Math.max(a,v));
+const makeMap=title=>({id:id(),title,version:1,rev:0,nodes:[{id:id(),text:'中心主题',x:0,y:0,color:0,root:true}],edges:[],view:{x:0,y:0,z:1}});
+let model,db,selection=null,mode='select',source=null,active=false,loaded=false;
+let undo=[],redo=[],nodes=new Map(),elements=new Map(),layout=new Map(),drag=null,space=false;
+const historySize=60;
+const snapshot=()=>JSON.stringify([model.nodes,model.edges]);
+const node=()=>nodes.get(selection),edge=()=>model.edges.find(e=>e.id===selection);
+const tools=Array.from(page.querySelectorAll('[data-mode]'));
+const stageSize=()=>({w:stage.clientWidth,h:stage.clientHeight});
+const point=e=>{const b=stage.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top}};
+function toWorld(p){
+ const {w,h}=stageSize(),{x,y,z}=model.view;
+ return {x:(p.x-w/2)/z+x,y:(p.y-h/2)/z+y};
+}
+function toScreen(p){
+ const {w,h}=stageSize(),{x,y,z}=model.view;
+ return {x:w/2+(p.x-x)*z,y:h/2+(p.y-y)*z};
+}
+function pin(p,anchor,z){
+ const {w,h}=stageSize();model.view={x:p.x-(anchor.x-w/2)/z,y:p.y-(anchor.y-h/2)/z,z};
+}
+function status(text,state=''){ $('status').textContent=text;$('status').dataset.state=state }
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const r=indexedDB.open('lp-atpg-mindmaps-v1',1);
+  r.onupgradeneeded=()=>{r.result.createObjectStore('maps',{keyPath:'id'});r.result.createObjectStore('meta')};
+  r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error('database blocked'));
+ });
+}
+function read(store,key){
+ return new Promise((resolve,reject)=>{
+  if(!db)return reject(new Error('storage unavailable'));
+  const s=db.transaction(store).objectStore(store),r=key?s.get(key):s.getAll();
+  r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+ });
+}
+let changed=false,busy=false,saveTimer=null,serial=0;
+function dirty(wait=0){
+ changed=true;serial++;status('正在保存…');clearTimeout(saveTimer);
+ if(wait)saveTimer=setTimeout(()=>save(),wait);else save();
+}
+// Serialize writes, retain a separate map if another tab has edited this revision.
+async function save(explicit=false){
+ clearTimeout(saveTimer);
+ if(!model)return false;
+ if(busy){await busy;return save(explicit)}
+ if(!changed){if(explicit)toast('已保存到当前浏览器');return true}
+ const stamp=serial,record=structuredClone(model);
+ record.updated=Date.now();
+ let conflict=false;
+ busy=new Promise(resolve=>{
+  try{
+   const tx=db.transaction(['maps','meta'],'readwrite'),s=tx.objectStore('maps'),q=s.get(record.id);
+   tx.onabort=()=>resolve(false);
+   tx.oncomplete=()=>resolve(true);
+   q.onsuccess=()=>{
+    if((q.result?.rev||0)!==record.rev){
+     conflict=true;record.id=id();record.title=record.title.slice(0,68)+'（本机副本）';record.rev=0;
+    }
+    record.rev++;s.put(record);tx.objectStore('meta').put(record.id,'last');
+   };
+  }catch{resolve(false)}
+ });
+ const ok=await busy;busy=false;
+ if(!ok){status('未保存，请导出备份','error');if(explicit)toast('无法写入本机，请先导出 JSON 备份');return false}
+ if(conflict){model.id=record.id;model.title=record.title;$('title').textContent=record.title;toast('另一个窗口修改过导图，当前内容已另存为副本')}
+ model.rev=record.rev;model.updated=record.updated;
+ if(serial===stamp){changed=false;status('已保存到本机','ok')}
+ if(explicit)toast('已保存到当前浏览器');
+ return true;
+}
+function selectMap(data){
+ model=data;undo=[];redo=[];selection=model.nodes.length===1?model.nodes[0].id:null;
+ changed=false;source=null;mode='select';drag=null;
+ $('title').textContent=model.title;
+ draw();status('已保存到本机','ok');
+}
+async function launch(){
+ if(loaded)return;
+ loaded=true;stage.inert=true;
+ try{
+  db=await openDB();
+  const last=await read('meta','last');
+  const data=last?await read('maps',last):null;
+  if(data)selectMap(data);
+  else{
+   const list=await read('maps');
+   if(list.length)selectMap(list.sort((a,b)=>b.updated-a.updated)[0]);
+   else{selectMap(makeMap('未命名导图'));dirty()}
+  }
+ }catch{
+  db=null;selectMap(makeMap('临时导图'));changed=true;status('存储不可用，请导出备份','error');
+ }finally{stage.inert=false}
+}
+const fontFamily='"Microsoft YaHei","PingFang SC",sans-serif';
+const measure=document.createElement('canvas').getContext('2d');
+function metrics(n){
+ const fs=n.root?20:16,lh=n.root?29:24,font=(n.root?'700 ':'600 ')+fs+'px '+fontFamily;
+ measure.font=font;
+ const lines=[];
+ for(const para of n.text.split('\n')){
+  let s='';
+  for(const c of para){
+   if(s&&measure.measureText(s+c).width>250){lines.push(s);s=''}
+   s+=c;
+  }
+  lines.push(s);
+ }
+ const w=Math.max(n.root?164:108,Math.ceil(Math.max(...lines.map(s=>measure.measureText(s).width)))+(n.root?60:42));
+ return {w,h:lines.length*lh+(n.root?35:24),lh,font,lines};
+}
+function bounds(){
+ let x1=Infinity,x2=-Infinity,y1=Infinity,y2=-Infinity;
+ for(const n of model.nodes){
+  const d=layout.get(n.id);
+  x1=Math.min(x1,n.x-d.w/2);x2=Math.max(x2,n.x+d.w/2);
+  y1=Math.min(y1,n.y-d.h/2);y2=Math.max(y2,n.y+d.h/2);
+ }
+ return {x1,x2,y1,y2,w:x2-x1,h:y2-y1};
+}
+function curve(a,b,target=true){
+ const u=layout.get(a.id),v=target?layout.get(b.id):{w:0,h:0};
+ const dx=b.x-a.x,dy=b.y-a.y;
+ if(Math.abs(dx)<(u.w+v.w)/2+16&&Math.abs(dy)>(u.h+v.h)/2){
+  const y1=a.y+Math.sign(dy)*u.h/2,y2=b.y-Math.sign(dy)*v.h/2,y=(y1+y2)/2;
+  return [a.x,y1,a.x,y,b.x,y,b.x,y2];
+ }
+ const x1=a.x+(dx>=0?1:-1)*u.w/2,x2=b.x-(dx>=0?1:-1)*v.w/2,x=(x1+x2)/2;
+ return [x1,a.y,x,a.y,x,b.y,x2,b.y];
+}
+const pathData=p=>'M'+p[0]+' '+p[1]+' C'+p.slice(2).join(' ');
+const stroke=e=>e.kind==='branch'?palette[nodes.get(e.b).color][4]:'#287a77';
+function path(e,d,hit=false){
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d',pathData(d));p.setAttribute('fill','none');
+ if(hit){p.classList.add('mm-hit');p.dataset.edge=e.id}
+ else{
+  p.setAttribute('stroke',e?.id===selection?'#007465':e?stroke(e):'#0b927f');
+  p.setAttribute('stroke-width',e?.id===selection?4:2.5);
+  if(!e)p.setAttribute('stroke-dasharray','7 5');
+  if(e?.arrow)p.setAttribute('marker-end','url(#mm-tip)');
+ }
+ return p;
+}
+function lines(){
+ const frag=document.createDocumentFragment();
+ for(const e of model.edges){
+  const d=curve(nodes.get(e.a),nodes.get(e.b));
+  frag.append(path(e,d,true),path(e,d));
+ }
+ if(drag?.preview)frag.append(path(null,curve(nodes.get(drag.id),drag.preview,false)));
+ wires.replaceChildren(frag);
+}
+function place(n){
+ const d=layout.get(n.id),el=elements.get(n.id);
+ el.style.left=(n.x-d.w/2)+'px';el.style.top=(n.y-d.h/2)+'px';
+}
+function draw(){
+ nodes=new Map(model.nodes.map(n=>[n.id,n]));layout.clear();elements.clear();
+ const frag=document.createDocumentFragment();
+ for(const n of model.nodes){
+  const el=create('div','mm-node',n.text),d=metrics(n),c=palette[n.color];
+  layout.set(n.id,d);elements.set(n.id,el);
+  el.dataset.node=n.id;el.dataset.kind=n.root?'root':'topic';el.tabIndex=0;
+  el.setAttribute('role','button');el.setAttribute('aria-label',n.text);
+  el.textContent=d.lines.join('\n');
+  Object.assign(el.style,{width:d.w+'px',height:d.h+'px',background:c[1],color:c[2],borderColor:c[3],font:d.font,lineHeight:d.lh+'px'});
+  place(n);frag.append(el);
+ }
+ world.replaceChildren(frag);refresh();position();
+}
+function position(){
+ if(!model||!active)return;
+ const {x,y}=toScreen({x:0,y:0}),z=model.view.z;
+ world.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
+ wires.setAttribute('transform','translate('+x+' '+y+') scale('+z+')');
+ let s=24*z;while(s<13)s*=2;while(s>32)s/=2;
+ stage.style.backgroundSize=s+'px '+s+'px';stage.style.backgroundPosition=(x-s/2)+'px '+(y-s/2)+'px';
+ $('scale').textContent=Math.round(z*100)+'%';
+ $('minus').disabled=z<=.08;$('plus').disabled=z>=4;
+ floatBar();
+}
+function floatBar(){
+ const el=node(),e=edge(),{w,h}=stageSize();
+ context.hidden=!!editing||!!drag||mode!=='select'||(!el&&!e);
+ $('guide').hidden=true;
+ if(context.hidden)return;
+ const a=el||nodes.get(e.a),b=el||nodes.get(e.b);
+ const p=toScreen({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+ const yGap=el?layout.get(el.id).h*model.view.z/2:0;
+ if(p.x<-12||p.x>w+12||p.y<0||p.y>h){context.hidden=true;return}
+ const minY=$('tools').offsetTop<24?$('tools').offsetHeight+22:10;
+ const leftEdge=$('tools').offsetTop>=24?92:8;
+ const left=limit(p.x-context.offsetWidth/2,leftEdge,w-context.offsetWidth-8);
+ const top=p.y-yGap-62,bottom=p.y+yGap+18;
+ // Keep the action bar out of the way when editing adjacent siblings.
+ const occupied=[];
+ for(const n of nodes.values()){
+  const c=toScreen(n),d=layout.get(n.id),z=model.view.z;
+  if(c.x+d.w*z/2>left-4&&c.x-d.w*z/2<left+context.offsetWidth+4)
+   occupied.push([c.y-d.h*z/2-7,c.y+d.h*z/2+7]);
+ }
+ const y=[top,bottom,minY,h-106].find(t=>t>=minY&&t<=h-106&&!occupied.some(([a,b])=>t+context.offsetHeight>a&&t<b))
+  ??limit(top<minY?bottom:top,minY,h-106);
+ context.style.top=y+'px';context.style.left=left+'px';
+ $('palette').classList.toggle('above',y+100>h-30);
+ if(!$('palette').hidden)$('palette').style.right=Math.min(0,context.offsetLeft+context.offsetWidth-$('palette').offsetWidth-10)+'px';
+ if(el&&el.root&&model.nodes.length===1&&model.view.z>=.6&&p.y+yGap+62<h-56&&y<p.y){
+  $('guide').hidden=false;$('guide').style.top=(p.y+yGap+38)+'px';
+  $('guide').style.left=limit(p.x, Math.min(152,w/2), Math.max(w-152,w/2))+'px';
+ }
+}
+function closeColors(){$('palette').hidden=true;$('color').setAttribute('aria-expanded','false')}
+function refresh(){
+ closeColors();
+ const n=node(),e=edge();
+ stage.dataset.mode=space?'hand':mode;
+ tools.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
+ $('prompt').hidden=mode!=='link';
+ $('prompt').textContent=source?'请选择终点，再点起点可取消':'依次点击两个主题进行连线';
+ for(const [key,el] of elements){
+  const on=key===selection;
+  el.classList.toggle('active',on);
+  el.querySelectorAll('.mm-port').forEach(p=>p.remove());
+  if(on&&mode==='select'){
+   for(const side of [-1,1]){
+    const b=create('button','mm-port '+(side<0?'left':'right'),'+');
+    b.dataset.side=side;b.title=(side<0?'向左':'向右')+'添加分支，拖到其他主题可连线';b.setAttribute('aria-label',b.title);
+    b.onclick=ev=>{if(ev.detail===0)add(key,side)};
+    el.append(b);
+   }
+  }
+ }
+ for(const id of ['child','sibling','edit','color'])$(id).hidden=!n;
+ $('sibling').hidden=!n||!parentOf(n.id);
+ $('arrow').hidden=!e;
+ if(e)$('arrow').setAttribute('aria-pressed',String(!!e.arrow));
+ if(n)$('color').querySelector('i').style.background=palette[n.color][4];
+ lines();floatBar();
+}
+function choose(key){selection=key;refresh()}
+function changeMode(next){
+ if(!model)return;
+ source=null;mode=next;
+ if(next==='link')selection=null;
+ refresh();
+}
+function commit(prev){
+ if(prev===snapshot())return;
+ undo.push(prev);if(undo.length>historySize)undo.shift();redo=[];
+ draw();dirty();
+}
+function historyStep(from,to){
+ if(!from.length)return;
+ to.push(snapshot());[model.nodes,model.edges]=JSON.parse(from.pop());
+ selection=null;mode='select';source=null;drag=null;draw();dirty();
+}
+function zoom(z,anchor){
+ const {w,h}=stageSize();anchor=anchor||{x:w/2,y:h/2};
+ pin(toWorld(anchor),anchor,limit(z,.08,4));position();dirty(240);
+}
+function fit(){
+ if(!model.nodes.length)model.view={x:0,y:0,z:1};
+ else{
+  const b=bounds(),{w,h}=stageSize(),mobile=w<=680;
+  const z=limit(Math.min((w-(mobile?62:222))/b.w,(h-(mobile?228:195))/b.h),.08,1.25);
+  model.view={x:(b.x1+b.x2)/2,y:(b.y1+b.y2)/2,z:Math.min(1,z)};
+ }
+ position();dirty(160);
+}
+function reveal(key){
+ const n=nodes.get(key),d=layout.get(key),p=toScreen(n),{w,h}=stageSize(),z=model.view.z;
+ const dx=d.w*z/2+46,dy=d.h*z/2+73;
+ const x=limit(p.x,Math.min(w/2,dx+(w>680?85:0)),Math.max(w/2,w-dx));
+ const y=limit(p.y,Math.min(h/2,dy+(w<=680?68:0)),Math.max(h/2,h-dy-35));
+ model.view.x+=(p.x-x)/z;model.view.y+=(p.y-y)/z;position();
+}
+
+function parentOf(k){return model.edges.find(e=>e.kind==='branch'&&e.b===k)}
+function direction(k){
+ let e=parentOf(k);
+ if(!e)return 1;
+ while(parentOf(e.a))e=parentOf(e.a);
+ return nodes.get(e.b).x<nodes.get(e.a).x?-1:1;
+}
+const connects=(a,b)=>model.edges.some(e=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a));
+function connect(a,b){
+ if(!nodes.has(a)||!nodes.has(b)||a===b){changeMode('select');return}
+ if(connects(a,b)){toast('这两个主题已连接');changeMode('select');return}
+ const prev=snapshot();const line={id:id(),a,b,kind:'line',arrow:true};
+ model.edges.push(line);mode='select';source=null;selection=line.id;commit(prev);
+}
+function add(parent=null,side=1,at=null){
+ const prev=snapshot(),p=nodes.get(parent),pos=at||model.view;
+ const n={id:id(),text:p?'子主题':'新主题',x:pos.x,y:pos.y,color:0,root:!p};
+ const dim=metrics(n);
+ if(p){
+  const siblings=model.edges.filter(e=>e.a===p.id&&e.kind==='branch').map(e=>nodes.get(e.b));
+  n.color=p.root?([1,2,3,4,5].find(c=>!siblings.some(s=>s.color===c))||siblings.length%5+1):p.color;
+  n.x=p.x+side*(layout.get(p.id).w/2+92+dim.w/2);
+  const group=siblings.filter(s=>Math.sign(s.x-p.x)===side);
+  n.y=group.length?Math.max(...group.map(s=>s.y+layout.get(s.id).h/2))+32+dim.h/2:p.y;
+ }
+ if(!at){
+  const neighbors=model.nodes.filter(o=>Math.abs(o.x-n.x)<(layout.get(o.id).w+dim.w)/2+20).sort((a,b)=>a.y-b.y);
+  for(const o of neighbors){
+   const pad=(dim.h+layout.get(o.id).h)/2+24;
+   if(Math.abs(o.y-n.y)<pad)n.y=o.y+pad;
+  }
+ }
+ if(p)model.edges.push({id:id(),a:p.id,b:n.id,kind:'branch',arrow:false});
+ model.nodes.push(n);
+ selection=n.id;mode='select';source=null;
+ draw();reveal(n.id);editTopic(prev,true);
+}
+function sibling(){
+ const e=parentOf(selection);
+ if(e)add(e.a,direction(selection));else if(node())add(selection,direction(selection));
+}
+function removeSelection(){
+ if(!selection)return;
+ const prev=snapshot(),p=parentOf(selection);
+ model.nodes=model.nodes.filter(n=>n.id!==selection);
+ model.edges=model.edges.filter(e=>e.id!==selection&&e.a!==selection&&e.b!==selection);
+ selection=p?.a||null;commit(prev);
+}
+function tidy(){
+ if(!model.nodes.length)return;
+ const prev=snapshot(),children=new Map(),desc=new Set(),heights=new Map();
+ for(const n of nodes.values())children.set(n.id,[]);
+ for(const e of model.edges)if(e.kind==='branch'){children.get(e.a).push(e.b);desc.add(e.b)}
+ const roots=model.nodes.filter(n=>!desc.has(n.id));
+ const span=arr=>arr.reduce((s,k)=>s+heights.get(k),0)+Math.max(0,arr.length-1)*30;
+ const order=roots.map(n=>n.id);
+ for(let i=0;i<order.length;i++){
+  const list=children.get(order[i]);list.sort((a,b)=>nodes.get(a).y-nodes.get(b).y);order.push(...list);
+ }
+ for(const k of order.slice().reverse())heights.set(k,Math.max(layout.get(k).h,span(children.get(k))));
+ const arrange=(a,list,side)=>{
+  let y=a.y-span(list)/2;
+  for(const k of list){
+   const n=nodes.get(k);n.x=a.x+side*((layout.get(a.id).w+layout.get(k).w)/2+90);
+   n.y=y+heights.get(k)/2;y+=heights.get(k)+30;
+  }
+ };
+ const dirs=new Map(order.map(k=>[k,direction(k)]));
+ let top=0;
+ for(const r of roots){
+  const l=children.get(r.id).filter(k=>dirs.get(k)<0),right=children.get(r.id).filter(k=>dirs.get(k)>0);
+  const h=Math.max(layout.get(r.id).h,span(l),span(right));
+  r.x=0;r.y=top+h/2;top+=h+100;arrange(r,l,-1);arrange(r,right,1);
+ }
+ for(const k of order)if(desc.has(k))arrange(nodes.get(k),children.get(k),dirs.get(k));
+ selection=null;mode='select';source=null;commit(prev);refresh();fit();
+}
+const box=$('dialog'),content=$('content');
+function popup(title){
+ closeColors();$('heading').textContent=title;content.replaceChildren();box.oncancel=null;
+ if(!box.open)box.showModal();
+}
+function btn(text,action,cls='',symbol){
+ const b=create('button',cls,text);b.type='button';b.onclick=action;if(symbol)icon(b,symbol);return b;
+}
+function choice(title,desc,key,go){
+ const b=btn('',go,'mm-choice',key),caption=create('span','',title);
+ if(desc)caption.append(create('small','',desc));
+ b.append(caption);return b;
+}
+const hide=()=>box.close();
+$('close').onclick=hide;
+box.addEventListener('click',e=>{if(e.target===box){
+ const b=box.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)hide()
+}});
+function ask(title,value,done,multi=false){
+ popup(title);
+ const input=create(multi?'textarea':'input');input.value=value;input.maxLength=multi?600:80;
+ input.setAttribute('aria-label',title);
+ const submit=()=>{if(!input.value.trim()){input.focus();return}hide();done(input.value.trim())};
+ input.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&!(multi&&e.shiftKey)){e.preventDefault();submit()}};
+ const row=create('div','mm-row');
+ row.append(btn('取消',hide),btn('确定',submit,'mm-primary'));content.append(input,row);input.focus();input.select();
+}
+let editing=null;
+function editTopic(prev=snapshot(),fresh=false){
+ const n=node();if(!n)return;
+ lastTap=null;
+ const original=n.text;
+ if(model.view.z<.82||model.view.z>1.6||stage.clientWidth<=680)model.view.z=1;
+ reveal(n.id);
+ const el=elements.get(n.id),input=create('textarea','mm-editor');
+ el.replaceChildren(input);input.setAttribute('aria-label','主题文字');input.maxLength=600;input.value=n.text;
+ let ended=false;
+ const keepInView=()=>{
+  if(ended||!active)return;
+  const v=window.visualViewport,b=input.getBoundingClientRect(),s=stage.getBoundingClientRect();
+  const right=Math.min(s.right,v?v.offsetLeft+v.width:innerWidth)-6;
+  const bottom=Math.min(s.bottom,v?v.offsetTop+v.height:innerHeight)-8;
+  const dx=b.left<6?b.left-6:Math.max(0,b.right-right);
+  const dy=b.bottom>bottom?b.bottom-bottom:Math.min(0,b.top-s.top-8);
+  if(dx||dy){model.view.x+=dx/model.view.z;model.view.y+=dy/model.view.z;position()}
+ };
+ window.visualViewport?.addEventListener('resize',keepInView);
+ const end=(cancel=false,after=null)=>{
+  if(ended)return;
+  ended=true;editing=null;
+  window.visualViewport?.removeEventListener('resize',keepInView);
+  if(cancel&&fresh){[model.nodes,model.edges]=JSON.parse(prev);selection=null;draw();dirty();return}
+  n.text=cancel?original:(input.value.trim()||original);
+  draw();if(active)reveal(n.id);
+  if(prev===snapshot())dirty();else commit(prev);
+  if(after)after();
+ };
+ editing={end,n,input,prev};context.hidden=true;$('guide').hidden=true;
+ const size=()=>{
+  const d=metrics({...n,text:input.value||' '});
+  input.style.width=Math.min(Math.max(158,d.w),stage.clientWidth/model.view.z-16)+'px';input.style.height=(d.h+6)+'px';
+  keepInView();
+ };
+ size();
+ input.addEventListener('input',()=>{size();n.text=input.value.trim()||original;dirty(220)});
+ input.addEventListener('blur',()=>end());
+ input.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();end()}
+  if(e.key==='Escape'){e.preventDefault();end(true)}
+  if(e.key==='Tab'){e.preventDefault();end(false,()=>add(n.id,direction(n.id)))}
+ });
+ input.focus({preventScroll:true});input.select();
+}
+function newMap(){
+ ask('新建导图','未命名导图',async title=>{
+  if(!await save())return;
+  selectMap(makeMap(title));dirty();
+ });
+}
+async function boards(){
+ if(!await save())return;
+ try{
+  const items=await read('maps');
+  popup('我的导图');
+  const list=create('div','mm-list');
+  for(const m of items.sort((a,b)=>b.updated-a.updated)){
+   const row=create('div','mm-row');
+   const item=choice(m.title,m.nodes.length+' 个主题 · '+new Date(m.updated).toLocaleString('zh-CN',{hour12:false}),'mind',async()=>{
+    if(m.id===model.id){hide();return}
+    try{
+     const current=await read('maps',m.id);
+     if(!current)return boards();
+     selectMap(current);
+     db.transaction('meta','readwrite').objectStore('meta').put(m.id,'last');hide();
+    }catch{toast('无法打开导图，请重试')}
+   });
+   if(m.id===model.id)item.setAttribute('aria-current','true');
+   row.append(item);list.append(row);
+  }
+  const bar=create('div','mm-row');
+  bar.append(btn('重命名当前导图',rename),btn('新建导图',newMap,'mm-primary','plus'));
+  content.append(list,bar,create('p','mm-rule','导图仅保存在此浏览器。更换设备或清理网站数据之前，请先导出 JSON 备份。'));
+ }catch{toast('无法访问本地导图，请先导出备份')}
+}
+function rename(){ask('重命名导图',model.title,title=>{model.title=title;$('title').textContent=title;dirty()})}
+function download(blob,ext){
+ const date=new Date(Date.now()+8*3600000).toISOString(),stamp=date.slice(0,10).replace(/-/g,'')+'-'+date.slice(11,16).replace(':','');
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=model.title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_')+'_'+stamp+'.'+ext;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function png(){
+ if(!model.nodes.length){toast('请先添加主题');return}
+ try{
+  const b=bounds(),canvas=document.createElement('canvas');
+  const w=b.w+112,h=b.h+112;
+  const scale=Math.min(2,8192/w,8192/h,Math.sqrt(14500000/(w*h)));
+  if(scale<.03)throw Error();
+  canvas.width=Math.ceil(w*scale);canvas.height=Math.ceil(h*scale);
+  const c=canvas.getContext('2d');c.scale(scale,scale);c.fillStyle='#ffffff';c.fillRect(0,0,w,h);c.translate(56-b.x1,56-b.y1);
+  for(const e of model.edges){
+   const d=curve(nodes.get(e.a),nodes.get(e.b));
+   c.strokeStyle=stroke(e);c.lineWidth=2.5;c.beginPath();c.moveTo(d[0],d[1]);c.bezierCurveTo(...d.slice(2));c.stroke();
+   if(e.arrow){
+    c.save();c.translate(d[6],d[7]);c.rotate(Math.atan2(d[7]-d[5],d[6]-d[4]));c.beginPath();
+    c.moveTo(0,0);c.lineTo(-11,-5);c.lineTo(-11,5);c.fillStyle='#287a77';c.fill();c.restore();
+   }
+  }
+  for(const n of nodes.values()){
+   const d=layout.get(n.id),p=palette[n.color];c.beginPath();c.roundRect(n.x-d.w/2,n.y-d.h/2,d.w,d.h,n.root?16:12);
+   c.fillStyle=p[1];c.fill();c.strokeStyle=p[3];c.lineWidth=1.5;c.stroke();
+   c.fillStyle=p[2];c.font=d.font;c.textAlign='center';c.textBaseline='middle';
+   d.lines.forEach((s,i)=>c.fillText(s,n.x,n.y+(i-(d.lines.length-1)/2)*d.lh+1));
+  }
+  canvas.toBlob(blob=>blob?download(blob,'png'):toast('图片过大，请导出 JSON 备份'));
+ }catch{toast('画布过大或浏览器暂不支持，请先导出 JSON')}
+}
+function exportMap(){
+ popup('导出当前导图');
+ content.append(choice('PNG 图片','导出所有主题和连线，适合插入文档。','image',()=>{hide();png()}),
+ choice('JSON 备份','保留可编辑内容，能在手机或其他浏览器中导入。','file',()=>{
+  hide();download(new Blob([JSON.stringify({format:'lp-atpg-map-1',map:model},null,2)],{type:'application/json'}),'json')
+ }),create('p','mm-rule','导图与笔记分开保存。分享本网页的网址不会分享你的导图。'));
+}
+function validateImport(data){
+ if(data?.format!=='lp-atpg-map-1'||!data.map)throw Error();
+ const m=data.map;
+ if(!Array.isArray(m.nodes)||!Array.isArray(m.edges)||typeof m.title!=='string'||m.nodes.length>6000||m.edges.length>20000)throw Error();
+ const ids=new Map(),p=new Map(),pairs=new Set(),copy=makeMap((m.title.slice(0,68)||'导图')+'（导入）');
+ copy.nodes=m.nodes.map(n=>{
+  if(typeof n.id!=='string'||ids.has(n.id)||typeof n.text!=='string'||n.text.length>600||![n.x,n.y].every(x=>Number.isFinite(x)&&Math.abs(x)<1e9)||!Number.isInteger(n.color)||!palette[n.color])throw Error();
+  const key=id();ids.set(n.id,key);
+  return {id:key,x:n.x,y:n.y,text:n.text,color:n.color,root:!!n.root};
+ });
+ copy.edges=m.edges.map(e=>{
+  const a=ids.get(e.a),b=ids.get(e.b),pair=[a,b].sort().join('/');
+  if(!a||!b||a===b||pairs.has(pair)||!['branch','line'].includes(e.kind))throw Error();
+  pairs.add(pair);
+  if(e.kind==='branch'){
+   if(p.has(b))throw Error();
+   p.set(b,a);
+   for(let k=a;k;k=p.get(k))if(k===b)throw Error();
+  }
+  return {id:id(),a,b,kind:e.kind,arrow:!!e.arrow};
+ });
+ return copy;
+}
+$('file').onchange=async()=>{
+ const f=$('file').files[0];$('file').value='';if(!f)return;
+ try{
+  if(f.size>12*1024*1024)throw Error();
+  const copy=validateImport(JSON.parse(await f.text()));
+  if(!await save())return;
+  selectMap(copy);fit();dirty();toast('已导入为新导图，原导图已保留');
+ }catch{toast('导入失败，请选择有效的思维导图 JSON 备份')}
+};
+function help(){
+ popup('操作指南');
+ const list=create('dl');
+ for(const [a,b] of [
+  ['主题','双击空白处新建，双击主题编辑。Enter 确认，Shift + Enter 换行。'],
+  ['分支','点主题两侧的 ＋，或按 Tab 加子主题，按 Enter 加同级。'],
+  ['连线','点「连线」后依次选两个主题，也可把 ＋ 拖到另一个主题。点线可设箭头或删除。'],
+  ['移动','拖动主题调整位置，拖动空白平移。按住空格可在任意位置拖动画布。'],
+  ['缩放','滚轮或双指缩放，按 0 查看全部，点百分比恢复原始大小。'],
+  ['整理','按父子分支自动排列。手动连线保留，不改变主题的层级。'],
+  ['快捷键','V 选择，H 平移，L 连线，Delete 删除，Ctrl / ⌘ + Z 撤销，Esc 退出工具。']
+ ])list.append(create('dt','',a),create('dd','',b));
+ content.append(list,create('p','mm-rule','点左上角名称可新建和切换导图。浏览器只在本机自动保存，跨设备请导出并导入 JSON。'));
+}
+
+const pointers=new Map();
+let lastTap=null;
+function finishPointer(e,cancel=false){
+ if(!pointers.has(e.pointerId))return;
+ const d=drag; pointers.delete(e.pointerId);
+ if(!d)return;
+ if(d.kind==='pinch'){
+  if(pointers.size<2){drag=null;pointers.clear();dirty(120);refresh()}
+  return;
+ }
+ if(d.pointer!==e.pointerId)return;
+ drag=null;stage.classList.remove('grabbing');
+ const n=nodes.get(d.id),p=point(e);
+ if(d.kind==='connector'){
+  elements.forEach(x=>x.classList.remove('aim'));
+  if(!cancel){
+   const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-node]')?.dataset.node;
+   if(target&&target!==d.id){connect(d.id,target);return}
+   if(!d.linkTool&&(!d.moved||!target)){add(d.id,d.side,d.moved?toWorld(p):null);return}
+  }
+  refresh();return;
+ }
+ if(d.moved){
+  lastTap=null;
+  if(d.kind==='move')commit(d.before);else dirty(180);
+  floatBar();return;
+ }
+ if(cancel||d.kind==='hand'){floatBar();return}
+ if(mode==='link'){
+  if(!n){changeMode('select');return}
+  if(source)connect(source,n.id);else{source=n.id;choose(source)}
+  return;
+ }
+ if(d.edge){choose(d.edge);return}
+ const double=lastTap&&lastTap.id===d.id&&performance.now()-lastTap.t<370&&Math.hypot(p.x-lastTap.x,p.y-lastTap.y)<20;
+ lastTap=double?null:{...p,id:d.id,t:performance.now()};
+ choose(n?n.id:null);
+ if(double){
+  if(n)editTopic();else add(null,1,toWorld(p));
+ }
+}
+function multi(){
+ const [a,b]=pointers.values();
+ return {p:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},length:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
+}
+stage.addEventListener('pointerdown',e=>{
+ if(!model||e.button>1||e.target.closest('textarea'))return;
+ e.preventDefault();
+ const p=point(e),el=e.target.closest('[data-node]'),key=el?.dataset.node,port=e.target.closest('[data-side]'),wire=e.target.dataset.edge;
+ if(editing)editing.end();
+ stage.focus({preventScroll:true});stage.setPointerCapture(e.pointerId);pointers.set(e.pointerId,p);
+ if(pointers.size>=2){
+  if(drag?.kind==='move'&&drag.moved)commit(drag.before);
+  const pair=multi();drag={kind:'pinch',anchor:toWorld(pair.p),length:pair.length,z:model.view.z};
+  stage.classList.remove('grabbing');lastTap=null;context.hidden=true;return;
+ }
+ closeColors();
+ const hand=space||mode==='hand'||e.button===1;
+ const kind=hand?'hand':port?'connector':key?(mode==='link'?'target':'move'):'pan';
+ const n=nodes.get(key);
+ drag={kind,id:key,edge:wire,side:Number(port?.dataset.side),pointer:e.pointerId,p,view:{...model.view},start:n&&{x:n.x,y:n.y}};
+ if(kind==='move')drag.before=snapshot();
+});
+stage.addEventListener('pointermove',e=>{
+ if(!drag||!pointers.has(e.pointerId))return;
+ const p=point(e);pointers.set(e.pointerId,p);
+ if(drag.kind==='pinch'){
+  const pair=multi();pin(drag.anchor,pair.p,limit(drag.z*pair.length/drag.length,.08,4));position();return;
+ }
+ const dx=p.x-drag.p.x,dy=p.y-drag.p.y,z=model.view.z;
+ if(!drag.moved&&Math.hypot(dx,dy)<(e.pointerType==='touch'?6:3))return;
+ if(!drag.moved){
+  drag.moved=true;context.hidden=true;$('guide').hidden=true;
+  if(drag.kind==='target'){drag.kind='connector';drag.linkTool=true}
+  if(drag.kind==='move')choose(drag.id);
+  if(drag.kind!=='connector')stage.classList.add('grabbing');
+ }
+ if(drag.kind==='move'){
+  const n=nodes.get(drag.id);n.x=drag.start.x+dx/z;n.y=drag.start.y+dy/z;place(n);lines();
+ }else if(drag.kind==='connector'){
+  drag.preview=toWorld(p);
+  const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-node]');
+  for(const x of elements.values())x.classList.toggle('aim',el===x&&x.dataset.node!==drag.id);
+  lines();
+ }else if(drag.kind!=='target'){
+  model.view.x=drag.view.x-dx/z;model.view.y=drag.view.y-dy/z;position();
+ }
+});
+stage.addEventListener('pointerup',e=>finishPointer(e));
+stage.addEventListener('pointercancel',e=>finishPointer(e,true));
+stage.addEventListener('lostpointercapture',e=>finishPointer(e,true));
+stage.addEventListener('wheel',e=>{
+ if(!model||e.target.closest('textarea'))return;
+ e.preventDefault();
+ if(!drag)zoom(model.view.z*Math.exp(-limit(e.deltaY*(e.deltaMode===1?14:1),-180,180)*.0018),point(e));
+},{passive:false});
+stage.addEventListener('contextmenu',e=>{if(!e.target.closest('textarea'))e.preventDefault()});
+page.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('#mm-color,#mm-palette'))closeColors();
+ if(!stage.contains(e.target))lastTap=null;
+},true);
+function focusMode(){document.body.classList.toggle('mm-zen');position()}
+const actions={
+ boards,rename,help,tidy,save:()=>save(true),import:()=>$('file').click(),export:exportMap,
+ undo:()=>historyStep(undo,redo),redo:()=>historyStep(redo,undo),
+ add:()=>add(),child:()=>add(selection,direction(selection)),sibling,edit:()=>editTopic(),delete:removeSelection,
+ arrow:()=>{const prev=snapshot(),e=edge();if(e){e.arrow=!e.arrow;commit(prev)}},
+ color:()=>{const v=$('palette').hidden;$('palette').hidden=!v;$('color').setAttribute('aria-expanded',String(v));floatBar()},
+ fit,minus:()=>zoom(model.view.z/1.2),plus:()=>zoom(model.view.z*1.2),scale:()=>zoom(1),focus:focusMode
+};
+Object.entries(actions).forEach(([key,go])=>$(key).onclick=()=>{if(model&&!drag)go()});
+tools.forEach(b=>b.onclick=()=>changeMode(b.dataset.mode===mode?'select':b.dataset.mode));
+palette.forEach(([name,bg,fg,line,ink],i)=>{
+ const b=btn('',()=>{const n=node();if(!n)return;const prev=snapshot();n.color=i;closeColors();commit(prev)});
+ b.title=name;b.setAttribute('aria-label',name);const dot=create('i','mm-ink');dot.style.background=i===6?bg:ink;b.append(dot);$('palette').append(b);
+});
+document.addEventListener('keydown',e=>{
+ if(!active||!model||box.open||e.isComposing||drag)return;
+ lastTap=null;
+ const key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;
+ if(ctrl&&key==='s'){e.preventDefault();editing?.end();save(true);return}
+ if(editing||e.target.closest('input,textarea,select,[contenteditable=true]'))return;
+ if(ctrl){
+  if(key==='z'||key==='y'){e.preventDefault();if(e.shiftKey||key==='y')actions.redo();else actions.undo()}
+  return;
+ }
+ if(e.altKey)return;
+ const focused=e.target.closest('[data-node]');
+ if(e.target.closest('button,a')&&['enter',' ','tab'].includes(key))return;
+ if(focused&&key==='enter'){choose(focused.dataset.node);editTopic();e.preventDefault();return}
+ const command={
+  'escape':()=>{if(mode!=='select')changeMode('select');else if(!$('palette').hidden)closeColors();else if(document.body.classList.contains('mm-zen'))focusMode();else choose(null)},
+  '0':fit,'=':actions.plus,'+':actions.plus,'-':actions.minus,'v':()=>changeMode('select'),
+  'l':()=>changeMode('link'),'h':()=>changeMode('hand'),' ':()=>{space=true;stage.dataset.mode='hand'}
+ };
+ if(selection&&mode==='select'){
+  command.delete=command.backspace=removeSelection;
+  if(node()){command.f2=actions.edit;command.enter=sibling;if(!e.shiftKey)command.tab=actions.child}
+ }
+ if(command[key]){e.preventDefault();command[key]()}
+});
+function releaseSpace(){space=false;stage.dataset.mode=mode}
+document.addEventListener('keyup',e=>{if(e.key===' ')releaseSpace()});
+window.addEventListener('blur',releaseSpace);
+function flush(){
+ if(!model)return;
+ editing?.end();if(changed)save();
+}
+window.addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+window.addEventListener('beforeunload',e=>{
+ if(changed&&!db){e.preventDefault();e.returnValue=''}
+});
+function show(){
+ active=!page.hidden;
+ document.body.classList.toggle('mm-on',active);
+ if(!active){flush();document.body.classList.remove('mm-zen');return}
+ if(!loaded)launch();else position();
+}
+new ResizeObserver(()=>{if(!editing)position()}).observe(stage);
+new MutationObserver(show).observe(page,{attributeFilter:['hidden']});
+show();
+})();
+
+</script></body></html>
