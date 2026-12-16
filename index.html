@@ -183,6 +183,69 @@ body.mm-on #sections .switch a{padding:0 17px}
 @media(max-width:365px){#page-map #mm-boards>.mm-icon{display:none}#page-map #mm-boards{padding:0 2px}#page-map #mm-context button{font-size:12px;padding:4px}}
 @media(max-height:550px){#mm-tools{left:9px;top:7px;transform:none}#page-map #mm-tools button{width:34px;height:34px}#mm-tools span{display:none}#mm-prompt{top:60px}#mm-guide{display:none}}
 @media print{body.mm-on #page-map .mm-head,body.mm-on #page-map .mm-panel,#mm-guide,#mm-prompt,.mm-port{display:none!important}}
+/* Per-topic formatting. Original unstyled nodes keep the original box model. */
+.mm-preview-node{position:absolute;top:50%;left:50%;display:grid;place-items:center;white-space:pre;text-align:center;border:1.5px solid;border-radius:12px}
+.mm-preview-node[data-kind=root]{border-radius:16px}
+.mm-node:not([data-shape=round]){box-shadow:none;border-radius:5px}
+:is(.mm-node,.mm-preview-node)>.mm-silhouette{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-node>.mm-silhouette{filter:drop-shadow(0 2px 2px #2343540b)}
+.mm-label{position:relative;pointer-events:none}
+#mm-dialog[open]:has(#mm-design){width:min(468px,96vw);padding:14px 18px 0;overflow:hidden;max-height:95dvh;display:flex;flex-direction:column}
+#mm-dialog:has(#mm-design) .mm-dialog-top{margin-bottom:10px}
+#mm-dialog #mm-content:has(#mm-design),#mm-design{display:flex;min-height:0;flex-direction:column}
+#mm-design .mm-preview{position:relative;overflow:hidden;flex:none;height:106px;border-radius:10px;background:radial-gradient(#d5e0e2 1px,transparent 1px) center/16px 16px,#f6f9fa;border:1px solid #e1eaeb}
+.mm-design-body{overflow:auto;min-height:0;overscroll-behavior:contain;padding:13px 2px 14px;scrollbar-width:thin}
+.mm-fonts{display:grid;grid-template-columns:minmax(0,1fr) 78px 90px 36px;align-items:end;gap:8px}
+.mm-field{display:grid;gap:4px;color:#46636c;font-size:13px;min-width:0}
+#mm-design .mm-fonts select,#mm-design .mm-fonts input,#mm-design #mm-italic{display:block;min-width:0;width:100%;height:36px;box-sizing:border-box;border:1px solid #c5d6d7;background-color:white;color:#183c4b;font:inherit;font-size:14px;line-height:1.2;padding:4px 7px;border-radius:7px}
+#mm-design .mm-fonts select:focus{outline-color:var(--green)}
+#mm-design #mm-italic{font:italic bold 20px/1 Georgia,serif}
+#mm-design #mm-italic[aria-pressed=true]{background:#dcf2ec;color:var(--green);border-color:#339c8d}
+#mm-design .mm-section-title{font-size:13px;font-weight:600;margin:14px 0 6px;color:#36535c}
+.mm-color-row{display:grid;grid-template-columns:28px 30px 76px minmax(0,1fr);gap:6px;align-items:center;font-size:13px;min-height:35px}
+#mm-design .mm-color-row input{margin:0;border:1px solid #cdd9de;padding:2px;border-radius:6px;height:29px;color:#224854;background:#fff;font:13px/1 Consolas,monospace;text-align:center}
+#mm-design .mm-color-row input[type=color]{width:30px;cursor:pointer}
+.mm-color-row input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.mm-color-row input[type=color]::-webkit-color-swatch{border:0;border-radius:4px}
+.mm-swatches{display:flex;justify-content:space-between;align-items:center}
+#page-map #mm-design .mm-swatches button{border-radius:50%;min-height:28px;min-width:0;padding:0;flex:1;background:transparent;position:relative}
+.mm-swatches button:before{content:"";display:block;background:var(--chip);border:1px solid #0002;border-radius:50%;width:17px;height:17px}
+.mm-swatches button[aria-pressed=true]:before,.mm-swatches button:hover:before{outline:1.5px solid #087970;outline-offset:2px}
+.mm-shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#page-map #mm-design .mm-shapes button{--symbol-fill:#f1f5f7;font-size:12px;font-weight:500;gap:4px;min-width:0;padding:7px 0 5px;flex-direction:column;border:1px solid #dce4e8;color:#3f5a66}
+#page-map #mm-design .mm-shapes button[aria-pressed=true]{--symbol-fill:#bfe7dd;color:#036b62;background:#eaf8f4;border-color:#118577;font-weight:600}
+.mm-shapes .mm-silhouette{width:32px;height:19px;overflow:visible}
+.mm-design-footer{display:flex;gap:6px;flex:none;justify-content:flex-end;padding:11px 0 14px;border-top:1px solid #e0e9eb;background:white}
+#page-map #mm-design #mm-reset-style{margin-right:auto;color:var(--green);padding-left:3px}
+@media(max-width:440px){
+ #page-map #mm-context button{padding:5px 4px;gap:3px}
+ #mm-context :is(#mm-sibling,#mm-edit) .mm-icon{display:none}
+ #mm-design .mm-swatches button:nth-child(n+8){display:none!important}
+ #mm-dialog[open]:has(#mm-design){padding:9px 12px 0}
+ .mm-fonts{grid-template-columns:minmax(0,1fr) 60px 72px 34px;gap:6px}
+ #mm-design .mm-fonts select,#mm-design .mm-fonts input{font-size:14px;padding-inline:4px}
+ .mm-shapes{gap:5px}
+ #mm-design .mm-preview{height:92px}
+ .mm-color-row{grid-template-columns:28px 28px 68px minmax(0,1fr);gap:5px}
+ .mm-design-footer{padding:9px 0}
+}
+@media(max-width:365px){
+ #mm-context :is(#mm-child,#mm-style) .mm-icon{display:none}
+ #mm-design .mm-swatches button:nth-child(n+6){display:none!important}
+ #page-map #mm-design .mm-shapes button{font-size:11px}
+ .mm-fonts{grid-template-columns:minmax(0,1fr) 48px 62px 34px;gap:4px}
+}
+@media(max-height:725px){
+ #mm-dialog[open]:has(#mm-design){padding-top:7px}
+ #mm-dialog:has(#mm-design) .mm-dialog-top{margin-bottom:6px}
+ #mm-design .mm-preview{height:74px}
+ #mm-design .mm-design-body{padding-block:7px}
+ #mm-design .mm-section-title{margin:8px 0 4px}
+ #page-map #mm-design .mm-shapes button{gap:2px;padding:4px 0}
+ .mm-color-row{min-height:33px}
+ .mm-design-footer{padding:7px 0}
+}
+@media(max-height:435px){#mm-design .mm-preview{height:54px}}
 
 </style></head>
 <body><nav id="sections" aria-label="项目导航"><div class="nav-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-width="2" stroke="currentColor"><rect width="32" height="32" rx="8" stroke="none" fill="#006b63"/><path stroke="#fff" d="M6 20h6l4-11 4 14 3-8h4"/><circle cx="6" cy="20" r="2" fill="#fff" stroke="none"/></svg>低功耗 ATPG</div><div class="switch"><a id="tab-report" href="#report" aria-controls="page-report" aria-current="page">开题报告</a><a id="tab-plan" href="#plan" aria-controls="page-plan" >项目路线</a><a id="tab-read" href="#read" aria-controls="page-read" >文献阅读</a><a id="tab-quiz" href="#quiz" aria-controls="page-quiz" aria-label="研究方向选择题"><span class="mm-long">研究方向</span>选择题</a><a id="tab-map" href="#map" aria-controls="page-map">思维导图</a></div></div></nav>
@@ -423,6 +486,7 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
   <button id="mm-child" data-i="child" title="添加子主题 (Tab)">子主题</button>
   <button id="mm-sibling" data-i="branch" title="添加同级主题 (Enter)">同级</button>
   <button id="mm-edit" data-i="pencil" title="编辑文字 (F2)">编辑</button>
+  <button id="mm-style" data-i="style" title="设置字体、字号、颜色和形状" aria-haspopup="dialog">样式</button>
   <button id="mm-color" title="更换主题颜色" aria-expanded="false"><i class="mm-ink"></i><i data-i="down"></i></button>
   <button id="mm-arrow" data-i="arrow" title="切换箭头">箭头</button>
   <i class="mm-cut"></i>
@@ -949,6 +1013,7 @@ const $ = id => document.getElementById('mm-'+id);
 const page = document.getElementById('page-map'), stage=$('stage'),world=$('world'),wires=$('wires'),context=$('context');
 const toast = (()=>{let timer;return message=>{let t=document.getElementById('toast');clearTimeout(timer);t.hidden=false;t.textContent=message;timer=setTimeout(()=>t.hidden=true,3000)}})();
 const iconPaths={
+ style:'M3 6V3h13v3M9.5 3v14M6 17h7M15 20l4-11 4 11M16.5 16h5',
  scissors:'M8 8l13 13M8 16L21 3M9 6a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M9 18a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
  copy:'M10 9h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v2',
  paste:'M8 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6a1 1 0 0 1 1 1v3H8V3a1 1 0 0 1 1-1M8 12h8M8 16h6',
@@ -1084,9 +1149,90 @@ async function launch(){
  }finally{stage.inert=false}
 }
 const fontFamily='"Microsoft YaHei","PingFang SC",sans-serif';
+// A missing style uses the original palette, typography, dimensions and rounded box.
+const families={
+ default:['默认字体',fontFamily],
+ song:['宋体','"SimSun","Songti SC","Noto Serif CJK SC",serif'],
+ hei:['黑体','"SimHei","Heiti SC","Noto Sans CJK SC",sans-serif'],
+ kai:['楷体','"KaiTi","Kaiti SC","STKaiti","FangSong",serif'],
+ fang:['仿宋','"FangSong","STFangsong","Songti SC",serif'],
+ mono:['等宽','Consolas,Menlo,"Courier New",monospace'],
+ arial:['Arial','Arial,"Helvetica Neue",'+fontFamily],
+ times:['Times New Roman','"Times New Roman","Songti SC",SimSun,serif']
+};
+const shapes={round:'圆角矩形',rect:'矩形',pill:'胶囊',ellipse:'椭圆',diamond:'菱形',io:'平行四边形',hex:'六边形',circle:'圆形',cylinder:'圆柱',document:'文档',process:'子流程',trapezoid:'梯形'};
+const hexColor=s=>typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s);
+function setStyle(n,raw){
+ const s={};
+ if(raw&&typeof raw==='object'){
+  if(typeof raw.family==='string'&&Object.hasOwn(families,raw.family)&&raw.family!=='default')s.family=raw.family;
+  if(typeof raw.shape==='string'&&Object.hasOwn(shapes,raw.shape)&&raw.shape!=='round')s.shape=raw.shape;
+  if(Number.isInteger(raw.size)&&raw.size>=10&&raw.size<=72&&raw.size!==(n.root?20:16))s.size=raw.size;
+  if([400,600,700].includes(raw.weight)&&raw.weight!==(n.root?700:600))s.weight=raw.weight;
+  if(raw.italic===true)s.italic=true;
+  for(const [key,index] of [['ink',2],['fill',1],['border',3]]){
+   if(hexColor(raw[key])&&raw[key].toLowerCase()!==palette[n.color][index])s[key]=raw[key].toLowerCase();
+  }
+ }
+ if(Object.keys(s).length)n.style=s;else delete n.style;
+}
+function appearance(n){
+ const p=palette[n.color];
+ return {family:'default',shape:'round',size:n.root?20:16,weight:n.root?700:600,italic:false,fill:p[1],ink:p[2],border:p[3],...n.style};
+}
+// The exact same path is used on the canvas, in the preview, and for PNG export.
+function outline(shape,w,h,root=false){
+ const a=w/2,b=h/2,k=Math.min(w*.18,h*.36,36),t=Math.min(h*.14,13);
+ const rect='M0 0H'+w+'V'+h+'H0Z';
+ let path=rect,inset=0;
+ switch(shape){
+  case 'round':
+  case 'pill':{
+   const r=shape==='pill'?Math.min(a,b):Math.min(root?16:12,a*.5,b*.5);
+   path='M'+r+' 0H'+(w-r)+'Q'+w+' 0 '+w+' '+r+'V'+(h-r)+'Q'+w+' '+h+' '+(w-r)+' '+h+'H'+r+'Q0 '+h+' 0 '+(h-r)+'V'+r+'Q0 0 '+r+' 0Z';break
+  }
+  case 'ellipse':
+  case 'circle':path='M0 '+b+'A'+a+' '+b+' 0 1 1 '+w+' '+b+'A'+a+' '+b+' 0 1 1 0 '+b+'Z';break;
+  case 'diamond':path='M'+a+' 0L'+w+' '+b+' '+a+' '+h+' 0 '+b+'Z';break;
+  case 'io':inset=k/2;path='M'+k+' 0H'+w+'L'+(w-k)+' '+h+'H0Z';break;
+  case 'hex':path='M'+k+' 0H'+(w-k)+'L'+w+' '+b+' '+(w-k)+' '+h+'H'+k+'L0 '+b+'Z';break;
+  case 'trapezoid':inset=k/2;path='M'+k+' 0H'+(w-k)+'L'+w+' '+h+'H0Z';break;
+  case 'process':{
+   const m=Math.min(11,w*.12);
+   path=rect+'M'+m+' 0V'+h+'M'+(w-m)+' 0V'+h;break;
+  }
+  case 'document':{
+   const y=h-t;
+   path='M0 0H'+w+'V'+y+'C'+(w*.63)+' '+(y-t*2)+' '+(w*.37)+' '+(y+t*2)+' 0 '+y+'Z';break;
+  }
+  case 'cylinder':path='M0 '+t+'A'+a+' '+t+' 0 0 1 '+w+' '+t+'V'+(h-t)+'A'+a+' '+t+' 0 0 1 0 '+(h-t)+'ZM'+w+' '+t+'A'+a+' '+t+' 0 0 1 0 '+t;break;
+ }
+ return {path,inset,bottom:shape==='document'?t:0};
+}
+function silhouette(d,s){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+ svg.setAttribute('viewBox','0 0 '+d.w+' '+d.h);
+ svg.setAttribute('aria-hidden','true');svg.setAttribute('class','mm-silhouette');
+ p.setAttribute('d',d.path);p.setAttribute('stroke',s.border);p.setAttribute('fill',s.fill);
+ p.setAttribute('stroke-width','1.5');p.setAttribute('stroke-linejoin','round');svg.append(p);
+ return svg;
+}
+function renderNode(el,n,d){
+ const s=appearance(n);
+ el.dataset.kind=n.root?'root':'topic';
+ el.dataset.shape=s.shape;
+ el.textContent=d.lines.join('\n');
+ Object.assign(el.style,{width:d.w+'px',height:d.h+'px',background:s.fill,color:s.ink,borderColor:s.border,font:d.font,lineHeight:d.lh+'px'});
+ if(s.shape!=='round'){
+  el.style.border='none';el.style.background='transparent';
+  const label=create('span','mm-label',el.textContent);
+  el.replaceChildren(silhouette(d,s),label);
+ }
+}
 const measure=document.createElement('canvas').getContext('2d');
 function metrics(n){
- const fs=n.root?20:16,lh=n.root?29:24,font=(n.root?'700 ':'600 ')+fs+'px '+fontFamily;
+ const st=appearance(n),fs=st.size,lh=Math.round(fs*(n.root?1.45:1.5));
+ const font=(st.italic?'italic ':'')+st.weight+' '+fs+'px '+families[st.family][1];
  measure.font=font;
  const lines=[];
  for(const para of n.text.split('\n')){
@@ -1097,8 +1243,19 @@ function metrics(n){
   }
   lines.push(s);
  }
- const w=Math.max(n.root?164:108,Math.ceil(Math.max(...lines.map(s=>measure.measureText(s).width)))+(n.root?60:42));
- return {w,h:lines.length*lh+(n.root?35:24),lh,font,lines};
+ const tw=Math.ceil(Math.max(...lines.map(s=>measure.measureText(s).width))),th=lines.length*lh;
+ let w=Math.max(n.root?164:108,tw+(n.root?60:42)),h=th+(n.root?35:24);
+ switch(st.shape){
+  case 'diamond':w=Math.max(w,Math.ceil(1.8*tw+34));h=Math.max(h+16,Math.ceil(2.25*th+14));break;
+  case 'ellipse':case 'pill':
+   w=Math.max(w,Math.ceil(1.42*tw+24));h=Math.max(h,Math.ceil(1.42*th+12));break;
+  case 'circle':w=h=Math.max(n.root?116:82,Math.ceil(Math.hypot(tw,th)+30));break;
+  case 'document':h=Math.max(h,th+48);break;
+  case 'cylinder':h=Math.max(h,th+64);break;
+  case 'io':case 'trapezoid':case 'hex':w=Math.max(w,tw+88);break;
+  case 'process':w=Math.max(w,tw+56);break;
+ }
+ return {w,h,lh,font,lines,...outline(st.shape,w,h,n.root)};
 }
 function bounds(){
  let x1=Infinity,x2=-Infinity,y1=Infinity,y2=-Infinity;
@@ -1110,13 +1267,13 @@ function bounds(){
  return {x1,x2,y1,y2,w:x2-x1,h:y2-y1};
 }
 function curve(a,b,target=true){
- const u=layout.get(a.id),v=target?layout.get(b.id):{w:0,h:0};
+ const u=layout.get(a.id),v=target?layout.get(b.id):{w:0,h:0,inset:0,bottom:0};
  const dx=b.x-a.x,dy=b.y-a.y;
  if(Math.abs(dx)<(u.w+v.w)/2+16&&Math.abs(dy)>(u.h+v.h)/2){
-  const y1=a.y+Math.sign(dy)*u.h/2,y2=b.y-Math.sign(dy)*v.h/2,y=(y1+y2)/2;
+  const y1=a.y+(dy>0?u.h/2-u.bottom:-u.h/2),y2=b.y+(dy>0?-v.h/2:v.h/2-v.bottom),y=(y1+y2)/2;
   return [a.x,y1,a.x,y,b.x,y,b.x,y2];
  }
- const x1=a.x+(dx>=0?1:-1)*u.w/2,x2=b.x-(dx>=0?1:-1)*v.w/2,x=(x1+x2)/2;
+ const x1=a.x+(dx>=0?1:-1)*(u.w/2-u.inset),x2=b.x-(dx>=0?1:-1)*(v.w/2-v.inset),x=(x1+x2)/2;
  return [x1,a.y,x,a.y,x,b.y,x2,b.y];
 }
 const pathData=p=>'M'+p[0]+' '+p[1]+' C'+p.slice(2).join(' ');
@@ -1150,12 +1307,11 @@ function draw(){
  nodes=new Map(model.nodes.map(n=>[n.id,n]));layout.clear();elements.clear();
  const frag=document.createDocumentFragment();
  for(const n of model.nodes){
-  const el=create('div','mm-node',n.text),d=metrics(n),c=palette[n.color];
+  const el=create('div','mm-node'),d=metrics(n);
   layout.set(n.id,d);elements.set(n.id,el);
   el.dataset.node=n.id;el.dataset.kind=n.root?'root':'topic';el.tabIndex=0;
   el.setAttribute('role','button');el.setAttribute('aria-label',n.text);
-  el.textContent=d.lines.join('\n');
-  Object.assign(el.style,{width:d.w+'px',height:d.h+'px',background:c[1],color:c[2],borderColor:c[3],font:d.font,lineHeight:d.lh+'px'});
+  renderNode(el,n,d);
   place(n);frag.append(el);
  }
  world.replaceChildren(frag);refresh();position();
@@ -1225,11 +1381,11 @@ function refresh(){
    }
   }
  }
- for(const id of ['child','sibling','edit','color'])$(id).hidden=!n;
+ for(const id of ['child','sibling','edit','style','color'])$(id).hidden=!n;
  $('sibling').hidden=!n||!parentOf(n.id);
  $('arrow').hidden=!e;
  if(e)$('arrow').setAttribute('aria-pressed',String(!!e.arrow));
- if(n)$('color').querySelector('i').style.background=palette[n.color][4];
+ if(n)$('color').querySelector('i').style.background=n.style?.fill||palette[n.color][4];
  lines();floatBar();
 }
 function choose(key){pastePoint=null;repeatPaste=null;selection=key;refresh()}
@@ -1619,6 +1775,98 @@ function editTopic(prev=snapshot(),fresh=false){
  });
  input.focus({preventScroll:true});input.select();
 }
+function editStyle(){
+ const n=node();if(!n)return;
+ popup('主题样式');
+ const defaults=appearance({...n,style:undefined});
+ let draft=appearance(n);
+ const panel=create('div');panel.id='mm-design';
+ const preview=create('div','mm-preview');
+ preview.setAttribute('aria-label','主题预览');
+ const form=create('div','mm-design-body'),fontRow=create('div','mm-fonts');
+ const foot=create('div','mm-design-footer');
+ panel.append(preview,form,foot);content.append(panel);
+ const previews=new Map(),colors=new Map();
+ const label=(caption,field)=>{
+  const l=create('label','mm-field');l.append(create('span','',caption),field);return l;
+ };
+ const select=(key,choices)=>{
+  const sel=create('select');sel.id='mm-'+key;
+  for(const [id,name] of Object.entries(choices))sel.append(new Option(name,id));
+  sel.onchange=()=>{draft[key]=key==='weight'?Number(sel.value):sel.value;render()};
+  return sel;
+ };
+ const font=select('family',Object.fromEntries(Object.entries(families).map(([k,v])=>[k,v[0]])));
+ const weight=select('weight',{400:'常规',600:'半粗',700:'粗体'});
+ const size=create('input');size.type='number';size.id='mm-size';size.min=10;size.max=72;size.step=1;size.inputMode='numeric';
+ size.setAttribute('aria-label','字号（像素）');
+ size.oninput=()=>{if(size.value&&size.validity.valid){draft.size=Number(size.value);render()}};
+ size.onchange=()=>{draft.size=size.value?limit(Math.round(Number(size.value)),10,72):draft.size;size.value=draft.size;render()};
+ const italic=btn('I',()=>{draft.italic=!draft.italic;render()});italic.id='mm-italic';
+ italic.setAttribute('aria-label','斜体');italic.title='斜体';
+ const italicCell=create('div','mm-field');italicCell.append(italic);
+ fontRow.append(label('字体',font),label('字号 px',size),label('字重',weight),italicCell);
+ form.append(fontRow,create('div','mm-section-title','颜色'));
+ const chips=[['墨黑','#172b3a'],['白色','#ffffff'],['松绿','#087970'],['蓝色','#2867c2'],['紫色','#7851b8'],['朱红','#c93834'],['金黄','#f3b232'],['浅绿','#dcf5e9'],['浅蓝','#dceaff'],['浅黄','#fff0cc']];
+ for(const [key,name] of [['ink','文字'],['fill','填充'],['border','边框']]){
+  const row=create('div','mm-color-row'),picker=create('input'),hex=create('input'),swatches=create('div','mm-swatches');
+  picker.type='color';picker.id='mm-'+key;picker.title='自定义'+name+'颜色';picker.setAttribute('aria-label',picker.title);
+  hex.type='text';hex.id=picker.id+'-hex';hex.maxLength=7;hex.spellcheck=false;hex.autocomplete='off';
+  hex.setAttribute('aria-label',name+'颜色十六进制值');
+  const set=c=>{draft[key]=c.toLowerCase();picker.value=draft[key];hex.value=draft[key].toUpperCase();render()};
+  picker.oninput=()=>set(picker.value);
+  hex.oninput=()=>{
+   const val='#'+hex.value.trim().replace(/^#/,'');
+   if(hexColor(val)){draft[key]=val.toLowerCase();picker.value=val;render()}
+  };
+  hex.onchange=()=>{let c=hex.value.trim().replace(/^#/,'');if(/^[a-f0-9]{3}$/i.test(c))c=[...c].map(x=>x+x).join('');set(hexColor('#'+c)?'#'+c:draft[key])};
+  for(const [caption,c] of chips){
+   const b=btn('',()=>set(c));b.title=name+' · '+caption;b.setAttribute('aria-label',b.title);
+   b.dataset.hex=c;b.style.setProperty('--chip',c);swatches.append(b);
+  }
+  const text=create('label','',name);text.htmlFor=picker.id;
+  row.append(text,picker,hex,swatches);colors.set(key,{picker,hex,swatches});form.append(row);
+ }
+ form.append(create('div','mm-section-title','流程框形状'));
+ const grid=create('div','mm-shapes');
+ for(const [key,name] of Object.entries(shapes)){
+  const b=btn('',()=>{draft.shape=key;render()});b.title=name;b.dataset.shape=key;
+  const w=key==='circle'?20:32,h=20;
+  b.append(silhouette({w,h,...outline(key,w,h)},{fill:'var(--symbol-fill)',border:'currentColor'}),create('span','',name));
+  grid.append(b);previews.set(key,b);
+ }
+ form.append(grid);
+ function render(){
+  const tmp={...n,style:draft},d=metrics(tmp),el=create('div','mm-preview-node');
+  renderNode(el,tmp,d);
+  const z=Math.min(1,(preview.clientWidth-20)/d.w,(preview.clientHeight-14)/d.h);
+  el.style.transform='translate(-50%,-50%) scale('+z+')';
+  preview.replaceChildren(el);
+  italic.setAttribute('aria-pressed',String(draft.italic));
+  for(const [key,b] of previews)b.setAttribute('aria-pressed',String(draft.shape===key));
+  for(const [key,{swatches}] of colors){
+   for(const b of swatches.children)b.setAttribute('aria-pressed',String(b.dataset.hex===draft[key]));
+  }
+ }
+ function populate(){
+  font.value=draft.family;weight.value=draft.weight;size.value=draft.size;
+  for(const [key,{picker,hex}] of colors){picker.value=draft[key];hex.value=draft[key].toUpperCase()}
+  render();
+ }
+ const reset=btn('恢复默认',()=>{draft={...defaults};populate()});reset.id='mm-reset-style';
+ const apply=btn('应用',()=>{
+  const prev=snapshot();setStyle(n,draft);hide();commit(prev);reveal(n.id);stage.focus({preventScroll:true});
+ },'mm-primary');apply.id='mm-apply-style';
+ foot.append(reset,btn('取消',hide),apply);
+ panel.addEventListener('keydown',e=>{
+  if(!e.isComposing&&e.key==='Enter'&&e.target.matches('input[type=text],input[type=number]')){
+   e.preventDefault();e.target.blur();apply.click();
+  }
+ });
+ const observer=new ResizeObserver(render);observer.observe(preview);
+ box.addEventListener('close',()=>{observer.disconnect();panel.remove()},{once:true});
+ populate();
+}
 function newMap(){
  ask('新建导图','未命名导图',async title=>{
   if(!await save())return;
@@ -1675,9 +1923,12 @@ function png(){
    }
   }
   for(const n of nodes.values()){
-   const d=layout.get(n.id),p=palette[n.color];c.beginPath();c.roundRect(n.x-d.w/2,n.y-d.h/2,d.w,d.h,n.root?16:12);
-   c.fillStyle=p[1];c.fill();c.strokeStyle=p[3];c.lineWidth=1.5;c.stroke();
-   c.fillStyle=p[2];c.font=d.font;c.textAlign='center';c.textBaseline='middle';
+   const d=layout.get(n.id),s=appearance(n);
+   c.save();c.translate(n.x-d.w/2,n.y-d.h/2);c.lineJoin='round';
+   const frame=s.shape==='round'?new Path2D():new Path2D(d.path);
+   if(s.shape==='round')frame.roundRect(0,0,d.w,d.h,n.root?16:12);
+   c.fillStyle=s.fill;c.fill(frame);c.strokeStyle=s.border;c.lineWidth=1.5;c.stroke(frame);c.restore();
+   c.fillStyle=s.ink;c.font=d.font;c.textAlign='center';c.textBaseline='middle';
    d.lines.forEach((s,i)=>c.fillText(s,n.x,n.y+(i-(d.lines.length-1)/2)*d.lh+1));
   }
   canvas.toBlob(blob=>blob?download(blob,'png'):toast('图片过大，请导出 JSON 备份'));
@@ -1698,7 +1949,9 @@ function validateImport(data){
  copy.nodes=m.nodes.map(n=>{
   if(typeof n.id!=='string'||ids.has(n.id)||typeof n.text!=='string'||n.text.length>600||![n.x,n.y].every(x=>Number.isFinite(x)&&Math.abs(x)<1e9)||!Number.isInteger(n.color)||!palette[n.color])throw Error();
   const key=id();ids.set(n.id,key);
-  return {id:key,x:n.x,y:n.y,text:n.text,color:n.color,root:!!n.root};
+  const item={id:key,x:n.x,y:n.y,text:n.text,color:n.color,root:!!n.root};
+  setStyle(item,n.style);
+  return item;
  });
  copy.edges=m.edges.map(e=>{
   const a=ids.get(e.a),b=ids.get(e.b),pair=[a,b].sort().join('/');
@@ -1727,6 +1980,7 @@ function help(){
  const list=create('dl');
  for(const [a,b] of [
   ['主题','双击空白处新建，双击主题编辑。Enter 确认，Shift + Enter 换行。'],
+  ['样式','选中主题点「样式」，可预览字体、字号、形状及文字、填充、边框颜色。仅修改当前主题。点圆形色块可快速换整套配色。'],
   ['分支','点主题两侧的 ＋，或按 Tab 加子主题，按 Enter 加同级。'],
   ['剪切与复制','选中主题，点剪切或复制，或按 Ctrl / ⌘ + X、C。包括全部子主题和分支内的连线。双击编辑时只处理文字。'],
   ['粘贴','复制后直接粘贴可生成同级副本。点目标主题后粘贴为子分支，点空白后可粘贴为独立主题。可切换导图后粘贴。Ctrl / ⌘ + V 也可粘贴外部文字。'],
@@ -1844,6 +2098,7 @@ page.addEventListener('pointerdown',e=>{
 },true);
 function focusMode(){document.body.classList.toggle('mm-zen');position()}
 const actions={
+ style:editStyle,
  copy:()=>copyBranch(false),cut:()=>copyBranch(true),paste:pasteButton,
  boards,rename,help,tidy,save:()=>save(true),import:()=>$('file').click(),export:exportMap,
  undo:()=>historyStep(undo,redo),redo:()=>historyStep(redo,undo),
@@ -1855,7 +2110,9 @@ const actions={
 Object.entries(actions).forEach(([key,go])=>$(key).onclick=()=>{if(model&&!drag)go()});
 tools.forEach(b=>b.onclick=()=>changeMode(b.dataset.mode===mode?'select':b.dataset.mode));
 palette.forEach(([name,bg,fg,line,ink],i)=>{
- const b=btn('',()=>{const n=node();if(!n)return;const prev=snapshot();n.color=i;closeColors();commit(prev)});
+ const b=btn('',()=>{const n=node();if(!n)return;const prev=snapshot();n.color=i;
+  if(n.style){const {fill,ink,border,...rest}=n.style;setStyle(n,rest)}
+  closeColors();commit(prev)});
  b.title=name;b.setAttribute('aria-label',name);const dot=create('i','mm-ink');dot.style.background=i===6?bg:ink;b.append(dot);$('palette').append(b);
 });
 document.addEventListener('keydown',e=>{
