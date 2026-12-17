@@ -146,7 +146,9 @@ body.mm-on #sections .switch a{padding:0 17px}
 .mm-mobile{display:none}
 #page-map .mm-footer{pointer-events:none;justify-content:space-between;position:absolute;left:22px;right:22px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:1}
 .mm-footer>*{pointer-events:auto}
-#page-map #mm-help{padding:8px 12px;font-size:13px;color:#41626b;gap:6px}
+#page-map :is(#mm-help,#mm-jump){padding:8px 10px;font-size:13px;color:#41626b;gap:6px}
+#page-map #mm-jump{color:var(--green);font-weight:700}
+#mm-dialog #mm-results{margin-top:8px}
 #page-map #mm-scale{width:55px;font-variant-numeric:tabular-nums}
 #mm-dialog{width:min(420px,94vw);background:white;border:1px solid #dbe6e6;border-radius:17px;color:#1b3c48;padding:18px 21px 22px;max-height:88dvh;box-shadow:0 12px 60px #052c3733;font-size:14px}
 #mm-dialog::backdrop{background:#0d303844}
@@ -166,6 +168,15 @@ body.mm-on #sections .switch a{padding:0 17px}
 #mm-dialog dd{margin:0;color:#4d6875}
 #mm-dialog dt{font-weight:bold}
 #mm-dialog .mm-rule{padding:12px;background:#f0f7f6;border-radius:9px;margin:18px 0 0;color:#315854}
+#mm-merge{overflow-wrap:anywhere}
+#mm-merge .mm-summary{background:#eff8f6;border-radius:10px;padding:13px 15px;margin:0 0 16px;color:#115b53}
+#mm-merge small{line-height:1.6}
+#mm-merge details{margin:9px 0 0;font-size:13px}
+#mm-merge summary{cursor:pointer}
+#mm-merge pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.7;max-height:25vh;overflow:auto;margin:9px 0 0}
+#mm-merge select{font:inherit;padding:10px;color:var(--deep);display:block;width:100%;border:1px solid #a9c5c3;background:white;border-radius:8px;margin:6px 0}
+#mm-merge [role=status]{font-size:13px;line-height:1.6;color:#486674;min-height:3.2em}
+#mm-merge [role=status].warning{color:#99401d}
 @media(max-width:840px){#page-map .mm-head{padding:7px 12px;gap:1px;min-height:52px}#page-map #mm-boards{font-size:15px}#page-map #mm-import span,#page-map #mm-export span{display:none}#page-map .mm-autosave{margin-left:6px;font-size:11px}}
 @media(max-width:680px),(max-height:550px){
  #mm-tools{top:12px;left:50%;transform:translateX(-50%);flex-direction:row}
@@ -175,6 +186,10 @@ body.mm-on #sections .switch a{padding:0 17px}
  #mm-prompt{top:77px;font-size:12px}
  #page-map .mm-footer{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
  #mm-help span,.mm-desktop{display:none}
+ #page-map :is(#mm-help,#mm-jump){padding:6px}
+ #page-map #mm-jump svg{display:none}
+ #page-map .mm-footer .mm-panel{padding:2px;gap:0}
+ #page-map #mm-zoom .mm-cut{margin:0 2px}
  .mm-mobile{display:inline}
  #page-map .mm-head .mm-cut{display:none}
  #page-map .mm-head{flex-wrap:wrap;gap:1px;min-height:0;padding:7px 9px}
@@ -512,7 +527,10 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
  <div id="mm-prompt" role="status" hidden></div>
  <div id="mm-guide" hidden><span class="mm-desktop">双击修改文字，点击两侧的 <b>＋</b> 添加分支</span><span class="mm-mobile">双击编辑，点 <b>＋</b> 添加分支</span></div>
  <div class="mm-footer">
-  <button id="mm-help" class="mm-panel" data-i="help" title="操作指南"><span>操作指南</span></button>
+  <div class="mm-panel">
+   <button id="mm-help" data-i="help" title="操作指南" aria-label="操作指南"><span>操作指南</span></button>
+   <button id="mm-jump" data-i="mind" title="定位分支或搜索主题"><span>定位</span></button>
+  </div>
   <div class="mm-panel" id="mm-zoom">
    <button id="mm-minus" data-i="minus" title="缩小"></button>
    <button id="mm-scale" title="重置为 100%">100%</button>
@@ -936,6 +954,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 function navigate(){
  let key=location.hash.slice(1);
  try{key=decodeURIComponent(key)}catch{}
+ if(key==='map/merge'||key.startsWith('map/merge/'))key='map';
  const shared=/^quiz\/v1\/([ABC_]{5})$/.exec(key);
  if(shared)key='quiz';
  renderPreview(shared?shared[1]:null);
@@ -1547,7 +1566,10 @@ function historyStep(from,to){
  if(!from.length)return;
  pastePoint=null;repeatPaste=null;
  to.push(snapshot());[model.nodes,model.edges]=JSON.parse(from.pop());
- selection=null;mode='select';source=null;drag=null;draw();dirty();
+ selection=null;mode='select';source=null;drag=null;draw();
+ const {w,h}=stageSize();
+ if(!model.nodes.some(n=>{const p=toScreen(n);return p.x>=0&&p.x<=w&&p.y>=0&&p.y<=h}))centerBranch(coreId);
+ dirty();
 }
 function zoom(z,anchor){
  pastePoint=null;
@@ -2090,7 +2112,7 @@ async function boards(){
   }
   const bar=create('div','mm-row');
   bar.append(btn('重命名当前导图',rename),btn('新建导图',newMap,'mm-primary','plus'));
-  content.append(list,bar,create('p','mm-rule','导图仅保存在此浏览器。更换设备或清理网站数据之前，请先导出 JSON 备份。'));
+  content.append(list,bar,choice('合并分支','从 JSON 中选取一棵主题树，追加到已有导图。','branch',()=>mergePicker()),create('p','mm-rule','导图仅保存在此浏览器。更换设备或清理网站数据之前，请先导出 JSON 备份。'));
  }catch{toast('无法访问本地导图，请先导出备份')}
 }
 function rename(){ask('重命名导图',model.title,title=>{model.title=title;$('title').textContent=title;dirty()})}
@@ -2171,6 +2193,205 @@ $('file').onchange=async()=>{
   selectMap(copy);fit();dirty();toast('已导入为新导图，原导图已保留');
  }catch{toast('导入失败，请选择有效的思维导图 JSON 备份')}
 };
+function branchChildren(tree){
+ const kids=new Map(tree.nodes.map(n=>[n.id,[]]));
+ for(const e of tree.edges)if(e.kind==='branch')kids.get(e.a).push(e.b);
+ return kids;
+}
+function centerBranch(key){
+ if(!nodes.has(key))return;
+ const kids=branchChildren(model),todo=[key];
+ let x1=Infinity,x2=-Infinity,y1=Infinity,y2=-Infinity;
+ while(todo.length){
+  const id=todo.pop(),n=nodes.get(id),d=layout.get(id);
+  x1=Math.min(x1,n.x-d.w/2);x2=Math.max(x2,n.x+d.w/2);
+  y1=Math.min(y1,n.y-d.h/2);y2=Math.max(y2,n.y+d.h/2);
+  if(key!==coreId)todo.push(...kids.get(id));
+ }
+ const {w,h}=stageSize(),z=limit(Math.min((w-(w>680?180:36))/(x2-x1),(h-190)/(y2-y1)),.15,1.15);
+ model.view={x:(x1+x2)/2,y:(y1+y2)/2,z:key===coreId ? .75 : z};
+ position();
+}
+function jumpTopic(){
+ popup('定位主题');
+ const field=create('input'),list=create('div','mm-list'),count=create('small');
+ list.id='mm-results';field.type='search';field.placeholder='搜索所有主题';field.setAttribute('aria-label',field.placeholder);
+ count.setAttribute('role','status');
+ const parents=new Map(model.edges.filter(e=>e.kind==='branch').map(e=>[e.b,e.a]));
+ const title=n=>n.text.replace(/\n/g,' · ')||'未命名主题';
+ const normalize=s=>s.toLowerCase().replace(/\s+/g,'');
+ function filter(){
+  const q=normalize(field.value);
+  const results=model.nodes.filter(n=>q?normalize(n.text).includes(q):!parents.has(n.id)||parents.get(n.id)===coreId);
+  list.replaceChildren();list.scrollTop=0;
+  count.textContent=(q?'匹配主题':'中心与一级分支')+' · '+results.length;
+  for(const n of results){
+   const p=nodes.get(parents.get(n.id));
+   list.append(choice(title(n),q&&p?title(p):'','mind',()=>{
+    hide();mode='select';source=null;choose(null);centerBranch(n.id);dirty(160);
+   }));
+  }
+ }
+ field.oninput=filter;field.onkeydown=e=>{
+  if(!e.isComposing&&e.key==='Enter'){e.preventDefault();list.firstElementChild?.click()}
+ };
+ content.append(field,count,list);filter();field.focus();
+}
+// Branch imports share the editor's normal validation, undo and revision checks.
+// No link can apply changes without a local, explicit confirmation.
+function mergePicker(error=''){
+ popup('合并分支');
+ const pick=create('input');
+ pick.type='file';pick.accept='.json,application/json';pick.id='mm-merge-file';pick.setAttribute('aria-label','选择分支 JSON');
+ pick.onchange=async()=>{
+  const file=pick.files[0];if(!file)return;
+  try{
+   if(file.size>12*1024*1024)throw Error();
+   const data=JSON.parse(await file.text());
+   if(pick.isConnected)await previewMerge(data);
+  }catch{if(pick.isConnected)mergePicker('文件无效。请选择一棵完整的主题树。')}
+ };
+ content.append(create('p','',error||'选择分支文件或单棵树的导图备份。确认前可以预览内容和选择目标导图。'),pick,
+  create('p','mm-rule','请在保存原图的浏览器中打开。文件只在本机读取。'));
+}
+function mainTopic(m){
+ const children=new Set(m.edges.filter(e=>e.kind==='branch').map(e=>e.b));
+ return m.nodes.find(n=>n.root&&!children.has(n.id))||m.nodes.find(n=>!children.has(n.id));
+}
+function mergeBlock(m,tree){
+ const root=mainTopic(m);
+ if(!root)return '目标导图没有中心主题，请改选其他导图。';
+ const direct=new Set(m.edges.filter(e=>e.kind==='branch'&&e.a===root.id).map(e=>e.b));
+ const labels=new Set(tree.parts.map(n=>n.text.trim()));
+ if(m.nodes.some(n=>direct.has(n.id)&&labels.has(n.text.trim())))return '中心主题下已有同名分支，已阻止重复合并。';
+ if(m.nodes.length+tree.count>6000||m.edges.length+tree.edges.length+Number(!tree.children)>20000)return '合并后将超出当前导图的容量。';
+ return '';
+}
+function appendTree(tree){
+ const base=nodes.get(coreId),top=tree.nodes[0],prev=snapshot(),prior=bounds();
+ const additions=tree.children?tree.nodes.slice(1):tree.nodes;
+ const above=new Set(),dx=base.x-top.x;
+ if(tree.children){
+  // The package root is an anchor. Keep each complete subtree together.
+  const kids=branchChildren(tree);
+  const todo=tree.parts.filter(n=>n.y<top.y).map(n=>n.id);
+  while(todo.length){const key=todo.pop();above.add(key);todo.push(...kids.get(key))}
+  for(const e of tree.edges){
+   if(e.a===top.id)e.a=base.id;
+   if(e.b===top.id)e.b=base.id;
+  }
+ }else tree.edges.unshift({id:id(),a:base.id,b:top.id,kind:'branch',arrow:false});
+ let upper=-Infinity,lower=Infinity;
+ for(const n of additions){
+  n.root=false;
+  const half=metrics(n).h/2;
+  if(above.has(n.id))upper=Math.max(upper,n.y+half);
+  else lower=Math.min(lower,n.y-half);
+ }
+ for(const n of additions){
+  n.x+=dx;n.y+=above.has(n.id)?prior.y1-64-upper:prior.y2+64-lower;
+ }
+ model.nodes.push(...additions);model.edges.push(...tree.edges);
+ pastePoint=null;repeatPaste=null;selection=null;source=null;mode='select';
+ commit(prev);centerBranch(tree.parts.at(-1).id);dirty(160);
+}
+async function previewMerge(data){
+ const input=data?.format==='lp-atpg-map-1'?data.map:data?.format==='lp-atpg-branch-1'?data:null;
+ if(!input||!Array.isArray(input.nodes)||!Array.isArray(input.edges))throw Error();
+ const root=mainTopic(input);
+ if(!root||!root.text.trim())throw Error();
+ const tree=checkedBranch({nodes:[root,...input.nodes.filter(n=>n!==root)],edges:input.edges});
+ const top=tree.nodes[0],byId=new Map(tree.nodes.map(n=>[n.id,n])),kids=branchChildren(tree);
+ tree.children=data.format==='lp-atpg-branch-1'&&data.mode==='children';
+ tree.parts=tree.children?kids.get(top.id).map(k=>byId.get(k)):[top];
+ tree.count=tree.nodes.length-Number(tree.children);
+ if(!tree.parts.length)throw Error();
+ if(!db||!await save()){mergePicker('本机存储不可用，未合并。请先备份当前导图。');return}
+ const list=(await read('maps')).sort((a,b)=>b.updated-a.updated);
+ if(!active)return;
+ const form=create('div');form.id='mm-merge';
+ const summary=create('div','mm-summary');
+ const outline=[],stack=[[top,0]];
+ while(stack.length){
+  const [n,d]=stack.pop();
+  outline.push('　'.repeat(Math.min(d,8))+n.text.replace(/\n/g,' · '));
+  for(const child of kids.get(n.id).slice().reverse())stack.push([byId.get(child),d+1]);
+ }
+ const details=create('details');
+ details.append(create('summary','','预览全部内容'),create('pre','',outline.join('\n')));
+ const labels=kids.get(top.id).map(k=>byId.get(k).text.split('\n')[0]);
+ summary.append(create('strong','',top.text+' · '+tree.parts.length+' 个分支 · '+tree.count+' 个新主题'),
+  create('small','',(labels.length>5?[...labels.slice(0,4),'…',labels.at(-1)]:labels).join('　/　')),details);
+ const label=create('label','','合并到本机导图'),select=create('select');
+ select.id='mm-merge-target';label.htmlFor=select.id;
+ const hint=typeof data.target==='string'?data.target.trim():'';
+ const matches=list.filter(m=>hint?(m.title===hint||mainTopic(m)?.text===hint):m.id===model.id);
+ const fallback=!matches.length&&data.base?validateImport(data.base):null;
+ if(fallback&&!mainTopic(fallback))throw Error();
+ popup('合并分支');
+ select.add(new Option('请选择原导图',''));
+ for(const m of list)select.add(new Option(m.title+'　·　'+m.nodes.length+' 个主题',m.id));
+ if(fallback)select.add(new Option('用随附的 '+fallback.nodes.length+' 个主题新建副本',fallback.id));
+ select.value=matches.length===1?matches[0].id:fallback?.id||'';
+ const note=create('div');note.setAttribute('role','status');
+ const bar=create('div','mm-row'),go=btn('合并到原图',apply,'mm-primary');
+ const back=btn('取消',hide);
+ function check(){
+  const target=fallback?.id===select.value?fallback:list.find(m=>m.id===select.value);
+  const error=target?mergeBlock(target,tree):'请在保存原图的浏览器中选择目标。'+(hint?'建议选择「'+hint.slice(0,80)+'」。':'');
+  const fresh=target&&target===fallback;
+  go.textContent=fresh?'新建并合并':'合并到原图';
+  note.textContent=error||(fresh?'本浏览器没有找到原图。可以用随附的底图新建副本，或回到原浏览器打开链接。':'新分支将连接到中心主题，原有内容和位置保持不变。合并后可以撤销。');
+  note.classList.toggle('warning',!!error);go.disabled=!!error;
+ }
+ async function apply(){
+  if(go.disabled||!form.isConnected)return;
+  go.disabled=back.disabled=select.disabled=true;
+  try{
+   const fresh=select.value===fallback?.id;
+   const target=fresh?fallback:await read('maps',select.value);
+   if(!form.isConnected||!box.open||!active)return;
+   if(!target||(!fresh&&target.rev!==list.find(m=>m.id===select.value)?.rev)){
+    await previewMerge(data);toast('导图刚有更新，请重新确认');return
+   }
+   const warning=mergeBlock(target,tree);if(warning)throw Error();
+   if(target.id!==model.id||target.rev!==model.rev)selectMap(target);
+   const oldId=model.id;
+   appendTree(tree);hide();
+   if(await save()&&model.id===oldId)toast('已合并 '+tree.count+' 个主题，点「定位」可查找分支');
+  }catch{note.textContent='无法合并，请检查目标导图。';back.disabled=false}
+ }
+ select.onchange=check;check();bar.append(back,go);
+ form.append(summary,label,select,note,bar);content.append(form);back.focus();
+}
+let merging=false;
+async function mergeLink(){
+ const match=/^#map\/merge(?:\/(.*))?$/.exec(location.hash);
+ if(!match||merging||!model||!active)return;
+ merging=true;
+ try{
+  history.replaceState(history.state,'','#map');
+  if(!match[1]){mergePicker();return}
+  const zipped=match[1].startsWith('z.'),encoded=zipped?match[1].slice(2):match[1];
+  if(encoded.length>500000||!/^[A-Za-z0-9_-]+$/.test(encoded))throw Error();
+  const raw=atob(encoded.replaceAll('-','+').replaceAll('_','/'));
+  let bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
+  if(zipped){
+   const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+   let length=0;const chunks=[];
+   for(;;){
+    const {done,value}=await reader.read();if(done)break;
+    length+=value.length;
+    if(length>4*1024*1024){await reader.cancel();throw Error()}
+    chunks.push(value);
+   }
+   bytes=await new Blob(chunks).arrayBuffer();
+  }
+  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  await previewMerge(data);
+ }catch{mergePicker('分支链接无效或不完整，原图保持不变。可以改用 JSON 文件。')}
+ finally{merging=false}
+}
 function help(){
  popup('操作指南');
  const list=create('dl');
@@ -2178,6 +2399,8 @@ function help(){
   ['主题','双击空白处新建，双击主题编辑。Enter 确认，Shift + Enter 换行。'],
   ['样式','选中主题点「样式」，可预览字体、字号、形状及文字、填充、边框颜色。仅修改当前主题。点圆形色块可快速换整套配色。'],
   ['分支','点主题两侧的 ＋，或按 Tab 加子主题，按 Enter 加同级。'],
+  ['定位','点左下角「定位」浏览一级分支，也可输入关键词查找任意层级的主题。'],
+  ['合并分支','点左上角的导图名称，选择「合并分支」，可将单棵树的 JSON 添加到已有导图下方。'],
   ['剪切与复制','选中主题，点剪切或复制，或按 Ctrl / ⌘ + X、C。包括全部子主题和分支内的连线。双击编辑时只处理文字。'],
   ['粘贴','复制后直接粘贴可生成同级副本。点目标主题后粘贴为子分支，点空白后可粘贴为独立主题。可切换导图后粘贴。Ctrl / ⌘ + V 也可粘贴外部文字。'],
   ['连线','点「连线」后依次选两个主题，也可把 ＋ 拖到另一个主题。点线可设箭头或删除。'],
@@ -2329,7 +2552,7 @@ const actions={
  annotate:()=>editCaption(),recenter:centerCaption,
  style:editStyle,
  copy:()=>copyBranch(false),cut:()=>copyBranch(true),paste:pasteButton,
- boards,rename,help,tidy,save:()=>save(true),import:()=>$('file').click(),export:exportMap,
+ boards,rename,help,jump:jumpTopic,tidy,save:()=>save(true),import:()=>$('file').click(),export:exportMap,
  undo:()=>historyStep(undo,redo),redo:()=>historyStep(redo,undo),
  add:()=>add(),child:()=>add(selection,direction(selection)),sibling,edit:()=>editTopic(),delete:removeSelection,
  arrow:()=>{const prev=snapshot(),e=edge();if(e){e.arrow=!e.arrow;commit(prev)}},
@@ -2386,10 +2609,11 @@ function show(){
  active=!page.hidden;
  document.body.classList.toggle('mm-on',active);
  if(!active){flush();document.body.classList.remove('mm-zen');return}
- if(!loaded)launch();else position();
+ if(!loaded)launch().then(mergeLink);else{position();mergeLink()}
 }
 new ResizeObserver(()=>{if(!editing||editing.line)position();editing?.placeEditor?.()}).observe(stage);
 new MutationObserver(show).observe(page,{attributeFilter:['hidden']});
+window.addEventListener('hashchange',()=>{if(active&&!page.hidden)mergeLink()});
 show();
 })();
 
