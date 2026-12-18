@@ -302,9 +302,9 @@ body.mm-on #sections .switch a{padding:0 17px}
 .cal-paper-rule{height:1px;background:#dfd8c8;margin:17px 0 15px}.cal-section-title{font-weight:800;color:#42615e;margin-bottom:8px}.cal-items{display:grid;gap:8px;min-height:42px}
 .cal-item{display:grid;grid-template-columns:30px 30px minmax(0,1fr);align-items:center;gap:5px;padding:4px 0;border-bottom:1px solid #eee7da}.cal-item button{width:25px;height:25px;border:1px solid #b9cbc6;border-radius:7px;background:#fff;color:#17766d;cursor:pointer;font-weight:800}.cal-item button.cancel{color:#b46a55}.cal-item input{min-width:0;border:0;border-bottom:1px solid transparent;background:transparent;padding:5px 4px;color:#25484a;font:inherit;outline:none}.cal-item input:focus{border-color:#76aaa4}.cal-item.done input{text-decoration:line-through;color:#8a9c97}.cal-item.cancelled input{text-decoration:line-through;color:#bd8477;opacity:.8}.cal-item.done .toggle{background:#dff4e9}.cal-item.cancelled .cancel{background:#fde9e3}
 .cal-add{border:0;background:transparent;color:#087a70;font-weight:800;padding:11px 0;cursor:pointer}.cal-note{display:grid;gap:7px;margin-top:12px;font-weight:800;color:#42615e}.cal-note textarea,.cal-timeline textarea{resize:vertical;border:1px solid #d8dfd2;border-radius:10px;background:#fffef8;padding:10px 12px;line-height:1.65;color:#284b4c;font:inherit;outline:none}.cal-note textarea:focus,.cal-timeline textarea:focus{border-color:#72a9a0;box-shadow:0 0 0 3px #72a9a022}
-.cal-timeline{margin-top:20px;padding:22px 25px}.cal-timeline header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:11px}.cal-timeline h2{font-size:20px}.cal-timeline small{color:#77918f}.cal-timeline textarea{display:block;width:100%;box-sizing:border-box;background:#fbfdf9}
+.cal-timeline{margin-top:20px;padding:22px 25px}.cal-timeline header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:11px}.cal-timeline h2{font-size:20px}.cal-timeline small{color:#77918f}.cal-timelines{display:grid;gap:12px}.cal-timeline-card{background:#fbfdf9;border:1px solid #d6e3dc;border-radius:12px;padding:13px 14px}.cal-timeline-card header{display:flex;align-items:center;gap:8px;margin:0 0 8px}.cal-timeline-card input{min-width:0;flex:1;border:1px solid transparent;border-bottom-color:#cbdcd6;background:transparent;padding:5px 4px;color:#25484a;font:inherit;font-weight:800;outline:none}.cal-timeline-card input:focus{border-color:#72a9a0;border-radius:7px}.cal-timeline-card textarea{display:block;width:100%;box-sizing:border-box;background:#fffef8;min-height:110px}.cal-timeline-card .remove-timeline{border:0;border-radius:8px;background:#f8e9e4;color:#a55043;padding:6px 9px;cursor:pointer;font-weight:800}.cal-add-timeline{border:1px solid #b9d8d1;border-radius:9px;background:#edf8f5;color:#087a70;font-weight:800;padding:7px 11px;cursor:pointer;white-space:nowrap}
 #mm-select-box{position:absolute;z-index:6;border:1px solid #168b80;background:#168b8025;pointer-events:none;box-sizing:border-box}
-@media (max-width:760px){.cal-shell{padding:22px 14px 34px}.cal-header{align-items:flex-start;flex-direction:column}.cal-header h2{font-size:25px}.cal-month-nav{align-self:stretch;justify-content:space-between}.cal-month-nav strong{flex:1}.cal-layout{grid-template-columns:1fr}.cal-day-paper{padding:20px 18px}.cal-timeline{padding:19px 18px}.cal-timeline header{display:block}.cal-timeline small{display:block;margin-top:3px}}
+@media (max-width:760px){.cal-shell{padding:22px 14px 34px}.cal-header{align-items:flex-start;flex-direction:column}.cal-header h2{font-size:25px}.cal-month-nav{align-self:stretch;justify-content:space-between}.cal-month-nav strong{flex:1}.cal-layout{grid-template-columns:1fr}.cal-day-paper{padding:20px 18px}.cal-timeline{padding:19px 18px}.cal-timeline>header{display:block}.cal-timeline small{display:block;margin-top:3px}.cal-timeline-card header{display:flex;align-items:center}.cal-add-timeline{margin-top:8px}}
 @media (max-width:540px){#sections .switch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}#sections .switch a{font-size:clamp(10px,2.6vw,13px);padding:0 2px}.cal-days button{min-height:41px;font-size:13px}.cal-weekdays{gap:4px}.cal-days{gap:4px}}
 
 </style></head>
@@ -604,8 +604,8 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
    </section>
   </div>
   <section class="cal-timeline" aria-label="统一历程">
-   <header><div><span class="cal-kicker">PROJECT TIMELINE</span><h2>统一历程</h2></div><small>与所选日期无关，所有日期都会显示这里。</small></header>
-   <textarea id="cal-timeline" rows="7" placeholder="例如：阶段一完成网表解析；阶段二完成低功耗代理模型；阶段三进行独立故障复核……"></textarea>
+   <header><div><span class="cal-kicker">PROJECT TIMELINE</span><h2>统一历程</h2></div><div><small>与所选日期无关，所有日期都会显示这里。</small><button type="button" id="cal-add-timeline" class="cal-add-timeline">＋ 添加历程</button></div></header>
+   <div id="cal-timelines" class="cal-timelines" aria-live="polite"></div>
   </section>
  </div>
 </article>
@@ -2851,9 +2851,12 @@ show();
  const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
  const parseMonth=s=>{const [y,m]=s.split('-').map(Number);return [y,m-1]};
  const inRange=k=>k>=MIN&&k<=MAX;
- const initial=()=>({selected:'2026-12-01',month:'2026-12',days:{},timeline:''});
+ const initial=()=>({selected:'2026-12-01',month:'2026-12',days:{},timeline:'',timelines:[{title:'统一历程',text:''}]});
  let data=initial();
  try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&typeof raw==='object'){data={...initial(),...raw,days:raw.days&&typeof raw.days==='object'?raw.days:{}}}}catch{}
+ if(!Array.isArray(data.timelines)){const old=typeof data.timeline==='string'?data.timeline:'';data.timelines=[{title:'统一历程',text:old}]}
+ data.timelines=data.timelines.filter(x=>x&&typeof x==='object').map(x=>({title:typeof x.title==='string'?x.title:'',text:typeof x.text==='string'?x.text:''}));
+ if(!data.timelines.length)data.timelines=[{title:'统一历程',text:''}];
  if(!inRange(data.selected))data.selected=MIN;
  if(data.month<'2026-12'||data.month>'2027-12')data.month='2026-12';
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch{}};
@@ -2887,12 +2890,27 @@ show();
    row.append(done,cancel,input);list.append(row);
   });
   $('cal-note').value=day.note||'';$('cal-note').oninput=e=>{day.note=e.target.value;save()};
-  $('cal-timeline').value=data.timeline||'';
+  renderTimelines();
+ }
+ function renderTimelines(){
+  const box=$('cal-timelines');box.replaceChildren();
+  data.timelines.forEach((item,index)=>{
+   const card=document.createElement('article');card.className='cal-timeline-card';
+   const head=document.createElement('header');
+   const title=document.createElement('input');title.type='text';title.maxLength=120;title.value=item.title||'';title.placeholder=`历程 ${index+1} 标题`;
+   const remove=document.createElement('button');remove.type='button';remove.className='remove-timeline';remove.textContent='删除';remove.title='删除这一段历程';
+   title.oninput=()=>{item.title=title.value;save()};
+   remove.onclick=()=>{data.timelines.splice(index,1);if(!data.timelines.length)data.timelines.push({title:'统一历程',text:''});save();renderTimelines()};
+   head.append(title,remove);
+   const text=document.createElement('textarea');text.rows=5;text.maxLength=4000;text.value=item.text||'';text.placeholder='记录这个阶段的目标、进展、交付成果或下一步安排';
+   text.oninput=()=>{item.text=text.value;if(index===0)data.timeline=item.text;save()};
+   card.append(head,text);box.append(card);
+  });
  }
  $('cal-prev').onclick=()=>{moveMonth(-1);save();renderMonth()};$('cal-next').onclick=()=>{moveMonth(1);save();renderMonth()};
  $('cal-today').onclick=()=>{const now=new Date(),key=dateKey(now.getFullYear(),now.getMonth(),now.getDate());data.selected=inRange(key)?key:MIN;data.month=data.selected.slice(0,7);save();renderMonth();renderDay()};
  $('cal-add').onclick=()=>{const day=selectedDay();day.items.push({text:'',state:'todo'});save();renderDay();setTimeout(()=>$('cal-items input:last-child')?.focus(),0)};
- $('cal-timeline').oninput=e=>{data.timeline=e.target.value;save()};
+ $('cal-add-timeline').onclick=()=>{data.timelines.push({title:'',text:''});save();renderTimelines();setTimeout(()=>{const inputs=$('cal-timelines').querySelectorAll('input');inputs[inputs.length-1]?.focus()},0)};
  renderMonth();renderDay();
 })();
 
