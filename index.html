@@ -123,9 +123,10 @@ body.mm-on #sections .switch a{padding:0 17px}
 .mm-node.aim{outline:3px dashed #db8328;outline-offset:5px}
 .mm-node:has(.mm-editor){z-index:5}
 #page-map .mm-editor{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;resize:none;padding:12px 14px;border:2px solid #168a7e;border-radius:12px;color:#183747;background:white;outline:3px solid #ccede3;font:inherit;line-height:inherit;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;touch-action:auto;text-align:center;max-height:42dvh}
-#page-map button.mm-port{padding:0;position:absolute;top:50%;transform:translateY(-50%);background:white;color:var(--green);border:1px solid #94c6bd;border-radius:50%;box-shadow:0 2px 4px #17374716;font:400 19px/1 system-ui;width:25px;height:25px;min-height:0;min-width:0;cursor:crosshair}
+#page-map button.mm-port{padding:0;position:absolute;background:white;color:var(--green);border:1px solid #94c6bd;border-radius:50%;box-shadow:0 2px 4px #17374716;font:400 19px/1 system-ui;width:25px;height:25px;min-height:0;min-width:0;cursor:crosshair}
 #page-map button.mm-port:hover{color:white;background:var(--green)}
-#page-map .mm-port.left{left:-40px}#page-map .mm-port.right{right:-40px}
+#page-map .mm-port.left{left:-40px;top:50%;transform:translateY(-50%)}#page-map .mm-port.right{right:-40px;top:50%;transform:translateY(-50%)}
+#page-map .mm-port.top{top:-40px;left:50%;transform:translateX(-50%)}#page-map .mm-port.bottom{bottom:-40px;left:50%;transform:translateX(-50%)}
 #page-map .mm-panel,#page-map button.mm-panel{background:#fff;border-radius:13px;box-shadow:0 3px 15px #1a3c5010,0 1px 2px #16394208;border:1px solid #dce6e9;padding:5px;gap:3px;z-index:2}
 #mm-tools{position:absolute;left:22px;top:50%;transform:translateY(-50%);flex-direction:column}
 #page-map #mm-tools button{width:48px;height:51px;gap:3px;flex-direction:column;font-size:11px}
@@ -305,7 +306,7 @@ body.mm-on #sections .switch a{padding:0 17px}
 
 </style></head>
 <body><nav id="sections" aria-label="项目导航"><div class="nav-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-width="2" stroke="currentColor"><rect width="32" height="32" rx="8" stroke="none" fill="#006b63"/><path stroke="#fff" d="M6 20h6l4-11 4 14 3-8h4"/><circle cx="6" cy="20" r="2" fill="#fff" stroke="none"/></svg>低功耗 ATPG</div><div class="switch"><a id="tab-report" href="#report" aria-controls="page-report" aria-current="page">开题报告</a><a id="tab-plan" href="#plan" aria-controls="page-plan" >项目路线</a><a id="tab-read" href="#read" aria-controls="page-read" >文献阅读</a><a id="tab-quiz" href="#quiz" aria-controls="page-quiz" aria-label="研究方向选择题"><span class="mm-long">研究方向</span>选择题</a><a id="tab-map" href="#map" aria-controls="page-map">思维导图</a><a id="tab-calendar" href="#calendar" aria-controls="page-calendar">日程</a></div></div></nav>
-<main><div class="topline"><span>低功耗 ATPG　／　2026.12.13</span><div class="act"><button type="button" id="share-site">复制网站链接</button><button type="button" onclick="window.print()">打印当前页</button></div></div>
+<main><div class="topline"><span>低功耗 ATPG　／　2026.12.13</span><div class="act"><button type="button" id="share-site">复制网站链接</button><button type="button" id="project-export">导出项目 ZIP</button><button type="button" id="project-import">导入项目 ZIP</button><button type="button" id="project-auto">设置午夜自动备份</button><input type="file" id="project-file" accept=".zip,application/zip" hidden><button type="button" onclick="window.print()">打印当前页</button></div></div>
 <article class="paper" id="page-report" data-key="report" aria-labelledby="tab-report" >
 <h1 id="面向低功耗-atpg-的稀疏区域活动估计与候选选择">面向低功耗 ATPG 的稀疏区域活动估计与候选选择</h1><p><strong>开题报告 · 精简修订版　2026 年 12 月 13 日</strong></p><details><summary>跳转至章节</summary><a href="#研究依据与待验证问题">1　研究依据与待验证问题</a><a href="#主项目与对照流程">2　主项目与对照流程</a><a href="#指标计算与目标函数">3　指标、计算与目标函数</a><a href="#atpg-和代理模型怎样交互">4　ATPG 和代理模型怎样交互</a><a href="#实验与验收">5　实验与验收</a><a href="#阶段路线与交付">6　阶段路线与交付</a><a href="#核心文献先后顺序">7　核心文献先后顺序</a><a href="#参考文献与-ieee-检索说明">8　参考文献与 IEEE 检索说明</a></details><blockquote><p><strong>研究目标</strong>　在保持原有故障检测能力的前提下，让 ATPG 在生成向量时从多个可行解中选出使整条序列活动更低的解。检验少量内部信号能否帮助做对这个选择，并量清获取这些信号要花多少时间。</p></blockquote><h2 id="研究依据与待验证问题">1　研究依据与待验证问题</h2><h3 id="为什么要把填入什么和按什么顺序施加拆开">1.1 为什么要把“填入什么”和“按什么顺序施加”拆开</h3><p>普通 PODEM 用输入赋值激活目标故障，并把故障效应传播到输出。一次成功搜索可能留下可自由填充的位 X。这里把含 0、1、X 的部分赋值称为<strong>测试立方</strong>。例如，立方 10X 可尝试填成 100 或 101。实际候选均须通过目标故障检查。内部软件观察信号只提供估计依据，它们的电平由输入和门逻辑决定，项目不插入硬件测试点。</p><p>先对12 月 11 日 G1 归档做了一个隔离实验。保留每条二值向量，从全零主输入开始，每次抽取与当前输入汉明距离最小的剩余向量，同距取原序靠前者。逐步复算原序列后，仅改变施加顺序。</p><div class="scroller"><table><thead><tr class="header"><th>电路</th><th style="text-align: right;">累计 WSA，原序 → 重排</th><th style="text-align: right;">降幅</th><th style="text-align: right;">全局峰值</th><th style="text-align: right;">原始 FFR 局部峰值</th></tr></thead><tbody><tr class="odd"><td>c880</td><td style="text-align: right;">16 346 → 9 348</td><td style="text-align: right;">42.81%</td><td style="text-align: right;"><strong>238 → 272</strong></td><td style="text-align: right;">19 → 19</td></tr><tr class="even"><td>c1355</td><td style="text-align: right;">60 690 → 42 615</td><td style="text-align: right;">29.78%</td><td style="text-align: right;">588 → 479</td><td style="text-align: right;"><strong>25 → 31</strong></td></tr><tr class="odd"><td>c2670</td><td style="text-align: right;">130 218 → 55 434</td><td style="text-align: right;">57.43%</td><td style="text-align: right;">1 289 → 1 084</td><td style="text-align: right;">151 → 88</td></tr><tr class="even"><td>c7552</td><td style="text-align: right;">1 735 268 → 558 571</td><td style="text-align: right;">67.81%</td><td style="text-align: right;"><strong>4 376 → 4 422</strong></td><td style="text-align: right;">29 → 29</td></tr></tbody></table></div><section class="chart"><b>只改变输入顺序，累计 WSA 降幅有多大？</b><div>八个适用电路　·　横条按 0–100% 绘制　·　右侧标记原始分区中的反向变化</div><div class="chartline"><span>c880</span><div class="track"><i style="width:42.8117%"></i></div><strong>42.81%</strong><span class="alert">全局峰值 ↑</span></div><div class="chartline"><span>c1355</span><div class="track"><i style="width:29.7825%"></i></div><strong>29.78%</strong><span class="alert">局部峰值 ↑</span></div><div class="chartline"><span>c1908</span><div class="track"><i style="width:43.3795%"></i></div><strong>43.38%</strong><span class="alert"></span></div><div class="chartline"><span>c2670</span><div class="track"><i style="width:57.4298%"></i></div><strong>57.43%</strong><span class="alert"></span></div><div class="chartline"><span>c3540</span><div class="track"><i style="width:48.4481%"></i></div><strong>48.45%</strong><span class="alert"></span></div><div class="chartline"><span>c5315</span><div class="track"><i style="width:54.7382%"></i></div><strong>54.74%</strong><span class="alert"></span></div><div class="chartline"><span>c6288</span><div class="track"><i style="width:38.5025%"></i></div><strong>38.50%</strong><span class="alert"></span></div><div class="chartline"><span>c7552</span><div class="track"><i style="width:67.8107%"></i></div><strong>67.81%</strong><span class="alert">全局峰值 ↑</span></div></section><p>八个正式电路的累计量都下降，三条序列至少一种峰值上升。八个电路原始 FFR 的最大翻转比例在两种顺序下都为 1。故需把<strong>单纯重排设为强对照</strong>，分别保留全局与局部峰值，并检查合并后的区域。此处只测组合活动。固定二值集合在无状态单固定故障模型下保持检出并集，大电路本次没有重跑全部故障。正式实验须独立复核。</p><h3 id="拟验证的贡献">1.2 拟验证的贡献</h3><div class="scroller"><table><thead><tr class="header"><th>问题</th><th>实验如何回答</th></tr></thead><tbody><tr class="odd"><td>同样只看 K 个信号，怎样选才少犯代价高的错误？</td><td>给各选点法同一批候选。看它选中的向量比池中最好方案多翻转多少。</td></tr><tr class="even"><td>少看几个点能否节省时间？</td><td>把求出信号值所需的上游门仿真也计时，与仅用已知输入、全门增量计算比较。</td></tr><tr class="odd"><td>完整仿真次数有限，何时值得复核？</td><td>让三种策略使用相同次数，比较高风险漏报、选错损失以及最终序列。</td></tr></tbody></table></div><p>原稿的 FFR 分区、Ridge 回归与 PODEM 反馈主线保留。首版先做固定候选对比、实际计时和闭环生成验证。下文的阈值、预算与周次是建议配置，正式实验前按<a href="#quiz">方向选择题</a>冻结。</p><h2 id="主项目与对照流程">2　主项目与对照流程</h2><p><strong>图 1　主项目的离线准备与生成反馈</strong></p><section class="flow"><div class="bar">BENCH 网表与原始命名网故障</div><div class="arrow">↓</div><div class="row"><div class="step"><b>普通 PODEM</b>G1 检出集合与活动上限</div><div class="step"><b>FFR 划分与合并</b>固定门到区域的映射</div><div class="step"><b>训练立方与前态</b>填 X 后全仿真获得标签</div></div><div class="arrow">↓</div><div class="step accent"><b>离线选点与校准</b>比较观察信号组合 → 拟合 Ridge → 冻结参数</div><div class="arrow">↓</div><div class="row"><div class="step"><b>当前目标</b>生成候选</div><div class="arrow">→</div><div class="step accent"><b>代理筛选</b>必要时精确复核</div><div class="arrow">→</div><div class="step"><b>提交向量</b>更新前态，循环至结束</div></div><div class="arrow">↓</div><div class="bar">独立重放整条序列　·　输出原结果与回退结果</div><div class="note">若活动偏好与检出冲突，优先保留故障检出。</div></section><p><strong>图 2　对照组共用同一套输入和验收程序</strong></p><section class="flow"><div class="bar">相同网表、故障、初态、位序、分区与时间上限</div><div class="arrow">↓</div><div class="row"><div class="step"><b>G1　原始生成</b>PODEM 默认填 0</div><div class="step"><b>G2　随机选择</b>同一候选接口</div><div class="step accent"><b>G3　稀疏代理</b>PI 或 PI 加内部点</div><div class="step"><b>G4　完整评分</b>含增量计算对照</div><div class="step"><b>G5　后处理</b>只重排 G1 的向量</div></div><div class="arrow">↓</div><div class="step accent"><b>共同验收</b>独立故障检查 → 活动重放 → 检出差集、累计、峰值、长度和时间</div><div class="note">额外把 G3 与 G1 交给同一个排序器，检验生成本身的收益。</div></section><p>G2 控制多生成候选带来的影响，G4 衡量相同候选池内的评分机会，G5 衡量纯顺序收益。再给 G3 施加与 G5 完全相同的排序器，比较 <strong>G3 重排后与 G5</strong>，检验生成阶段是否仍有额外收益。闭环一旦选了不同向量，后续前态会分叉，只有冻结候选实验能保证每池完全相同。</p><h2 id="指标计算与目标函数">3　指标、计算与目标函数</h2><h3 id="从一次翻转算到一条序列">3.1 从一次翻转算到一条序列</h3><p>对序列 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>p</mi><mi>N</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T=(p_1,\ldots,p_N)</annotation></semantics></math>，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>0</mn></msub><annotation encoding="application/x-tex">p_0</annotation></semantics></math> 为全零主输入。先仿真到稳定，得到各门初值。计入从初态到第一条的变化，末尾不额外归零。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_i(p)</annotation></semantics></math> 为输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 下原始门 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 的稳定输出，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>i</mi></msub><annotation encoding="application/x-tex">f_i</annotation></semantics></math> 是连接到下游门输入脚的次数。</p><p><div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle mathvariant="bold"><mn>1</mn></mstyle><mo stretchy="false" form="prefix">{</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 w_i=1+f_i,\qquad
@@ -547,6 +548,8 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
   <button id="mm-annotate" data-i="pencil" title="编辑连线文字 (F2)"><span>加文字</span></button>
   <button id="mm-recenter" title="让文字回到连线中点">居中</button>
   <button id="mm-arrow" data-i="arrow" title="切换箭头">箭头</button>
+  <button id="mm-a-side" title="轮换连线起点固定侧">起点·右</button>
+  <button id="mm-b-side" title="轮换连线终点固定侧">终点·左</button>
   <i class="mm-cut"></i>
   <button id="mm-delete" class="mm-danger" data-i="trash" title="删除所选 (Delete)"><span hidden></span></button>
   <div id="mm-palette" class="mm-panel" hidden></div>
@@ -1098,6 +1101,7 @@ window.addEventListener('hashchange',navigate);
 navigate();
 })();</script>
 <script>
+
 // Standalone editor. Private data never leaves this origin.
 (() => {
 'use strict';
@@ -1356,7 +1360,7 @@ function metrics(n){
 const labelLimit=32,captionFont='500 14px '+fontFamily;
 const captions=create('div','mm-captions');
 let captionTarget=null;
-const edgeCurve=e=>curve(nodes.get(e.a),nodes.get(e.b));
+const edgeCurve=e=>curve(nodes.get(e.a),nodes.get(e.b),true,e);
 function onCurve(d,t,offset=0){
  const s=1-t,coord=i=>s*s*s*d[i]+3*s*s*t*d[i+2]+3*s*t*t*d[i+4]+t*t*t*d[i+6];
  const tangent=i=>s*s*(d[i+2]-d[i])+2*s*t*(d[i+4]-d[i+2])+t*t*(d[i+6]-d[i+4]);
@@ -1449,8 +1453,27 @@ function bounds(){
  }
  return {x1,x2,y1,y2,w:x2-x1,h:y2-y1};
 }
-function curve(a,b,target=true){
+const oppositeSide=s=>({left:'right',right:'left',top:'bottom',bottom:'top'})[s]||'left';
+function inferSide(a,b){
+ const dx=b.x-a.x,dy=b.y-a.y;
+ if(Math.abs(dx)>=Math.abs(dy))return dx>=0?'right':'left';
+ return dy>=0?'bottom':'top';
+}
+function sidePoint(n,side){
+ const d=layout.get(n.id),s=side||'right',x=n.x+(s==='right'?d.w/2:s==='left'?-d.w/2:0),y=n.y+(s==='bottom'?d.h/2:s==='top'?-d.h/2:0);
+ return {x,y,side:s};
+}
+function curve(a,b,target=true,edge=null){
  const u=layout.get(a.id),v=target?layout.get(b.id):{w:0,h:0,inset:0,bottom:0};
+ const sa=edge?.aSide||inferSide(a,b),sb=edge?.bSide||oppositeSide(sa);
+ if(target&&(['top','bottom'].includes(sa)||['top','bottom'].includes(sb))){
+  const pa=sidePoint(a,sa),pb=sidePoint(b,sb),vertical=sa==='top'||sa==='bottom'||sb==='top'||sb==='bottom';
+  if(vertical){const mid=(pa.y+pb.y)/2;return [pa.x,pa.y,pa.x,mid,pb.x,mid,pb.x,pb.y]}
+ }
+ if(target&&(['left','right'].includes(sa)||['left','right'].includes(sb))){
+  const pa=sidePoint(a,sa),pb=sidePoint(b,sb),mid=(pa.x+pb.x)/2;
+  return [pa.x,pa.y,mid,pa.y,mid,pb.y,pb.x,pb.y];
+ }
  const dx=b.x-a.x,dy=b.y-a.y;
  if(Math.abs(dx)<(u.w+v.w)/2+16&&Math.abs(dy)>(u.h+v.h)/2){
   const y1=a.y+(dy>0?u.h/2-u.bottom:-u.h/2),y2=b.y+(dy>0?-v.h/2:v.h/2-v.bottom),y=(y1+y2)/2;
@@ -1476,7 +1499,7 @@ function path(e,d,hit=false){
 function lines(){
  const frag=document.createDocumentFragment(),labels=document.createDocumentFragment();
  for(const e of model.edges){
-  const d=curve(nodes.get(e.a),nodes.get(e.b));
+  const d=curve(nodes.get(e.a),nodes.get(e.b),true,e);
   frag.append(path(e,d,true),path(e,d));
   if(e.label&&editing?.line!==e)labels.append(captionElement(e,d));
  }
@@ -1592,9 +1615,9 @@ function refresh(){
   el.classList.toggle('multi',selected.size>1&&selected.has(key));
   el.querySelectorAll('.mm-port').forEach(p=>p.remove());
   if(on&&mode==='select'){
-   for(const side of [-1,1]){
-    const b=create('button','mm-port '+(side<0?'left':'right'),'+');
-    b.dataset.side=side;b.title=(side<0?'向左':'向右')+'添加分支，拖到其他主题可连线';b.setAttribute('aria-label',b.title);
+   for(const side of ['left','right','top','bottom']){
+    const b=create('button','mm-port '+side,'+');
+    b.dataset.side=side;b.title='向'+({left:'左',right:'右',top:'上',bottom:'下'}[side])+'添加分支，拖到其他主题可连线';b.setAttribute('aria-label',b.title);
     b.onclick=ev=>{if(ev.detail===0)add(key,side)};
     el.append(b);
    }
@@ -1603,6 +1626,8 @@ function refresh(){
  for(const id of ['child','sibling','edit','style','color'])$(id).hidden=!singleNode||!n;
  $('sibling').hidden=!singleNode||!n||!parentOf(n.id);
  $('arrow').hidden=!e;
+ $('a-side').hidden=!e;$('b-side').hidden=!e;
+ if(e){$('a-side').textContent='起点·'+({top:'上',right:'右',bottom:'下',left:'左'}[e.aSide||inferSide(nodes.get(e.a),nodes.get(e.b))]);$('b-side').textContent='终点·'+({top:'上',right:'右',bottom:'下',left:'左'}[e.bSide||oppositeSide(e.aSide||inferSide(nodes.get(e.a),nodes.get(e.b)))]);}
  $('annotate').hidden=!e;$('recenter').hidden=!e?.label;
  $('annotate').querySelector('span').textContent=e?.label?'改文字':'加文字';
  const erase=$('delete').querySelector('span');
@@ -1664,23 +1689,27 @@ function direction(k){
  while(parentOf(e.a))e=parentOf(e.a);
  return nodes.get(e.b).x<nodes.get(e.a).x?-1:1;
 }
+function directionSide(k){return direction(k)<0?'left':'right'}
 const connects=(a,b)=>model.edges.some(e=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a));
 function connect(a,b){
  if(!nodes.has(a)||!nodes.has(b)||a===b){changeMode('select');return}
  if(connects(a,b)){toast('这两个主题已连接');changeMode('select');return}
- const prev=snapshot();const line={id:id(),a,b,kind:'line',arrow:true};
+ const prev=snapshot();const line={id:id(),a,b,kind:'line',arrow:true,aSide:inferSide(nodes.get(a),nodes.get(b)),bSide:oppositeSide(inferSide(nodes.get(a),nodes.get(b)))};
  model.edges.push(line);mode='select';source=null;selection=line.id;commit(prev);
 }
-function add(parent=null,side=1,at=null){
+function add(parent=null,side='right',at=null){
+ if(typeof side==='number')side=side<0?'left':'right';
  const prev=snapshot(),p=nodes.get(parent),pos=at||model.view;
  const n={id:id(),text:p?'子主题':'新主题',x:pos.x,y:pos.y,color:0,root:!p};
  const dim=metrics(n);
  if(p){
   const siblings=model.edges.filter(e=>e.a===p.id&&e.kind==='branch').map(e=>nodes.get(e.b));
   n.color=p.root?([1,2,3,4,5].find(c=>!siblings.some(s=>s.color===c))||siblings.length%5+1):p.color;
-  n.x=p.x+side*(layout.get(p.id).w/2+92+dim.w/2);
-  const group=siblings.filter(s=>Math.sign(s.x-p.x)===side);
-  n.y=group.length?Math.max(...group.map(s=>s.y+layout.get(s.id).h/2))+32+dim.h/2:p.y;
+  const horizontal=side==='left'||side==='right',sign=side==='left'?-1:1;
+  n.x=p.x+(horizontal?sign*(layout.get(p.id).w/2+92+dim.w/2):0);
+  n.y=p.y+(side==='top'?-layout.get(p.id).h/2-70-dim.h/2:side==='bottom'?layout.get(p.id).h/2+70+dim.h/2:0);
+  const group=siblings.filter(s=>Math.abs(s.x-p.x)<(layout.get(s.id).w+dim.w)/2+30&&Math.abs(s.y-p.y)<(layout.get(s.id).h+dim.h)/2+100);
+  if(group.length){if(horizontal)n.y=Math.max(...group.map(s=>s.y+layout.get(s.id).h/2))+32+dim.h/2;else n.x=Math.max(...group.map(s=>s.x+layout.get(s.id).w/2))+32+dim.w/2}
  }
  if(!at){
   const neighbors=model.nodes.filter(o=>Math.abs(o.x-n.x)<(layout.get(o.id).w+dim.w)/2+20).sort((a,b)=>a.y-b.y);
@@ -1689,10 +1718,16 @@ function add(parent=null,side=1,at=null){
    if(Math.abs(o.y-n.y)<pad)n.y=o.y+pad;
   }
  }
- if(p)model.edges.push({id:id(),a:p.id,b:n.id,kind:'branch',arrow:false});
+ if(p){const aSide=side,bSide=oppositeSide(side);model.edges.push({id:id(),a:p.id,b:n.id,kind:'branch',arrow:false,aSide,bSide})}
  model.nodes.push(n);
  selection=n.id;mode='select';source=null;
  draw();reveal(n.id);editTopic(prev,true);
+}
+function edgeSide(e,which){return which==='a'?e.aSide:e.bSide}
+function rotateEdgeEndpoint(e,which){
+ const key=which==='a'?'aSide':'bSide',cur=e[key]||inferSide(nodes.get(e.a),nodes.get(e.b));
+ const order=['top','right','bottom','left'],next=order[(order.indexOf(cur)+1)%order.length];
+ const prev=snapshot();e[key]=next;if(which==='a')e.bSide=oppositeSide(next);else e.aSide=oppositeSide(next);commit(prev);toast('已固定 '+(which==='a'?'起点':'终点')+'为'+({top:'上',right:'右',bottom:'下',left:'左'}[next])+'侧');
 }
 // Keep the branch separate from the diagram and all reading/quiz data.
 // Only the selected subtree and its internal connections go to the system clipboard.
@@ -1956,7 +1991,7 @@ document.addEventListener('paste',e=>{
 
 function sibling(){
  const e=parentOf(selection);
- if(e)add(e.a,direction(selection));else if(node())add(selection,direction(selection));
+ if(e)add(e.a,directionSide(selection));else if(node())add(selection,directionSide(selection));
 }
 function removeSelection(){
  if(!selection)return;
@@ -2075,7 +2110,7 @@ function editTopic(prev=snapshot(),fresh=false){
   if(e.isComposing)return;
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();end()}
   if(e.key==='Escape'){e.preventDefault();end(true)}
-  if(e.key==='Tab'){e.preventDefault();end(false,()=>add(n.id,direction(n.id)))}
+  if(e.key==='Tab'){e.preventDefault();end(false,()=>add(n.id,directionSide(n.id)))}
  });
  input.focus({preventScroll:true});input.select();
 }
@@ -2268,7 +2303,7 @@ function png(){
   canvas.width=Math.ceil(w*scale);canvas.height=Math.ceil(h*scale);
   const c=canvas.getContext('2d');c.scale(scale,scale);c.fillStyle='#ffffff';c.fillRect(0,0,w,h);c.translate(56-b.x1,56-b.y1);
   for(const e of model.edges){
-   const d=curve(nodes.get(e.a),nodes.get(e.b));
+   const d=curve(nodes.get(e.a),nodes.get(e.b),true,e);
    c.strokeStyle=stroke(e);c.lineWidth=2.5;c.beginPath();c.moveTo(d[0],d[1]);c.bezierCurveTo(...d.slice(2));c.stroke();
    if(e.arrow){
     c.save();c.translate(d[6],d[7]);c.rotate(Math.atan2(d[7]-d[5],d[6]-d[4]));c.beginPath();
@@ -2712,8 +2747,9 @@ const actions={
  copy:()=>copySelection(false),cut:()=>copySelection(true),paste:pasteButton,
  boards,rename,help,jump:jumpTopic,tidy,save:()=>save(true),import:()=>$('file').click(),export:exportMap,
  undo:()=>historyStep(undo,redo),redo:()=>historyStep(redo,undo),
- add:()=>add(),child:()=>add(selection,direction(selection)),sibling,edit:()=>editTopic(),delete:removeSelected,
+ add:()=>add(),child:()=>add(selection,directionSide(selection)),sibling,edit:()=>editTopic(),delete:removeSelected,
  arrow:()=>{const prev=snapshot(),e=edge();if(e){e.arrow=!e.arrow;commit(prev)}},
+ 'a-side':()=>{const e=edge();if(e)rotateEdgeEndpoint(e,'a')},'b-side':()=>{const e=edge();if(e)rotateEdgeEndpoint(e,'b')},
  color:()=>{const v=$('palette').hidden;$('palette').hidden=!v;$('color').setAttribute('aria-expanded',String(v));floatBar()},
  fit,minus:()=>zoom(model.view.z/1.2),plus:()=>zoom(model.view.z*1.2),scale:()=>zoom(1),focus:focusMode
 };
@@ -2776,6 +2812,8 @@ show();
 })();
 
 
+
+
 </script><script>
 (() => {
  'use strict';
@@ -2831,6 +2869,37 @@ show();
  $('cal-add').onclick=()=>{const day=selectedDay();day.items.push({text:'',state:'todo'});save();renderDay();setTimeout(()=>$('cal-items input:last-child')?.focus(),0)};
  $('cal-timeline').oninput=e=>{data.timeline=e.target.value;save()};
  renderMonth();renderDay();
+})();
+
+</script>
+<script>
+(() => {
+ 'use strict';
+ const READING='lp-atpg-reading-v1:', CALENDAR='lp-atpg-calendar-v1', MAPDB='lp-atpg-mindmaps-v1', BACKDB='lp-atpg-backup-v1';
+ const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder();
+ const b64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)};
+ const from64=s=>{const x=atob(s),a=new Uint8Array(x.length);for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a};
+ const crcTable=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+ const crc32=a=>{let c=0xffffffff;for(const x of a)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0};
+ const u16=(a,n,v)=>{a[n]=v&255;a[n+1]=v>>>8},u32=(a,n,v)=>{u16(a,n,v&65535);u16(a,n+2,Math.floor(v/65536))};
+ function zip(files){const chunks=[],central=[];let offset=0;for(const pair of files){const name=enc.encode(pair[0]),d=typeof pair[1]==='string'?enc.encode(pair[1]):pair[1],c=crc32(d),h=new Uint8Array(30+name.length);u32(h,0,0x04034b50);u16(h,4,20);u32(h,18,c);u32(h,22,d.length);u32(h,26,d.length);u16(h,28,name.length);h.set(name,30);chunks.push(h,d);const q=new Uint8Array(46+name.length);u32(q,0,0x02014b50);u16(q,4,20);u16(q,6,20);u32(q,16,c);u32(q,20,d.length);u32(q,24,d.length);u16(q,28,name.length);u32(q,42,offset);q.set(name,46);central.push(q);offset+=h.length+d.length}const start=offset,total=central.reduce((n,x)=>n+x.length,0),e=new Uint8Array(22);u32(e,0,0x06054b50);u16(e,8,central.length);u16(e,10,central.length);u32(e,12,total);u32(e,16,start);return new Blob([...chunks,...central,e],{type:'application/zip'})}
+ function unzip(buf){const a=new Uint8Array(buf),dv=new DataView(a.buffer),out=new Map();let p=a.length-22;if(dv.getUint32(p,true)!==0x06054b50)throw Error();const count=dv.getUint16(p+10,true),start=dv.getUint32(p+16,true);p=start;for(let i=0;i<count;i++){if(dv.getUint32(p,true)!==0x02014b50)throw Error();const method=dv.getUint16(p+10,true),size=dv.getUint32(p+24,true),n=dv.getUint16(p+28,true),extra=dv.getUint16(p+30,true),comment=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true),name=dec.decode(a.slice(p+46,p+46+n));if(method!==0)throw Error();const lp=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true);out.set(name,a.slice(lp,lp+size));p+=46+n+extra+comment}return out}
+ function openDB(name,version,upgrade){return new Promise((resolve,reject)=>{const r=indexedDB.open(name,version);if(upgrade)r.onupgradeneeded=()=>upgrade(r.result);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+ const get=(db,store,key)=>new Promise((resolve,reject)=>{const r=db.transaction(store).objectStore(store).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+ const all=(db,store)=>new Promise((resolve,reject)=>{const r=db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+ async function collect(){
+  $('mm-save')?.click();await new Promise(r=>setTimeout(r,150));const local={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.indexOf(READING)===0||k.indexOf('lp-atpg-hub-')===0||k===CALENDAR))local[k]=localStorage.getItem(k)};
+  const db=await openDB(MAPDB,1,d=>{if(!d.objectStoreNames.contains('maps'))d.createObjectStore('maps',{keyPath:'id'});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta')});const maps=await all(db,'maps'),last=await get(db,'meta','last');db.close();
+  let idb;try{idb=await openDB('lp-atpg-reading-images-v1',1,d=>{if(!d.objectStoreNames.contains('images'))d.createObjectStore('images')});}catch{idb=null}const images=[];if(idb){await new Promise((resolve,reject)=>{const r=idb.transaction('images').objectStore('images').openCursor();r.onsuccess=async()=>{const c=r.result;if(!c){resolve();return}const blob=c.value,bytes=new Uint8Array(await blob.arrayBuffer());images.push({key:c.key,type:blob.type,data:b64(bytes)});c.continue()};r.onerror=()=>reject(r.error)});idb.close()};return {format:'lp-atpg-project-zip-1',created:new Date().toISOString(),localStorage:local,maps,last,readingImages:images}}
+ async function apply(bundle){if(bundle?.format!=='lp-atpg-project-zip-1'||!bundle.localStorage||!Array.isArray(bundle.maps))throw Error();for(const [k,v] of Object.entries(bundle.localStorage))if(typeof v==='string')localStorage.setItem(k,v);const db=await openDB(MAPDB),tx=db.transaction(['maps','meta'],'readwrite');tx.objectStore('maps').clear();tx.objectStore('meta').clear();for(const m of bundle.maps)tx.objectStore('maps').put(m);if(bundle.last)tx.objectStore('meta').put(bundle.last,'last');await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error)});db.close();if(bundle.readingImages?.length){const idb=await openDB('lp-atpg-reading-images-v1',1,d=>{if(!d.objectStoreNames.contains('images'))d.createObjectStore('images')});const w=idb.transaction('images','readwrite'),s=w.objectStore('images');for(const x of bundle.readingImages)if(x.key&&x.data)s.put(new Blob([from64(x.data)],{type:x.type||'image/png'}),x.key);await new Promise((resolve,reject)=>{w.oncomplete=resolve;w.onabort=()=>reject(w.error)});idb.close()}location.reload()}
+ async function exportProject(auto){const blob=zip([['low-power-atpg/project.json',JSON.stringify(await collect())]]);if(auto)return blob;const stamp=new Date(Date.now()+28800000).toISOString().slice(0,16).replace(/[-:]/g,'').replace('T','-'),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='低功耗atpg项目_'+stamp+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('已导出导图、文献笔记和日程 ZIP')}
+ async function importProject(file){try{const raw=unzip(await file.arrayBuffer()).get('low-power-atpg/project.json');if(!raw)throw Error();if(!confirm('导入会覆盖当前浏览器中的导图、文献笔记和日程，是否继续？'))return;await apply(JSON.parse(dec.decode(raw)))}catch{toast('ZIP 导入失败，请选择本网站导出的项目备份')}}
+ async function backupDB(){return openDB(BACKDB,1,d=>{if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta')})}
+ async function chooseDir(){if(!window.showDirectoryPicker){toast('当前浏览器不支持自动写入文件夹，请使用手动导出');return}try{const h=await showDirectoryPicker({id:'low-power-atpg'}),db=await backupDB(),tx=db.transaction('meta','readwrite');tx.objectStore('meta').put(h,'directory');await new Promise((r,j)=>{tx.oncomplete=r;tx.onabort=()=>j(tx.error)});db.close();toast('已设置自动备份文件夹');}catch{toast('未设置自动备份文件夹')}}
+ async function midnight(){try{const db=await backupDB(),h=await get(db,'meta','directory');db.close();if(!h)return;if(h.queryPermission&&await h.queryPermission({mode:'readwrite'})!=='granted'&&h.requestPermission&&await h.requestPermission({mode:'readwrite'})!=='granted')throw Error();const f=await h.getFileHandle('低功耗atpg-自动备份.zip',{create:true}),w=await f.createWritable();await w.write(await exportProject(true));await w.close();toast('已完成午夜自动备份')}catch{toast('自动备份未写入，请重新设置文件夹或手动导出')}}
+ function timer(){const now=new Date(),next=new Date(now);next.setHours(24,0,5,0);setTimeout(()=>{midnight();timer()},Math.max(1000,next-now))}
+ function init(){const ex=$('project-export'),im=$('project-import'),file=$('project-file'),dir=$('project-auto');if(!ex)return;ex.onclick=()=>exportProject(false).catch(()=>toast('导出失败，请先保存当前数据'));im.onclick=()=>file.click();file.onchange=()=>{const f=file.files[0];file.value='';if(f)importProject(f)};dir.onclick=chooseDir;timer()}
+ window.lpAtpgProject={exportProject,importProject};init();
 })();
 
 </script>
