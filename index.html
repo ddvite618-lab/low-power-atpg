@@ -556,7 +556,7 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
  </div>
  <button id="mm-home" data-i="arrow" title="返回中心主题" aria-label="返回中心主题" hidden></button>
  <div id="mm-prompt" role="status" hidden></div>
- <div id="mm-guide" hidden><span class="mm-desktop">双击修改文字，点击两侧的 <b>＋</b> 添加分支</span><span class="mm-mobile">双击编辑，点 <b>＋</b> 添加分支</span></div>
+ <div id="mm-guide" hidden><span class="mm-desktop">双击修改文字，Shift + 拖动主题可在任意位置添加分支</span><span class="mm-mobile">双击编辑，点 <b>＋</b> 添加分支</span></div>
  <div class="mm-footer">
   <div class="mm-panel">
    <button id="mm-help" data-i="help" title="操作指南" aria-label="操作指南"><span>操作指南</span></button>
@@ -1705,11 +1705,13 @@ function add(parent=null,side='right',at=null){
  if(p){
   const siblings=model.edges.filter(e=>e.a===p.id&&e.kind==='branch').map(e=>nodes.get(e.b));
   n.color=p.root?([1,2,3,4,5].find(c=>!siblings.some(s=>s.color===c))||siblings.length%5+1):p.color;
-  const horizontal=side==='left'||side==='right',sign=side==='left'?-1:1;
-  n.x=p.x+(horizontal?sign*(layout.get(p.id).w/2+92+dim.w/2):0);
-  n.y=p.y+(side==='top'?-layout.get(p.id).h/2-70-dim.h/2:side==='bottom'?layout.get(p.id).h/2+70+dim.h/2:0);
-  const group=siblings.filter(s=>Math.abs(s.x-p.x)<(layout.get(s.id).w+dim.w)/2+30&&Math.abs(s.y-p.y)<(layout.get(s.id).h+dim.h)/2+100);
-  if(group.length){if(horizontal)n.y=Math.max(...group.map(s=>s.y+layout.get(s.id).h/2))+32+dim.h/2;else n.x=Math.max(...group.map(s=>s.x+layout.get(s.id).w/2))+32+dim.w/2}
+  if(!at){
+   const horizontal=side==='left'||side==='right',sign=side==='left'?-1:1;
+   n.x=p.x+(horizontal?sign*(layout.get(p.id).w/2+92+dim.w/2):0);
+   n.y=p.y+(side==='top'?-layout.get(p.id).h/2-70-dim.h/2:side==='bottom'?layout.get(p.id).h/2+70+dim.h/2:0);
+   const group=siblings.filter(s=>Math.abs(s.x-p.x)<(layout.get(s.id).w+dim.w)/2+30&&Math.abs(s.y-p.y)<(layout.get(s.id).h+dim.h)/2+100);
+   if(group.length){if(horizontal)n.y=Math.max(...group.map(s=>s.y+layout.get(s.id).h/2))+32+dim.h/2;else n.x=Math.max(...group.map(s=>s.x+layout.get(s.id).w/2))+32+dim.w/2}
+  }
  }
  if(!at){
   const neighbors=model.nodes.filter(o=>Math.abs(o.x-n.x)<(layout.get(o.id).w+dim.w)/2+20).sort((a,b)=>a.y-b.y);
@@ -2572,6 +2574,7 @@ function help(){
   ['分支','点主题两侧的 ＋，或按 Tab 加子主题，按 Enter 加同级。'],
   ['定位','点左下角「定位」浏览一级分支，也可输入关键词查找任意层级的主题。'],
   ['合并分支','点左上角的导图名称，选择「合并分支」，可将单棵树的 JSON 添加到已有导图下方。'],
+  ['添加子主题','按住 Shift 拖动主题到空白位置，松开后会在该位置创建并连接子主题。连接方向按释放位置固定，普通拖动仍然只移动原主题。'],
   ['批量选择','在画布空白处按住鼠标右键拖动，可框选多个主题。框选后可复制、剪切或删除，左键仍用于移动与编辑。'],
   ['剪切与复制','选中主题，点剪切或复制，或按 Ctrl / ⌘ + X、C。包括全部子主题和分支内的连线。双击编辑时只处理文字。'],
   ['粘贴','复制后直接粘贴可生成同级副本。点目标主题后粘贴为子分支，点空白后可粘贴为独立主题。可切换导图后粘贴。Ctrl / ⌘ + V 也可粘贴外部文字。'],
@@ -2609,6 +2612,11 @@ function finishPointer(e,cancel=false){
  if(d.pointer!==e.pointerId)return;
  drag=null;stage.classList.remove('grabbing');
  const n=nodes.get(d.id),p=point(e);
+ if(d.kind==='create-child'&&d.moved){
+  if(!cancel){const target=toWorld(p),side=inferSide(n,target);add(d.id,side,target)}
+  else refresh();
+  return;
+ }
  if(d.kind==='box'){
   if(selectionBox)selectionBox.hidden=true;
   if(cancel){selected.clear();selection=null;refresh();return}
@@ -2677,7 +2685,7 @@ stage.addEventListener('pointerdown',e=>{
   drag={kind:'box',pointer:e.pointerId,p,startScreen:p,startWorld:toWorld(p),moved:false};paintSelectionBox(p,p);return;
  }
  const hand=space||mode==='hand'||e.button===1;
- const kind=hand?'hand':port?'connector':key?(mode==='link'?'target':'move'):caption&&mode==='select'?'caption':'pan';
+ const kind=hand?'hand':port?'connector':key?(mode==='link'?'target':(e.shiftKey&&mode==='select'?'create-child':'move')):caption&&mode==='select'?'caption':'pan';
  const n=nodes.get(key);
  drag={kind,id:key,edge:wire,side:Number(port?.dataset.side),pointer:e.pointerId,p,view:{...model.view},start:n&&{x:n.x,y:n.y}};
  if(kind==='move')drag.before=snapshot();
@@ -2708,6 +2716,8 @@ stage.addEventListener('pointermove',e=>{
  }
  if(drag.kind==='box'){
   paintSelectionBox(drag.startScreen,p);updateBoxSelection(p,drag.startWorld);
+ }else if(drag.kind==='create-child'){
+  drag.preview=toWorld(p);lines();
  }else if(drag.kind==='move'){
   const n=nodes.get(drag.id);n.x=drag.start.x+dx/z;n.y=drag.start.y+dy/z;place(n);lines();updateHome();
  }else if(drag.kind==='caption'){
