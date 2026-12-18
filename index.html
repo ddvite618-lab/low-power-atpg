@@ -1546,6 +1546,7 @@ function renderEndpoints(){
  }
 }
 function startEndpoint(ev,e,which){
+ if(e.locked){toast('这条连接已固定，请先点“解除固定”');return}
  ev.preventDefault();ev.stopPropagation();const before=snapshot(),pointer=ev.pointerId;const move=me=>{const p=point(me),n=nodes.get(which==='a'?e.a:e.b);if(!n)return;const w=toWorld(p),dx=w.x-n.x,dy=w.y-n.y;let side=Math.abs(dx)>=Math.abs(dy)?(dx>=0?'right':'left'):(dy>=0?'bottom':'top');if(which==='a')e.aSide=side;else e.bSide=side;lines();renderEndpoints()};const end=me=>{stage.removeEventListener('pointermove',move);stage.removeEventListener('pointerup',end);stage.removeEventListener('pointercancel',end);if(before!==snapshot())commit(before)};stage.addEventListener('pointermove',move);stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
 }
 function place(n){
@@ -1646,6 +1647,8 @@ function refresh(){
  const singleNode=selected.size===1||(!selected.size&&!!n);
  $('cut').disabled=$('copy').disabled=!hasSelection||mode!=='select';
  $('paste').classList.toggle('ready',!!clip);
+ const lockButton=$('lock');
+ if(lockButton){const edgeIds=new Set(model.edges.filter(e=>e.kind==='line'||e.kind==='branch').filter(e=>!explicitSelection||!selected.size||selected.has(e.a)||selected.has(e.b)).map(e=>e.id));const locks=model.edges.filter(e=>edgeIds.has(e.id));const locked=locks.length>0&&locks.every(e=>e.locked);lockButton.setAttribute('aria-pressed',String(locked));lockButton.title=locked?'解除选中连接的固定':'固定选中主题的连接位置';lockButton.querySelector('span').textContent=locked?'解除固定':'固定连接'}
  stage.dataset.mode=space?'hand':mode;
  tools.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
@@ -1769,6 +1772,7 @@ function add(parent=null,side='right',at=null){
 }
 function edgeSide(e,which){return which==='a'?e.aSide:e.bSide}
 function rotateEdgeEndpoint(e,which){
+ if(e.locked){toast('这条连接已固定，请先点“解除固定”');return}
  const key=which==='a'?'aSide':'bSide',cur=e[key]||inferSide(nodes.get(e.a),nodes.get(e.b));
  const order=['top','right','bottom','left'],next=order[(order.indexOf(cur)+1)%order.length];
  const prev=snapshot();e[key]=next;if(which==='a')e.bSide=oppositeSide(next);else e.aSide=oppositeSide(next);commit(prev);toast('已固定 '+(which==='a'?'起点':'终点')+'为'+({top:'上',right:'右',bottom:'下',left:'左'}[next])+'侧');
@@ -2100,7 +2104,10 @@ function lockConnections(){
  if(!model)return;
  const ids=explicitSelection&&selected.size?new Set([...selected].filter(k=>nodes.has(k))):new Set(model.nodes.map(n=>n.id));
  if(!ids.size)return;
- const prev=snapshot();let count=0;
+ const prev=snapshot(),edges=model.edges.filter(e=>(ids.has(e.a)||ids.has(e.b))&&nodes.has(e.a)&&nodes.has(e.b));
+ if(!edges.length){toast('当前没有可固定的连接');return}
+ if(edges.every(e=>e.locked)){edges.forEach(e=>delete e.locked);commit(prev);toast('已解除选中连接的固定');return}
+ let count=0;
  for(const e of model.edges){
   if(!ids.has(e.a)&&!ids.has(e.b))continue;
   const a=nodes.get(e.a),b=nodes.get(e.b);if(!a||!b)continue;
