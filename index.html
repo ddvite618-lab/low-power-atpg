@@ -103,6 +103,9 @@ body.mm-on #sections .switch a{padding:0 17px}
 #mm-links .mm-hit{pointer-events:stroke;cursor:pointer;stroke:transparent;stroke-width:16;fill:none;vector-effect:non-scaling-stroke}
 #mm-links .mm-hit:hover+path{stroke:#119e8c}
 #mm-world{width:0;height:0;overflow:visible}
+#mm-endpoints{position:absolute;left:0;top:0;width:100%;height:100%;z-index:7;pointer-events:none}
+#page-map .mm-endpoint{position:absolute;width:18px;height:18px;min-width:18px;min-height:18px;padding:0;transform:translate(-50%,-50%);border:2px solid #087970;border-radius:50%;background:#fff;color:#087970;box-shadow:0 2px 8px #17374735;pointer-events:auto;cursor:grab;touch-action:none}
+#page-map .mm-endpoint:hover,#page-map .mm-endpoint:active{background:#dff5ef;color:#005d57;cursor:grabbing}
 #page-map #mm-home{position:absolute;z-index:2;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#086d65;color:white;border:2px solid white;box-shadow:0 2px 8px #0a4a4733,0 0 0 4px #18867820;touch-action:manipulation}
 #page-map #mm-home:hover{background:#004e4c;color:#fff}
 #page-map #mm-home .mm-icon{width:24px;height:24px;stroke-width:2.5;transform:rotate(var(--angle))}
@@ -292,7 +295,7 @@ body.mm-on #sections .switch a{padding:0 17px}
 .cal-weekdays,.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal-weekdays{margin-bottom:8px;color:#70908e;font-size:12px;text-align:center;font-weight:800}
 .cal-days button{min-height:46px;border:1px solid transparent;border-radius:10px;background:#f5f9f8;color:#274c4e;cursor:pointer;font:inherit}
-.cal-days button:hover{border-color:#6bb4aa}.cal-days button.muted{background:transparent;color:#b4c3c2;cursor:default}.cal-days button.selected{background:#087a70;color:#fff;box-shadow:0 4px 10px #087a7040}.cal-days button.today{outline:2px solid #d39a49;outline-offset:-2px}.cal-days button.has-items:after{content:'';display:block;width:5px;height:5px;margin:3px auto 0;border-radius:50%;background:#e29a3b}.cal-days button.selected.has-items:after{background:#fff}
+.cal-days button:hover{border-color:#6bb4aa}.cal-days button.muted{background:transparent;color:#b4c3c2;cursor:default}.cal-days button.selected{background:#087a70;color:#fff;box-shadow:0 4px 10px #087a7040}.cal-days button.today{outline:2px solid #d39a49;outline-offset:-2px}.cal-days button.has-items:after{content:'';display:block;width:5px;height:5px;margin:3px auto 0;border-radius:50%;background:#e29a3b}.cal-days button.has-items.all-done:after{background:#29a66f}.cal-days button.selected.has-items:after{background:#fff}.cal-days button.selected.has-items.all-done:after{background:#c8f5db}
 .cal-range{margin:17px 0 0;padding-top:14px;border-top:1px dashed #cbdedb;color:#77918f;font-size:12px}
 .cal-day-paper{padding:24px 25px 22px;background:linear-gradient(180deg,#fffdf7,#fffdfb)}
 .cal-day-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.cal-day-head h2{font-size:22px}.cal-day-head button{font-size:13px;width:auto;height:auto;padding:8px 11px;white-space:nowrap}
@@ -528,7 +531,7 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
   <svg id="mm-links" xmlns="http://www.w3.org/2000/svg" aria-label="连接线"><defs>
    <marker id="mm-tip" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path fill="#287a77" d="M0 0 10 5 0 10 2 5Z"/></marker>
   </defs><g id="mm-wires"></g></svg>
-  <div id="mm-world"></div><div id="mm-select-box" aria-hidden="true" hidden></div>
+  <div id="mm-world"></div><div id="mm-select-box" aria-hidden="true" hidden></div><div id="mm-endpoints" aria-label="连线端点控制"></div>
  </div>
  <div id="mm-tools" class="mm-panel" role="toolbar" aria-label="画布工具">
   <button data-mode="select" data-i="pointer" title="选择 (V)" aria-pressed="true"><span>选择</span></button>
@@ -1106,7 +1109,7 @@ navigate();
 (() => {
 'use strict';
 const $ = id => document.getElementById('mm-'+id);
-const page = document.getElementById('page-map'), stage=$('stage'),world=$('world'),wires=$('wires'),context=$('context');
+const page = document.getElementById('page-map'), stage=$('stage'),world=$('world'),wires=$('wires'),context=$('context'),endpoints=$('endpoints');
 const toast = (()=>{let timer;return message=>{let t=document.getElementById('toast');clearTimeout(timer);t.hidden=false;t.textContent=message;timer=setTimeout(()=>t.hidden=true,3000)}})();
 const iconPaths={
  style:'M3 6V3h13v3M9.5 3v14M6 17h7M15 20l4-11 4 11M16.5 16h5',
@@ -1504,7 +1507,19 @@ function lines(){
   if(e.label&&editing?.line!==e)labels.append(captionElement(e,d));
  }
  if(drag?.preview)frag.append(path(null,curve(nodes.get(drag.id),drag.preview,false)));
- wires.replaceChildren(frag);captions.replaceChildren(labels);
+ wires.replaceChildren(frag);captions.replaceChildren(labels);renderEndpoints();
+}
+function renderEndpoints(){
+ if(!endpoints)return;
+ endpoints.replaceChildren();const e=edge();if(!e||mode!=='select'||!nodes.has(e.a)||!nodes.has(e.b))return;
+ for(const which of ['a','b']){
+  const n=nodes.get(which==='a'?e.a:e.b),d=layout.get(n.id),side=which==='a'?(e.aSide||inferSide(n,nodes.get(e.b))):(e.bSide||oppositeSide(e.aSide||inferSide(nodes.get(e.a),n)));
+  const p=toScreen(sidePoint(n,side)),b=create('button','mm-endpoint','');b.type='button';b.title='拖动调整'+(which==='a'?'起点':'终点')+'连接边';b.setAttribute('aria-label',b.title);b.dataset.which=which;b.style.left=p.x+'px';b.style.top=p.y+'px';
+  b.addEventListener('pointerdown',ev=>startEndpoint(ev,e,which));endpoints.append(b);
+ }
+}
+function startEndpoint(ev,e,which){
+ ev.preventDefault();ev.stopPropagation();const before=snapshot(),pointer=ev.pointerId;const move=me=>{const p=point(me),n=nodes.get(which==='a'?e.a:e.b);if(!n)return;const w=toWorld(p),dx=w.x-n.x,dy=w.y-n.y;let side=Math.abs(dx)>=Math.abs(dy)?(dx>=0?'right':'left'):(dy>=0?'bottom':'top');if(which==='a')e.aSide=side;else e.bSide=side;lines();renderEndpoints()};const end=me=>{stage.removeEventListener('pointermove',move);stage.removeEventListener('pointerup',end);stage.removeEventListener('pointercancel',end);if(before!==snapshot())commit(before)};stage.addEventListener('pointermove',move);stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
 }
 function place(n){
  const d=layout.get(n.id),el=elements.get(n.id);
@@ -2854,7 +2869,7 @@ show();
   for(let d=1;d<=count;d++){
    const key=dateKey(y,m,d),b=document.createElement('button');b.type='button';b.textContent=d;b.dataset.date=key;
    if(!inRange(key)){b.disabled=true;b.className='muted'}
-   else {if(key===data.selected)b.classList.add('selected');if(key===new Date().toISOString().slice(0,10))b.classList.add('today');if((data.days[key]?.items||[]).some(x=>x.text))b.classList.add('has-items');b.onclick=()=>{data.selected=key;data.month=key.slice(0,7);save();renderMonth();renderDay()}}
+   else {if(key===data.selected)b.classList.add('selected');if(key===new Date().toISOString().slice(0,10))b.classList.add('today');const items=data.days[key]?.items||[],planned=items.filter(x=>x.text),finished=planned.length>0&&planned.every(x=>x.state==='done');if(planned.length)b.classList.add('has-items');if(finished)b.classList.add('all-done');b.onclick=()=>{data.selected=key;data.month=key.slice(0,7);save();renderMonth();renderDay()}}
    days.append(b);
   }
  }
@@ -2914,4 +2929,5 @@ show();
 
 </script>
 </body></html>
+
 
