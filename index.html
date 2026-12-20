@@ -1038,7 +1038,7 @@ function initReading(){
      }
     }else if(!data.note)offset=merged.note.length;
     const known=new Set(merged.figures.map(f=>f.id));
-    for(const f of figureList(data))if(!known.has(f.id))merged.figures.push({id:f.id,at:f.at+offset,width:f.width});
+    for(const f of figureList(data))if(!known.has(f.id))merged.figures.push({id:f.id,at:f.at+offset,width:Math.max(20,Math.min(100,Number(f.width)||100))});
     if(appendImported){const incoming=Array.isArray(data.markup)?data.markup:[{html:data.note,at:0}];merged.markup=[...(merged.markup||[]),...incoming.map(x=>({html:x.html,at:x.at+offset}))].sort((a,b)=>a.at-b.at)}
     merged.figures.sort((a,b)=>a.at-b.at);
     if(data.done||data.note||data.figures?.length){render(e,merged);save(e)}
