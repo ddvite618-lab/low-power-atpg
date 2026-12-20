@@ -856,10 +856,15 @@ function initReading(){
   e.ts=Number.isFinite(data.updated)?data.updated:0;show(e)
  }
  function save(e){
+  clearTimeout(e.saveTimer);e.saveTimer=null;
   e.ts=Date.now();
   try{localStorage.setItem(ns+e.id,JSON.stringify(record(e)));unsaved.delete(e.id)}
   catch{unsaved.add(e.id)}
   status();show(e)
+ }
+ function queueSave(e,delay=320){
+  clearTimeout(e.saveTimer);
+  e.saveTimer=setTimeout(()=>{e.saveTimer=null;if(!e.composing)save(e)},delay)
  }
  async function insert(e,files,target){
   if(!files.length)return;
@@ -903,17 +908,24 @@ function initReading(){
   file.onchange=()=>{const files=Array.from(file.files);file.value='';insert(e,files)};
   pick.onclick=()=>file.click();
   const bold=make('button','format-btn','B');bold.title='加粗选中文字';bold.setAttribute('aria-label','加粗');
-  const marker=make('button','format-btn marker','记号笔');marker.title='给选中文字添加或取消黄色高亮';marker.setAttribute('aria-label','记号笔高亮');
+  const marker=make('button','format-btn marker','记号笔');marker.title='给选中文字添加或取消黄色高亮（Ctrl/⌘+Shift+H）';marker.setAttribute('aria-label','记号笔高亮，快捷键 Ctrl 或 Command 加 Shift 加 H');
   bold.onmousedown=marker.onmousedown=ev=>{ev.preventDefault();rememberRange(e.current||fields(e).at(-1))};bold.onclick=()=>format(e,'bold');marker.onclick=()=>format(e,'hiliteColor','#fff09a');
-  bar.append(pick,file,bold,marker,make('span','paste-tip','可直接粘贴截图，也可拖入图片。选中文字后可加粗或用记号笔高亮。'));
+  bar.append(pick,file,bold,marker,make('span','paste-tip','可直接粘贴截图，也可拖入图片。选中文字后可加粗或用记号笔高亮，快捷键 Ctrl/⌘+Shift+H。'));
   e.text.before(bar,editor);e.editor=editor;e.urls=[];e.placeholder=legacyPlaceholder;e.rows=8;
   render(e,{note:legacyText,figures:[]});
   editor.addEventListener('focusin',ev=>{
-   if(ev.target.classList.contains('note-text')){e.current=ev.target;e.hadFocus=true}
+   if(ev.target.classList.contains('note-text')){e.current=ev.target;e.hadFocus=true;e.editing=true;e.lastEditAt=Date.now()}
+  });
+  editor.addEventListener('compositionstart',ev=>{
+   if(ev.target.classList.contains('note-text')){e.composing=true;e.editing=true;e.lastEditAt=Date.now()}
+  });
+  editor.addEventListener('compositionend',ev=>{
+  if(ev.target.classList.contains('note-text')){e.composing=false;e.editing=true;e.lastEditAt=Date.now();queueSave(e,40);fit(ev.target)}
   });
   editor.addEventListener('input',ev=>{
-   if(ev.target.classList.contains('note-text')){save(e);fit(ev.target)}
+  if(ev.target.classList.contains('note-text')){e.editing=true;e.lastEditAt=Date.now();if(!e.composing)queueSave(e);fit(ev.target)}
   });
+  editor.addEventListener('focusout',()=>setTimeout(()=>{if(!editor.contains(document.activeElement)){e.editing=false;if(!e.composing)queueSave(e,0)}},0));
   pad.addEventListener('paste',ev=>{
    const c=ev.clipboardData;if(!c)return;
    let pics=Array.from(c.files||[]).filter(f=>f.type.startsWith('image/'));
@@ -936,7 +948,7 @@ function initReading(){
  }
  page.querySelectorAll('[data-entry]').forEach(node=>{
   const id=node.dataset.entry;
-  const e={node,id,ts:0,text:node.querySelector('textarea'),check:node.querySelector('.checkcell input'),when:node.querySelector('[data-when]')};
+  const e={node,id,ts:0,text:node.querySelector('textarea'),check:node.querySelector('.checkcell input'),when:node.querySelector('[data-when]'),editing:false,composing:false,lastEditAt:0};
   map.set(id,e);attach(e);
   try{apply(e,JSON.parse(localStorage.getItem(ns+id)||'null'))}catch{unsaved.add(id);show(e)}
   if(e.check)e.check.addEventListener('change',()=>{save(e);counts()});
@@ -1049,13 +1061,20 @@ function initReading(){
   }catch(error){toast(error?.name==='QuotaExceededError'?'空间不足，无法恢复图片。':'无法导入，请选择本页导出的完整 JSON 备份。')}
   finally{file.value=''}
  };
+ document.addEventListener('keydown',ev=>{
+  if(ev.isComposing||!(ev.ctrlKey||ev.metaKey)||!ev.shiftKey||ev.key.toLowerCase()!=='h')return;
+  const field=ev.target?.closest?.('.note-text');if(!field)return;
+  const e=[...map.values()].find(item=>item.editor?.contains(field));if(!e)return;
+  ev.preventDefault();e.current=field;e.editing=true;e.lastEditAt=Date.now();format(e,'hiliteColor','#fff09a')
+ });
  window.addEventListener('storage',ev=>{
   if(!ev.key?.startsWith(ns)||!ev.newValue)return;
   const e=map.get(ev.key.slice(ns.length));if(!e)return;
-  try{const data=JSON.parse(ev.newValue);if(data.updated>=e.ts&&!e.node.contains(document.activeElement)&&!e.busy){apply(e,data);counts()}}catch{}
+  try{const data=JSON.parse(ev.newValue),editing=e.editing||e.composing||e.saveTimer||e.node.contains(document.activeElement)||Date.now()-e.lastEditAt<1500;if(data.updated>=e.ts&&!editing&&!e.busy){apply(e,data);counts()}}catch{}
  });
  window.addEventListener('resize',fitAll);
  window.addEventListener('beforeprint',fitAll);
+ window.addEventListener('pagehide',()=>map.forEach(e=>{if(e.saveTimer){clearTimeout(e.saveTimer);e.saveTimer=null;save(e)}}));
  counts();status();return fitAll;
 }
 const fitReading=initReading();
