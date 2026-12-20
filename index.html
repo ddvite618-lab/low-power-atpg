@@ -363,72 +363,90 @@ python g1_baseline/run_g1.py examples/c17.bench</code></pre><ul class="task-list
 </article>
 <article class="paper" id="page-read" data-key="read" aria-labelledby="tab-read" hidden>
 <h1 id="低功耗-atpg-核心文献阅读顺序">文献阅读与笔记</h1>
-<p class="read-intro"><strong>从 R012 → R004 → R005 开始。</strong> 先测重排收益，再保存 X，最后设计检出失败时的回退。旧表的 9 篇里，R005、R017、R018、R019、R020 仍列为优先精读。R022 先选读，iFill 与两篇热管理文献留到相应阶段。</p>
+<p class="read-intro"><strong>从 R012 → R004 → R005 开始。</strong> 先测重排收益，再保存 X，最后设计检出失败时的回退。核心区现含 11 篇，R350–R352 用于 FFR 图表示、学习引导 ATPG 与部分赋值。R022 先选读，iFill 与两篇热管理文献留到相应阶段。</p>
 <div class="shelf">
 <div class="readingbar"><div><b id="core-count">核心 0 / 8</b><span id="all-count">全部 0 / 18</span></div>
-<select id="go-reading" aria-label="跳转至文献"><option value="">定位文献</option><optgroup label="优先精读"><option value="R012">R012 · 海明排序与无关位填充</option><option value="R004">R004 · 低捕获活动的测试生成</option><option value="R005">R005 · 生成中的功耗冲突与回溯</option><option value="R017">R017 · mRMR 互信息选点</option><option value="R018">R018 · Simmani 自动选信号</option><option value="R019">R019 · APOLLO 稀疏功耗建模</option><option value="R020">R020 · ATPG 功率与温度预测</option><option value="R013">R013 · 区域捕获活动的 SAT 后处理</option></optgroup><optgroup label="按问题选读"><option value="R022">R022 · InF-ATPG</option><option value="R001">R001 · 低功耗测试基础</option><option value="R010">R010 · CASPR</option><option value="R036">R036 · DEFT 可微 ATPG</option><option value="R038">R038 · 功耗约束下的扫描测试生成</option></optgroup><optgroup label="条件具备后再读"><option value="R009">R009 · iFill 联合 X 填充</option><option value="R037">R037 · 扫描移位功率预测</option><option value="R026">R026 · HotSpot 热模型</option><option value="R027">R027 · PEAKASO 峰值温度优化</option><option value="R039">R039 · 测试生成系统性能优化</option></optgroup></select>
+<select id="go-reading" aria-label="跳转至文献"><option value="">定位文献</option><optgroup label="优先精读"><option value="R012">R012 · 海明排序与无关位填充</option><option value="R004">R004 · 低捕获活动的测试生成</option><option value="R005">R005 · 生成中的功耗冲突与回溯</option><option value="R017">R017 · mRMR 互信息选点</option><option value="R018">R018 · Simmani 自动选信号</option><option value="R019">R019 · APOLLO 稀疏功耗建模</option><option value="R350">R350 · HighTPI 分层图测试点插入</option><option value="R351">R351 · SmartATPG 图卷积与强化学习</option><option value="R352">R352 · PastATPG 部分赋值 SAT</option><option value="R020">R020 · ATPG 功率与温度预测</option><option value="R013">R013 · 区域捕获活动的 SAT 后处理</option></optgroup><optgroup label="按问题选读"><option value="R022">R022 · InF-ATPG</option><option value="R001">R001 · 低功耗测试基础</option><option value="R010">R010 · CASPR</option><option value="R036">R036 · DEFT 可微 ATPG</option><option value="R038">R038 · 功耗约束下的扫描测试生成</option></optgroup><optgroup label="条件具备后再读"><option value="R009">R009 · iFill 联合 X 填充</option><option value="R037">R037 · 扫描移位功率预测</option><option value="R026">R026 · HotSpot 热模型</option><option value="R027">R027 · PEAKASO 峰值温度优化</option><option value="R039">R039 · 测试生成系统性能优化</option></optgroup></select>
 <button id="foldnotes" type="button" aria-pressed="false">收起笔记</button></div>
 <div class="r-track"><div id="read-fill"></div></div></div>
 <div class="read-controls"><button id="backup" type="button">导出备份</button><button id="restore" type="button">导入备份</button><button id="read-md" type="button">下载笔记</button><input id="note-file" type="file" accept=".json,application/json" hidden></div>
 <p id="read-save" role="status">图文笔记和勾选只保存在当前浏览器。换设备或清理浏览数据前，请导出含图片的备份。</p>
-<div class="group-links"><a href="#books-core">优先精读 · 8</a><a href="#books-focus">按问题选读 · 5</a><a href="#books-later">条件具备后再读 · 5</a></div>
+<div class="group-links"><a href="#books-core">优先精读 · 11</a><a href="#books-focus">按问题选读 · 5</a><a href="#books-later">条件具备后再读 · 5</a></div>
 <section class="read-group" data-group="core" id="books-core">
-<h2>1　优先精读<small>先做出候选，再比较观察点</small></h2><p>前 3 篇对应当前的重排与 X 填充实验。第 4–7 篇用于选点和代理，第 8 篇用于检验局部风险。</p>
+<h2>1　优先精读<small>先做出候选，再比较观察点</small></h2><p>前 3 篇对应当前的重排与 X 填充实验。第 4–9 篇用于选点、代理和学习引导，第 10–11 篇用于功率预测与局部风险检验。</p>
 <div data-entry="core" class="group-notes"><div class="group-bar"><label><input type="checkbox" class="group-all">本组全选</label><span class="group-count"></span></div><div class="readpad"><div class="notehead"><label for="notes-core">本组备注</label><small data-when></small></div>
 <textarea id="notes-core" rows="3" spellcheck="false" placeholder="记录本组的阅读计划、共性问题或下一步实验…"></textarea><div class="printnote"></div></div></div>
 <table class="books"><thead><tr><th scope="col">已读</th><th scope="col">文献与来源</th><th scope="col">阅读重点</th><th scope="col">读完做什么</th></tr></thead>
 <tbody id="paper-R012" data-entry="R012" data-title="海明排序与无关位填充"><tr class="refrow">
 <td class="checkcell"><label><input type="checkbox" aria-label="R012 已读"><span>已读</span></label></td>
-<th scope="row" class="titlecell"><div class="readtag">1 / 8　S1</div><a href="https://www.jsjkx.com/CN/10.11896/j.issn.1002-137X.2018.02.043" target="_blank" rel="noreferrer noopener">R012 · 海明排序与无关位填充</a><small>谈恩民等 · 2018</small></th>
+<th scope="row" class="titlecell"><div class="readtag">1 / 11　S1</div><a href="https://www.jsjkx.com/CN/10.11896/j.issn.1002-137X.2018.02.043" target="_blank" rel="noreferrer noopener">R012 · 海明排序与无关位填充</a><small>谈恩民等 · 2018</small></th>
 <td class="why"><strong>阅读重点</strong>只换顺序能省多少？先看排序与填充的先后关系。</td>
 <td class="how"><strong>读完做什么</strong>固定 G1 二值集合，只重排。列出累计 WSA、全局峰值与区域峰值，单独记录耗时。</td></tr>
 <tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R012">R012 阅读笔记</label><small data-when></small></div>
 <textarea id="notes-R012" rows="8" spellcheck="false" placeholder="记录页码、公式、方法局限，或写下准备在项目里验证的想法…"></textarea><div class="printnote"></div></div></td></tr></tbody>
 <tbody id="paper-R004" data-entry="R004" data-title="低捕获活动的测试生成"><tr class="refrow">
 <td class="checkcell"><label><input type="checkbox" aria-label="R004 已读"><span>已读</span></label></td>
-<th scope="row" class="titlecell"><div class="readtag">2 / 8　S2</div><a href="https://doi.org/10.1109/VTS.2005.60" target="_blank" rel="noreferrer noopener">R004 · 低捕获活动的测试生成</a><small>Wen 等 · VTS 2005</small></th>
+<th scope="row" class="titlecell"><div class="readtag">2 / 11　S2</div><a href="https://doi.org/10.1109/VTS.2005.60" target="_blank" rel="noreferrer noopener">R004 · 低捕获活动的测试生成</a><small>Wen 等 · VTS 2005</small></th>
 <td class="why"><strong>阅读重点</strong>读 §3.1 和 X 填充示例。哪些输入位能改，原文如何定义捕获变化？</td>
 <td class="how"><strong>读完做什么</strong>在填 0 前导出立方，固定前态和目标，只改 X。逐条复核候选能否检出目标。</td></tr>
 <tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R004">R004 阅读笔记</label><small data-when></small></div>
 <textarea id="notes-R004" rows="8" spellcheck="false" placeholder="记录页码、公式、方法局限，或写下准备在项目里验证的想法…"></textarea><div class="printnote"></div></div></td></tr></tbody>
 <tbody id="paper-R005" data-entry="R005" data-title="生成中的功耗冲突与回溯"><tr class="refrow">
 <td class="checkcell"><label><input type="checkbox" aria-label="R005 已读"><span>已读</span></label></td>
-<th scope="row" class="titlecell"><div class="readtag">3 / 8　S2</div><a href="https://doi.org/10.1109/VTS.2006.8" target="_blank" rel="noreferrer noopener">R005 · 生成中的功耗冲突与回溯</a><small>Wen 等 · VTS 2006</small></th>
+<th scope="row" class="titlecell"><div class="readtag">3 / 11　S2</div><a href="https://doi.org/10.1109/VTS.2006.8" target="_blank" rel="noreferrer noopener">R005 · 生成中的功耗冲突与回溯</a><small>Wen 等 · VTS 2006</small></th>
 <td class="why"><strong>阅读重点</strong>看 C-conflict 及冲突恢复。若低活动候选不能检出目标，怎样继续搜索？</td>
 <td class="how"><strong>读完做什么</strong>画出 PODEM 保存状态、尝试替代、恢复原解的路径。记录检出失败和活动超限两类原因。</td></tr>
 <tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R005">R005 阅读笔记</label><small data-when></small></div>
 <textarea id="notes-R005" rows="8" spellcheck="false" placeholder="记录页码、公式、方法局限，或写下准备在项目里验证的想法…"></textarea><div class="printnote"></div></div></td></tr></tbody>
 <tbody id="paper-R017" data-entry="R017" data-title="mRMR 互信息选点"><tr class="refrow">
 <td class="checkcell"><label><input type="checkbox" aria-label="R017 已读"><span>已读</span></label></td>
-<th scope="row" class="titlecell"><div class="readtag">4 / 8　S3</div><a href="https://doi.org/10.1109/TPAMI.2005.159" target="_blank" rel="noreferrer noopener">R017 · mRMR 互信息选点</a><small>Peng 等 · TPAMI 2005</small></th>
+<th scope="row" class="titlecell"><div class="readtag">4 / 11　S3</div><a href="https://doi.org/10.1109/TPAMI.2005.159" target="_blank" rel="noreferrer noopener">R017 · mRMR 互信息选点</a><small>Peng 等 · TPAMI 2005</small></th>
 <td class="why"><strong>阅读重点</strong>读增量选择准则。信号和区域多相关？与已选信号重复了多少信息？</td>
 <td class="how"><strong>读完做什么</strong>固定 K，对比互信息 mRMR、相关去冗余与决策损失。可试训练集分位数分箱，8 档仅作实验参数。</td></tr>
 <tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R017">R017 阅读笔记</label><small data-when></small></div>
 <textarea id="notes-R017" rows="8" spellcheck="false" placeholder="记录页码、公式、方法局限，或写下准备在项目里验证的想法…"></textarea><div class="printnote"></div></div></td></tr></tbody>
 <tbody id="paper-R018" data-entry="R018" data-title="Simmani 自动选信号"><tr class="refrow">
 <td class="checkcell"><label><input type="checkbox" aria-label="R018 已读"><span>已读</span></label></td>
-<th scope="row" class="titlecell"><div class="readtag">5 / 8　S3</div><a href="https://doi.org/10.1145/3352460.3358322" target="_blank" rel="noreferrer noopener">R018 · Simmani 自动选信号</a><small>Kim 等 · MICRO 2019</small></th>
+<th scope="row" class="titlecell"><div class="readtag">5 / 11　S3</div><a href="https://doi.org/10.1145/3352460.3358322" target="_blank" rel="noreferrer noopener">R018 · Simmani 自动选信号</a><small>Kim 等 · MICRO 2019</small></th>
 <td class="why"><strong>阅读重点</strong>读轨迹聚类、回归建模和 §5.4。少量信号怎样代表区域变化？</td>
 <td class="how"><strong>读完做什么</strong>构造状态对 × 信号矩阵，用聚类代表点加 Ridge 作对照。在留出 ATPG 候选上测区域误差和后悔值。</td></tr>
 <tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R018">R018 阅读笔记</label><small data-when></small></div>
 <textarea id="notes-R018" rows="8" spellcheck="false" placeholder="记录页码、公式、方法局限，或写下准备在项目里验证的想法…"></textarea><div class="printnote"></div></div></td></tr></tbody>
 <tbody id="paper-R019" data-entry="R019" data-title="APOLLO 稀疏功耗建模"><tr class="refrow">
 <td class="checkcell"><label><input type="checkbox" aria-label="R019 已读"><span>已读</span></label></td>
-<th scope="row" class="titlecell"><div class="readtag">6 / 8　S3–S4</div><a href="https://doi.org/10.1145/3466752.3480064" target="_blank" rel="noreferrer noopener">R019 · APOLLO 稀疏功耗建模</a><small>Xie 等 · MICRO 2021</small></th>
+<th scope="row" class="titlecell"><div class="readtag">6 / 11　S3–S4</div><a href="https://doi.org/10.1145/3466752.3480064" target="_blank" rel="noreferrer noopener">R019 · APOLLO 稀疏功耗建模</a><small>Xie 等 · MICRO 2021</small></th>
 <td class="why"><strong>阅读重点</strong>读 MCP 特征选择和逐周期建模。新增一个信号能换来多少精度？</td>
 <td class="how"><strong>读完做什么</strong>画 K 与后悔值、漏报率、取值时间的曲线。另算扇入锥并集，区分硬件计数成本与软件求值成本。</td></tr>
 <tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R019">R019 阅读笔记</label><small data-when></small></div>
 <textarea id="notes-R019" rows="8" spellcheck="false" placeholder="记录页码、公式、方法局限，或写下准备在项目里验证的想法…"></textarea><div class="printnote"></div></div></td></tr></tbody>
-<tbody id="paper-R020" data-entry="R020" data-title="ATPG 功率与温度预测"><tr class="refrow">
+<tbody id="paper-R350" data-entry="R350" data-title="HighTPI 分层图测试点插入"><tr class="refrow">
+<td class="checkcell"><label><input type="checkbox" aria-label="R350 已读"><span>已读</span></label></td>
+<th scope="row" class="titlecell"><div class="readtag">7 / 11　S4</div><a href="https://doi.org/10.1109/VTS65138.2025.11022820" target="_blank" rel="noreferrer noopener">R350 · HighTPI 分层图测试点插入</a><small>Chao 等 · VTS 2025</small></th>
+<td class="why"><strong>阅读重点</strong>看 FFR 分层图、候选点筛选和学习引导搜索。硬件测试点与软件观察信号要分开。</td>
+<td class="how"><strong>读完做什么</strong>把 FFR 图表示改成软件观察点候选排序，比较结构特征、随机和 mRMR 基线，并报告点提取成本。</td></tr>
+<tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R350">R350 阅读笔记</label><small data-when></small></div>
+<textarea id="notes-R350" rows="8" spellcheck="false" placeholder="记录页码、公式、方法局限，或写下准备在项目里验证的想法…"></textarea><div class="printnote"></div></div></td></tr></tbody><tbody id="paper-R351" data-entry="R351" data-title="SmartATPG 图卷积与强化学习"><tr class="refrow">
+<td class="checkcell"><label><input type="checkbox" aria-label="R351 已读"><span>已读</span></label></td>
+<th scope="row" class="titlecell"><div class="readtag">8 / 11　S4</div><a href="https://doi.org/10.1145/3649329.3656526" target="_blank" rel="noreferrer noopener">R351 · SmartATPG 图卷积与强化学习</a><small>Li 等 · DAC 2024</small></th>
+<td class="why"><strong>阅读重点</strong>先看 GCN 状态表示、RL 动作和回溯减少目标，全文取得后再核对细节。</td>
+<td class="how"><strong>读完做什么</strong>先做不含功耗奖励的搜索效率对照，再加入区域活动代价，分开报告回溯、生成时间和活动变化。</td></tr>
+<tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R351">R351 阅读笔记</label><small data-when></small></div>
+<textarea id="notes-R351" rows="8" spellcheck="false" placeholder="记录页码、公式、方法局限，或写下准备在项目里验证的想法…"></textarea><div class="printnote"></div></div></td></tr></tbody><tbody id="paper-R352" data-entry="R352" data-title="PastATPG 部分赋值 SAT"><tr class="refrow">
+<td class="checkcell"><label><input type="checkbox" aria-label="R352 已读"><span>已读</span></label></td>
+<th scope="row" class="titlecell"><div class="readtag">9 / 11　S2–S4</div><a href="https://doi.org/10.1109/DAC63849.2025.11132425" target="_blank" rel="noreferrer noopener">R352 · PastATPG 部分赋值 SAT</a><small>Keng 等 · DAC 2025</small></th>
+<td class="why"><strong>阅读重点</strong>看部分赋值如何保留 X 和测试压缩空间，不能把压缩收益直接当成功耗收益。</td>
+<td class="how"><strong>读完做什么</strong>统计自由位比例、候选池大小和 X-fill 后 WSA，比较先压缩后填充与先低功耗生成。</td></tr>
+<tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R352">R352 阅读笔记</label><small data-when></small></div>
+<textarea id="notes-R352" rows="8" spellcheck="false" placeholder="记录页码、公式、方法局限，或写下准备在项目里验证的想法…"></textarea><div class="printnote"></div></div></td></tr></tbody><tbody id="paper-R020" data-entry="R020" data-title="ATPG 功率与温度预测"><tr class="refrow">
 <td class="checkcell"><label><input type="checkbox" aria-label="R020 已读"><span>已读</span></label></td>
-<th scope="row" class="titlecell"><div class="readtag">7 / 8　S3–S4</div><a href="https://doi.org/10.1109/ITC51656.2023.00037" target="_blank" rel="noreferrer noopener">R020 · ATPG 功率与温度预测</a><small>Liang 等 · ITC 2023</small></th>
+<th scope="row" class="titlecell"><div class="readtag">10 / 11　S3–S4</div><a href="https://doi.org/10.1109/ITC51656.2023.00037" target="_blank" rel="noreferrer noopener">R020 · ATPG 功率与温度预测</a><small>Liang 等 · ITC 2023</small></th>
 <td class="why"><strong>阅读重点</strong>读图 3、§III.C–F 与 §IV.A。第 211 页明确实验只含移位周期。</td>
 <td class="how"><strong>读完做什么</strong>先比较仅用 PI 与加入内部点，分列耗时、存储和误差。进入扫描阶段后，增加仅用已知 FF 状态的对照。</td></tr>
 <tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R020">R020 阅读笔记</label><small data-when></small></div>
 <textarea id="notes-R020" rows="8" spellcheck="false" placeholder="记录页码、公式、方法局限，或写下准备在项目里验证的想法…"></textarea><div class="printnote"></div></div></td></tr></tbody>
 <tbody id="paper-R013" data-entry="R013" data-title="区域捕获活动的 SAT 后处理"><tr class="refrow">
 <td class="checkcell"><label><input type="checkbox" aria-label="R013 已读"><span>已读</span></label></td>
-<th scope="row" class="titlecell"><div class="readtag">8 / 8　S5</div><a href="https://doi.org/10.1109/ETS.2016.7519327" target="_blank" rel="noreferrer noopener">R013 · 区域捕获活动的 SAT 后处理</a><small>Eggersglüß 等 · ETS 2016</small></th>
+<th scope="row" class="titlecell"><div class="readtag">11 / 11　S5</div><a href="https://doi.org/10.1109/ETS.2016.7519327" target="_blank" rel="noreferrer noopener">R013 · 区域捕获活动的 SAT 后处理</a><small>Eggersglüß 等 · ETS 2016</small></th>
 <td class="why"><strong>阅读重点</strong>读风险区域识别和向量替换。全局活动下降时，局部会不会更糟？</td>
 <td class="how"><strong>读完做什么</strong>同分区比较 G1、代理生成和后处理。列出最坏区域、逐区峰值与漏失故障。扫描版再复现 SAT 替换。</td></tr>
 <tr class="notes-row"><td colspan="4"><div class="readpad"><div class="notehead"><label for="notes-R013">R013 阅读笔记</label><small data-when></small></div>
