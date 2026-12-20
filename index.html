@@ -3058,15 +3058,10 @@ show();
  async function dailyBackupOnOpen(){
   const now=new Date();
   if(now.getHours()===0&&now.getMinutes()<5)return false;
-  const today=localDay(now),db=await backupDB(),h=await get(db,'meta','directory'),last=await get(db,'meta','lastAutoDay');db.close();
-  if(!h||last===today)return false;
+  const today=localDay(now),db=await backupDB(),h=await get(db,'meta','directory');db.close();
+  if(!h)return false;
   if(h.queryPermission&&await h.queryPermission({mode:'readwrite'})!=='granted'){toast('今天尚未自动备份，请点击“设置午夜自动备份”重新授权文件夹');return false}
-  let f;
-  try{
-   f=await h.getFileHandle('低功耗atpg-自动备份.zip');
-   const info=await f.getFile();
-   if(info?.lastModified&&localDay(new Date(info.lastModified))===today){const seen=await backupDB(),seenTx=seen.transaction('meta','readwrite');seenTx.objectStore('meta').put(today,'lastAutoDay');await new Promise((r,j)=>{seenTx.oncomplete=r;seenTx.onabort=()=>j(seenTx.error)});seen.close();return false}
-  }catch(error){if(error?.name!=='NotFoundError')throw error;f=await h.getFileHandle('低功耗atpg-自动备份.zip',{create:true})}
+  const f=await h.getFileHandle('低功耗atpg-自动备份.zip',{create:true});
   const w=await f.createWritable();await w.write(await exportProject(true));await w.close();
   const saved=await backupDB(),tx=saved.transaction('meta','readwrite');tx.objectStore('meta').put(today,'lastAutoDay');await new Promise((r,j)=>{tx.oncomplete=r;tx.onabort=()=>j(tx.error)});saved.close();toast('已检查并完成今天的午夜自动备份');return true
  }
