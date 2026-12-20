@@ -33,6 +33,9 @@
 .view-image img{width:auto;max-width:100%;max-height:min(48vh,460px);display:block;margin:auto;object-fit:contain}
 .note-editor figcaption{padding:5px 10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font:13px/1.5 "Microsoft YaHei",sans-serif;color:#345363}
 .note-editor figcaption span{flex:1}
+.note-editor .img-size-label{display:flex;align-items:center;gap:5px;white-space:nowrap;color:#456a73}
+.note-editor .img-size{width:min(130px,25vw);accent-color:#08716b;cursor:pointer}
+.note-editor .img-size-value{min-width:35px;text-align:right;font-variant-numeric:tabular-nums}
 .readpad .img-remove{font-size:13px;color:#91401e;padding:4px 6px;border:none;background:transparent}
 .readpad .img-remove:hover{background:#ffeede}
 .readpad .img-error{font-weight:600;color:#9e380f}
@@ -773,13 +776,13 @@ function initReading(){
   let note='';const figures=[],markup=[];
   for(const el of e.editor.children){
    if(el.classList.contains('note-text')){const html=segmentHTML(el),text=htmlToText(html),at=note.length;note+=text;markup.push({html,at,seg:markup.length})}
-   if(el.tagName==='FIGURE')figures.push({id:el.dataset.img,at:note.length})
+   if(el.tagName==='FIGURE')figures.push({id:el.dataset.img,at:note.length,width:Math.max(20,Math.min(100,Number(el.dataset.width)||100))})
   }
   return {done:!!e.check?.checked,note,updated:e.ts,figures,markup}
  }
  function figureList(data){
   const list=data.figures??[];
-  if(!Array.isArray(list)||!list.every((f,j)=>idOK(f?.id)&&Number.isSafeInteger(f.at)&&f.at>=0&&f.at<=data.note.length&&(!j||list[j-1].at<=f.at))||new Set(list.map(f=>f.id)).size!==list.length)throw Error('无效的图片位置');
+  if(!Array.isArray(list)||!list.every((f,j)=>idOK(f?.id)&&Number.isSafeInteger(f.at)&&f.at>=0&&f.at<=data.note.length&&(!('width' in f)||Number.isFinite(Number(f.width))&&Number(f.width)>=20&&Number(f.width)<=100)&&(!j||list[j-1].at<=f.at))||new Set(list.map(f=>f.id)).size!==list.length)throw Error('无效的图片位置');
   return list
  }
  function updatePrinted(e){
@@ -795,14 +798,20 @@ function initReading(){
   e.editor.append(t,make('div','printsegment',segmentText(t)));return t
  }
  function drawFigure(e,f,index){
-  const figure=make('figure');figure.dataset.img=f.id;
+  const width=Math.max(20,Math.min(100,Number(f.width)||100));
+  const figure=make('figure');figure.dataset.img=f.id;figure.dataset.width=String(width);
   const viewButton=make('button','view-image'),img=make('img');
+  img.style.width=width+'%';
   img.alt=e.id+' 笔记图 '+index;img.loading='lazy';img.decoding='async';
   viewButton.append(img);viewButton.disabled=true;viewButton.title='查看大图';
   const cap=make('figcaption'),label=make('span','','图 '+index+' · 正在读取…');
+  const sizeLabel=make('label','img-size-label','大小');
+  const size=make('input','img-size');size.type='range';size.min='20';size.max='100';size.step='5';size.value=String(width);size.setAttribute('aria-label','调整图片大小');
+  const sizeValue=make('output','img-size-value',width+'%');sizeLabel.append(size,sizeValue);
   const del=make('button','img-remove','移除图片');
   del.setAttribute('aria-label','移除 '+e.id+' 的图 '+index);
-  cap.append(label,del);figure.append(viewButton,cap);e.editor.append(figure);
+  cap.append(label,sizeLabel,del);figure.append(viewButton,cap);e.editor.append(figure);
+  size.oninput=()=>{const value=Math.max(20,Math.min(100,Number(size.value)||100));figure.dataset.width=String(value);img.style.width=value+'%';sizeValue.textContent=value+'%';save(e)};
   function missing(){
    label.classList.add('img-error');label.textContent='图 '+index+' 暂时无法读取，请使用备份恢复。';
    img.hidden=true;viewButton.disabled=true
@@ -1029,7 +1038,7 @@ function initReading(){
      }
     }else if(!data.note)offset=merged.note.length;
     const known=new Set(merged.figures.map(f=>f.id));
-    for(const f of figureList(data))if(!known.has(f.id))merged.figures.push({id:f.id,at:f.at+offset});
+    for(const f of figureList(data))if(!known.has(f.id))merged.figures.push({id:f.id,at:f.at+offset,width:f.width});
     if(appendImported){const incoming=Array.isArray(data.markup)?data.markup:[{html:data.note,at:0}];merged.markup=[...(merged.markup||[]),...incoming.map(x=>({html:x.html,at:x.at+offset}))].sort((a,b)=>a.at-b.at)}
     merged.figures.sort((a,b)=>a.at-b.at);
     if(data.done||data.note||data.figures?.length){render(e,merged);save(e)}
@@ -3041,12 +3050,28 @@ show();
   location.reload()
  }
  async function importProject(file){try{const raw=unzip(await file.arrayBuffer()).get('low-power-atpg/project.json');if(!raw)throw Error();const bundle=JSON.parse(dec.decode(raw)),choices=await restorePrompt(bundle);if(!choices)return;await apply(bundle,choices)}catch(error){if(error?.message!=='cancelled')toast('ZIP 导入失败，请选择本网站导出的项目备份')}}
- async function exportProject(auto){const blob=zip([['low-power-atpg/project.json',JSON.stringify(await collect())]]);if(auto)return blob;const stamp=new Date(Date.now()+28800000).toISOString().slice(0,16).replace(/[-:]/g,'').replace('T','-'),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='低功耗atpg项目_'+stamp+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('已导出导图、文献笔记和日程 ZIP')}
+ function localDay(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`}
+ function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},1500)}
+ async function exportProject(auto){const blob=zip([['low-power-atpg/project.json',JSON.stringify(await collect())]]);if(auto)return blob;const stamp=new Date(Date.now()+28800000).toISOString().slice(0,16).replace(/[-:]/g,'').replace('T','-'),name='低功耗atpg项目_'+stamp+'.zip';downloadBlob(blob,name);toast('已触发 ZIP 下载，请查看浏览器下载记录')}
  async function backupDB(){return openDB(BACKDB,1,d=>{if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta')})}
- async function chooseDir(){if(!window.showDirectoryPicker){toast('当前浏览器不支持自动写入文件夹，请使用手动导出');return}try{const h=await showDirectoryPicker({id:'low-power-atpg'}),db=await backupDB(),tx=db.transaction('meta','readwrite');tx.objectStore('meta').put(h,'directory');await new Promise((r,j)=>{tx.oncomplete=r;tx.onabort=()=>j(tx.error)});db.close();toast('已设置自动备份文件夹');}catch{toast('未设置自动备份文件夹')}}
- async function midnight(){try{const db=await backupDB(),h=await get(db,'meta','directory');db.close();if(!h)return;if(h.queryPermission&&await h.queryPermission({mode:'readwrite'})!=='granted'&&h.requestPermission&&await h.requestPermission({mode:'readwrite'})!=='granted')throw Error();const f=await h.getFileHandle('低功耗atpg-自动备份.zip',{create:true}),w=await f.createWritable();await w.write(await exportProject(true));await w.close();toast('已完成午夜自动备份')}catch{toast('自动备份未写入，请重新设置文件夹或手动导出')}}
- function timer(){const now=new Date(),next=new Date(now);next.setHours(24,0,5,0);setTimeout(()=>{midnight();timer()},Math.max(1000,next-now))}
- function init(){const ex=$('project-export'),im=$('project-import'),file=$('project-file'),dir=$('project-auto');if(!ex)return;ex.onclick=()=>exportProject(false).catch(()=>toast('导出失败，请先保存当前数据'));im.onclick=()=>file.click();file.onchange=()=>{const f=file.files[0];file.value='';if(f)importProject(f)};dir.onclick=chooseDir;timer()}
+ async function chooseDir(){if(!window.showDirectoryPicker){toast('当前浏览器不支持自动写入文件夹，请使用手动导出');return}try{const h=await showDirectoryPicker({id:'low-power-atpg'});if(h.requestPermission&&await h.requestPermission({mode:'readwrite'})!=='granted')throw Error();const db=await backupDB(),tx=db.transaction('meta','readwrite');tx.objectStore('meta').put(h,'directory');await new Promise((r,j)=>{tx.oncomplete=r;tx.onabort=()=>j(tx.error)});db.close();toast('已设置自动备份文件夹，午夜后打开网页会检查备份');}catch{toast('未设置自动备份文件夹')}}
+ async function dailyBackupOnOpen(){
+  const now=new Date();
+  if(now.getHours()===0&&now.getMinutes()<5)return false;
+  const today=localDay(now),db=await backupDB(),h=await get(db,'meta','directory'),last=await get(db,'meta','lastAutoDay');db.close();
+  if(!h||last===today)return false;
+  if(h.queryPermission&&await h.queryPermission({mode:'readwrite'})!=='granted'){toast('今天尚未自动备份，请点击“设置午夜自动备份”重新授权文件夹');return false}
+  let f;
+  try{
+   f=await h.getFileHandle('低功耗atpg-自动备份.zip');
+   const info=await f.getFile();
+   if(info?.lastModified&&localDay(new Date(info.lastModified))===today){const seen=await backupDB(),seenTx=seen.transaction('meta','readwrite');seenTx.objectStore('meta').put(today,'lastAutoDay');await new Promise((r,j)=>{seenTx.oncomplete=r;seenTx.onabort=()=>j(seenTx.error)});seen.close();return false}
+  }catch(error){if(error?.name!=='NotFoundError')throw error;f=await h.getFileHandle('低功耗atpg-自动备份.zip',{create:true})}
+  const w=await f.createWritable();await w.write(await exportProject(true));await w.close();
+  const saved=await backupDB(),tx=saved.transaction('meta','readwrite');tx.objectStore('meta').put(today,'lastAutoDay');await new Promise((r,j)=>{tx.oncomplete=r;tx.onabort=()=>j(tx.error)});saved.close();toast('已检查并完成今天的午夜自动备份');return true
+ }
+ function timer(){const now=new Date(),next=new Date(now);next.setHours(0,5,0,0);if(next<=now)next.setDate(next.getDate()+1);setTimeout(()=>{dailyBackupOnOpen().catch(()=>toast('自动备份未写入，请重新设置文件夹或手动导出'));timer()},Math.max(1000,next-now))}
+ function init(){const ex=$('project-export'),im=$('project-import'),file=$('project-file'),dir=$('project-auto');if(!ex)return;ex.onclick=()=>exportProject(false).catch(()=>toast('导出失败，请先保存当前数据'));im.onclick=()=>file.click();file.onchange=()=>{const f=file.files[0];file.value='';if(f)importProject(f)};dir.onclick=chooseDir;dailyBackupOnOpen().catch(()=>toast('今天的自动备份检查失败，请重试'));document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailyBackupOnOpen().catch(()=>{})});timer()}
  window.lpAtpgProject={exportProject,importProject};init();
 })();
 
