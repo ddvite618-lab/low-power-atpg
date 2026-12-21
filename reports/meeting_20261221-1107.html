@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组会汇报 · 面向低功耗 ATPG 的稀疏区域活动估计与候选选择</title>
+<style>
+:root{--ink:#102a43;--teal:#0f766e;--muted:#52606d;--line:#d8e2ea;--paper:#fff;--bg:#f4f7fa;--warm:#fff7e7;--blue:#eef6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif;line-height:1.65}header{background:var(--ink);color:#fff;padding:28px clamp(18px,5vw,72px) 34px}header a{color:#bde6df;text-decoration:none}main{max-width:1120px;margin:0 auto;padding:24px clamp(16px,4vw,48px) 56px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.button{display:inline-block;padding:10px 14px;border-radius:9px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700}.button.alt{background:#e8f2f4;color:var(--ink)}h1{font-size:clamp(26px,4vw,44px);line-height:1.2;margin:8px 0 10px}h2{font-size:24px;margin:34px 0 12px;border-left:5px solid var(--teal);padding-left:12px}h3{font-size:20px;margin:0 0 10px}.lead{font-size:18px;color:#d5e7f1;max-width:780px;margin:0}.paper-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:0 8px 22px rgba(16,42,67,.05)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{border-radius:10px;padding:14px 16px;border:1px solid var(--line);background:#fff}.panel.method{background:var(--blue)}.panel.value{background:var(--warm)}.panel p{margin:7px 0}.metric{display:inline-block;min-width:160px;margin:4px 8px 4px 0;padding:9px 12px;border-left:4px solid var(--teal);background:#f6fafb;border-radius:7px}.metric b{display:block;font-size:21px}.tag{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.formula{background:var(--ink);color:#fff;border-radius:12px;padding:17px 20px;font-size:18px;margin:12px 0}.keywords{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.keyword{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;font-weight:700}.note{font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{padding:8px;border:1px solid var(--line);text-align:left}th{background:var(--ink);color:#fff}tr:nth-child(even){background:#f6f8fa}footer{max-width:1120px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}@media(max-width:760px){.grid{grid-template-columns:1fr}.keywords{grid-template-columns:1fr 1fr}.metric{min-width:140px}table{font-size:12px;display:block;overflow:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div class="tag">GROUP MEETING · 2026-12-21</div><h1>面向低功耗 ATPG 的稀疏区域活动估计与候选选择</h1><p class="lead">从低功耗测试生成、FFR 区域表示到稀疏代理模型验证</p><div class="actions"><a class="button" href="../index.html#talks">返回组会汇报</a><a class="button alt" href="meeting_20261221-1107.pptx" download>下载 PPTX</a></div></header>
+<main>
+<h2>文献主线</h2>
+<p>七篇文献被放进同一个问题链条。R012 和 R005 处理活动降低与 capture 约束，R350 和 R022 提供 FFR 层级表示与搜索框架，R019 和 R018 说明稀疏代理如何建立，R352 补充 SAT 部分赋值与 X 空间保留。</p>
+<section class="paper-card"><h3>R012 · 排序与 X-fill</h3><div class="grid"><div class="panel method"><b>方案与创新</b><p>按 X 数量和 Hamming 距离排序，再逐列填充 X 位。WSA 用节点翻转乘扇出做活动代理。</p></div><div class="panel value"><b>实验与项目价值</b><p>C17 的 WSA_total 由 30 降到 21，WSA_peak 由 8 降到 6。平均活动改善明显，峰值仍需要单独约束。</p></div></div><p class="note">本地原文表 5–8。适合作为 X-fill 与 WSA 基线，不等同于真实功率。</p></section>
+<section class="paper-card"><h3>R005 · 低捕获功耗 ATPG</h3><div class="grid"><div class="panel method"><b>方案与创新</b><p>在 PODEM 中加入 capture conflict 和恢复栈。先用常规 ATPG 保证覆盖，再替换高捕获向量。</p></div><div class="panel value"><b>实验与项目价值</b><p>最大捕获翻转平均下降 32.1%，只用 X-fill 为 21.6%，代价是向量数增加 7.1%。</p></div></div><p class="note">启发是把 coverage 设为硬约束，把 capture 峰值和测试时长同时报告。</p></section>
+<section class="paper-card"><h3>R350 · HighTPI</h3><div class="grid"><div class="panel method"><b>方案与创新</b><p>FFR 变成超节点。Stage I 用 OPGNN/CPGNN 筛候选，Stage II 用 Graph-DQN 搜具体位置。</p></div><div class="panel value"><b>实验与项目价值</b><p>结构先验把搜索限定到候选子图，标签生成时间从超过一周降到不到一天。项目借用表示和动作 mask，替换为区域活动标签。</p></div></div><p class="note">HighTPI 的硬件测试点插入与本项目的软件观察信号必须分开。</p></section>
+<section class="paper-card"><h3>R022 · InF-ATPG</h3><div class="grid"><div class="panel method"><b>方案与创新</b><p>FFR 级 backtrace、带逻辑状态的 QGNN 和 DQN/PER 奖励减少搜索回溯。</p></div><div class="panel value"><b>实验与项目价值</b><p>平均 backtrack 下降 55.06%，决策序列约缩短 7 倍。项目可把区域活动、预算和观察点覆盖度加入状态。</p></div></div></section>
+<section class="paper-card"><h3>R019 · APOLLO</h3><div class="grid"><div class="panel method"><b>方案与创新</b><p>MCP 自动选择少量功耗代理，统一 design-time 模型和 runtime meter。</p></div><div class="panel value"><b>实验与项目价值</b><p>Neoverse N1 的 R² 大于 0.95，使用不到 0.05% 的 RTL 信号。项目借用稀疏度和误差曲线，不能直接移植硬件开销。</p></div></div></section>
+<section class="paper-card"><h3>R018 · Simmani</h3><div class="grid"><div class="panel method"><b>方案与创新</b><p>从 VCD 构造 toggle-pattern matrix，用聚类和 BIC 选代表信号，再回归 CAD power trace。</p></div><div class="panel value"><b>实验与项目价值</b><p>115,285 个 RTL 信号压缩为 113 个代表信号，微基准 NRMSE 和 AVGE 在 9% 以内。项目可直接借鉴窗口化活动和代表点选择。</p></div></div></section>
+<section class="paper-card"><h3>R352 · PastATPG</h3><div class="grid"><div class="panel method"><b>方案与创新</b><p>PA-MiniSat 生成部分赋值，把 SAT 模式压缩和后续活动感知 X-fill 接起来。</p></div><div class="panel value"><b>实验与项目价值</b><p>公开海报和作者资料报告难测故障集约 30–40%、完整故障集约 10–12% 的模式下降。全文待补，正式论文需补齐条件。</p></div></div></section>
+<h2>项目闭环</h2>
+<div class="formula">coverage ≥ baseline<br>在合法候选中最小化　J = λ₁·WSA_total + λ₂·WSA_peak + λ₃·RegionalHotspot + λ₄·ProxyError + λ₅·RuntimeCost</div>
+<table><thead><tr><th>阶段</th><th>输入与动作</th><th>验收</th></tr></thead><tbody><tr><td>区域表示</td><td>网表、FFR、门级结构特征</td><td>分区稳定、前处理耗时可量化</td></tr><tr><td>稀疏选点</td><td>活动矩阵、相关性、mRMR、决策损失</td><td>同一信号预算下比较代理误差和 regret</td></tr><tr><td>低功耗 ATPG</td><td>PODEM / FAN / SAT 与 X-fill</td><td>coverage 不下降，WSA 和峰值下降</td></tr><tr><td>独立复核</td><td>固定精确仿真预算，自适应抽查高风险候选</td><td>减少代理误导，报告 runtime 与 pattern count</td></tr></tbody></table>
+<h2>AI for ICs 适配定位</h2>
+<p>项目的 AI 不是外围装饰。图结构表示进入候选筛选，稀疏代理进入活动估计，搜索策略进入 ATPG 决策，独立仿真负责验收。它把 AI 的输入、动作、目标和验证都落在 IC 测试生成流程内。</p>
+<div class="keywords"><div class="keyword">AI-guided ATPG</div><div class="keyword">Low-power test generation</div><div class="keyword">Sparse regional activity estimation</div><div class="keyword">FFR / graph-based circuit representation</div><div class="keyword">Surrogate-guided candidate selection</div></div>
+<p class="note">R352 全文尚未取得。网页中的结论和 PPT 已明确标注公开资料范围。</p>
+</main>
+<footer>资料来自项目文献总索引、本地 PDF 与网页开题报告。报告生成时间 2026-12-21 11:07（Asia/Shanghai）。</footer>
+</body></html>
