@@ -3118,6 +3118,127 @@ show();
 
 
 </script>
+<script>
+/* hzr 的 AI 助手。GitHub Pages 只负责界面，推理请求发往 Ubuntu 上运行的 vllm-v1。 */
+(() => {
+  'use strict';
+  const key = 'hzr-ai-api-base-v1';
+  const defaultBase = 'http://127.0.0.1:18080';
+  const main = document.querySelector('main');
+  const nav = document.querySelector('.switch');
+  if (!main || !nav) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #page-hzr-ai { max-width: 900px; margin: 0 auto; }
+    #page-hzr-ai .hzr-intro { background: linear-gradient(135deg,#e9f7f3,#f5f9fb); border: 1px solid #c7e2dd; border-radius: 12px; padding: 16px 18px; }
+    #page-hzr-ai .hzr-connect { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:18px 0 12px; }
+    #page-hzr-ai .hzr-connect label { color:#245866; font-weight:600; }
+    #page-hzr-ai .hzr-connect input { flex:1; min-width:230px; border:1px solid #a7c9c5; border-radius:7px; padding:9px 11px; font:14px Consolas,monospace; color:#163d4d; }
+    #page-hzr-ai .hzr-status { font-size:13px; color:#557179; margin:4px 0 14px; }
+    #page-hzr-ai .hzr-status[data-state="ok"] { color:#087043; font-weight:600; }
+    #page-hzr-ai .hzr-status[data-state="error"] { color:#a64022; }
+    #page-hzr-ai .hzr-chat { border:1px solid #cddfe1; border-radius:12px; background:#f8fbfb; padding:14px; min-height:430px; display:flex; flex-direction:column; }
+    #page-hzr-ai .hzr-messages { flex:1; display:flex; flex-direction:column; gap:12px; overflow:auto; min-height:260px; max-height:54vh; padding:4px 3px 12px; }
+    #page-hzr-ai .hzr-msg { display:flex; gap:9px; align-items:flex-start; }
+    #page-hzr-ai .hzr-msg.user { justify-content:flex-end; }
+    #page-hzr-ai .hzr-bubble { max-width:min(86%,700px); border:1px solid #d5e2e4; border-radius:10px; padding:10px 13px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.7; background:#fff; color:#183b4b; }
+    #page-hzr-ai .hzr-msg.user .hzr-bubble { background:#dff3ed; border-color:#a9d4c8; }
+    #page-hzr-ai .hzr-role { font-size:12px; color:#5b777c; min-width:34px; padding-top:7px; }
+    #page-hzr-ai .hzr-msg.user .hzr-role { order:2; text-align:right; }
+    #page-hzr-ai .hzr-form { border-top:1px solid #d4e3e4; padding-top:12px; display:flex; gap:8px; align-items:flex-end; }
+    #page-hzr-ai .hzr-form textarea { flex:1; min-height:56px; max-height:170px; resize:vertical; border:1px solid #9fc3c0; border-radius:8px; padding:10px 12px; font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif; color:#163d4d; }
+    #page-hzr-ai .hzr-form textarea:focus { outline:2px solid #078177; outline-offset:1px; }
+    #page-hzr-ai .hzr-send { background:#006861; color:#fff; border-color:#006861; min-width:76px; min-height:44px; }
+    #page-hzr-ai .hzr-send:hover { background:#0a7a70; }
+    #page-hzr-ai .hzr-send:disabled { background:#7aa9a4; }
+    #page-hzr-ai .hzr-tools { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; color:#587179; font-size:13px; }
+    #page-hzr-ai .hzr-tools select { border:1px solid #a7c9c5; border-radius:6px; padding:5px 8px; color:#164354; background:#fff; }
+    #page-hzr-ai .hzr-clear { margin-left:auto; font-size:13px; padding:5px 9px; }
+    @media(max-width:560px){ #page-hzr-ai .hzr-form { align-items:stretch; flex-direction:column; } #page-hzr-ai .hzr-send { width:100%; } #page-hzr-ai .hzr-bubble { max-width:92%; } }
+  `;
+  document.head.append(style);
+
+  const tab = document.createElement('a');
+  tab.id = 'tab-hzr-ai';
+  tab.href = '#hzr-ai';
+  tab.setAttribute('aria-controls', 'page-hzr-ai');
+  tab.textContent = 'hzr的AI助手';
+  nav.append(tab);
+
+  const page = document.createElement('article');
+  page.className = 'paper';
+  page.id = 'page-hzr-ai';
+  page.dataset.key = 'hzr-ai';
+  page.setAttribute('aria-labelledby', 'tab-hzr-ai');
+  page.hidden = true;
+  page.innerHTML = `
+    <h1>hzr的AI助手</h1>
+    <div class="hzr-intro"><strong>基于 dzyy vllm-v1 的 Qwen3 推理助手</strong><p>这个页面只提供聊天界面，模型权重和推理代码留在 Ubuntu。先启动 Ubuntu 后端，再在这里输入问题。默认连接本机的 18080 端口。</p></div>
+    <div class="hzr-connect"><label for="hzr-api">Ubuntu 服务地址</label><input id="hzr-api" type="url" spellcheck="false" placeholder="http://127.0.0.1:18080"><button type="button" id="hzr-connect-btn">检查连接</button></div>
+    <div class="hzr-status" id="hzr-status" role="status" data-state="idle">尚未检查连接</div>
+    <div class="hzr-chat">
+      <div class="hzr-messages" id="hzr-messages" aria-live="polite"></div>
+      <form class="hzr-form" id="hzr-form"><textarea id="hzr-input" rows="2" placeholder="输入问题，按 Enter 发送，Shift+Enter 换行"></textarea><button class="hzr-send" id="hzr-send" type="submit">发送</button></form>
+      <div class="hzr-tools"><span>生成长度</span><select id="hzr-max"><option value="64">64 token</option><option value="128" selected>128 token</option><option value="256">256 token</option></select><span>模型响应会占用 Ubuntu GPU 显存</span><button type="button" class="hzr-clear" id="hzr-clear">清空对话</button></div>
+    </div>
+  `;
+  main.append(page);
+
+  const $ = id => page.querySelector('#' + id);
+  const input = $('hzr-input'), send = $('hzr-send'), messages = $('hzr-messages');
+  const apiInput = $('hzr-api'), status = $('hzr-status');
+  let base = localStorage.getItem(key) || defaultBase;
+  let history = [];
+  apiInput.value = base;
+
+  function setStatus(text, state='idle') { status.textContent = text; status.dataset.state = state; }
+  function addMessage(role, text) {
+    const row = document.createElement('div'); row.className = 'hzr-msg ' + role;
+    const who = document.createElement('div'); who.className = 'hzr-role'; who.textContent = role === 'user' ? '你' : '助手';
+    const bubble = document.createElement('div'); bubble.className = 'hzr-bubble'; bubble.textContent = text;
+    row.append(who, bubble); messages.append(row); messages.scrollTop = messages.scrollHeight;
+    return bubble;
+  }
+  function resetConversation() {
+    history = []; messages.replaceChildren();
+    addMessage('assistant', '你好，我运行在 Ubuntu 的 dzyy vllm-v1 上。你可以问我 CUDA、KV Cache、推理引擎或项目代码问题。');
+  }
+  function normalizedBase() { return (apiInput.value.trim() || defaultBase).replace(/\/+$/, ''); }
+  async function checkConnection() {
+    base = normalizedBase(); apiInput.value = base; localStorage.setItem(key, base); setStatus('正在检查 Ubuntu 后端…');
+    try { const r = await fetch(base + '/health', { method:'GET', cache:'no-store' }); if (!r.ok) throw Error('HTTP '+r.status); const data = await r.json(); setStatus('已连接 · '+(data.model || 'vllm-v1')+' · prefix='+ (data.prefix_backend || 'hash'), 'ok'); }
+    catch (err) { setStatus('未连接。请先启动 Ubuntu 后端，或填写可访问的 HTTPS 地址。', 'error'); }
+  }
+  async function ask(message) {
+    base = normalizedBase(); apiInput.value = base; localStorage.setItem(key, base);
+    const oldHistory = history.slice(-10); history.push({role:'user', content:message});
+    const bubble = addMessage('assistant', '正在生成…'); send.disabled = true; input.disabled = true;
+    try {
+      const r = await fetch(base + '/v1/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message, history:oldHistory, max_new_tokens:Number($('hzr-max').value), temperature:0.2})});
+      const data = await r.json().catch(() => ({})); if (!r.ok || !data.ok) throw Error(data.error || ('HTTP '+r.status));
+      bubble.textContent = data.answer || '模型没有返回文本。'; history.push({role:'assistant', content:data.answer || ''});
+      setStatus('已连接 · 本次输入 '+(data.input_tokens ?? '?')+' token · 输出 '+(data.output_tokens ?? '?')+' token', 'ok');
+    } catch (err) { bubble.textContent = '请求失败：' + (err.message || err); history.pop(); setStatus('请求失败。请检查服务地址、Ubuntu 进程和 GPU 显存。', 'error'); }
+    finally { send.disabled = false; input.disabled = false; input.focus(); messages.scrollTop = messages.scrollHeight; }
+  }
+  $('hzr-form').addEventListener('submit', ev => { ev.preventDefault(); const text = input.value.trim(); if (!text || send.disabled) return; input.value=''; ask(text); });
+  input.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); $('hzr-form').requestSubmit(); } });
+  $('hzr-connect-btn').onclick = checkConnection;
+  $('hzr-clear').onclick = resetConversation;
+  resetConversation();
+
+  function showAssistant(updateHash) {
+    document.querySelectorAll('.paper').forEach(item => { item.hidden = item !== page; });
+    document.querySelectorAll('.switch a').forEach(item => { if (item === tab) item.setAttribute('aria-current','page'); else item.removeAttribute('aria-current'); });
+    if (updateHash && location.hash !== '#hzr-ai') { try { history.pushState(null, '', '#hzr-ai'); } catch { location.hash = 'hzr-ai'; } }
+    document.title = 'hzr的AI助手 · 低功耗 ATPG'; window.scrollTo({top:0, behavior:'instant'});
+  }
+  document.addEventListener('click', ev => { if (ev.target.closest('#tab-hzr-ai')) { ev.preventDefault(); showAssistant(true); } });
+  window.addEventListener('hashchange', () => { if (location.hash.slice(1) === 'hzr-ai') showAssistant(false); });
+  if (location.hash.slice(1) === 'hzr-ai') showAssistant(false);
+})();
+</script>
 </body></html>
 
 
