@@ -3193,6 +3193,12 @@ show();
   apiInput.value = base;
 
   function setStatus(text, state='idle') { status.textContent = text; status.dataset.state = state; }
+  async function fetchWithTimeout(url, options={}, timeout=8000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try { return await fetch(url, {...options, signal:controller.signal}); }
+    finally { clearTimeout(timer); }
+  }
   function addMessage(role, text) {
     const row = document.createElement('div'); row.className = 'hzr-msg ' + role;
     const who = document.createElement('div'); who.className = 'hzr-role'; who.textContent = role === 'user' ? '你' : '助手';
@@ -3207,7 +3213,7 @@ show();
   function normalizedBase() { return (apiInput.value.trim() || defaultBase).replace(/\/+$/, ''); }
   async function checkConnection() {
     base = normalizedBase(); apiInput.value = base; localStorage.setItem(key, base); setStatus('正在检查 Ubuntu 后端…');
-    try { const r = await fetch(base + '/health', { method:'GET', cache:'no-store' }); if (!r.ok) throw Error('HTTP '+r.status); const data = await r.json(); setStatus('已连接 · '+(data.model || 'vllm-v1')+' · prefix='+ (data.prefix_backend || 'hash'), 'ok'); }
+    try { const r = await fetchWithTimeout(base + '/health', { method:'GET', cache:'no-store' }); if (!r.ok) throw Error('HTTP '+r.status); const data = await r.json(); setStatus('已连接 · '+(data.model || 'vllm-v1')+' · prefix='+ (data.prefix_backend || 'hash'), 'ok'); }
     catch (err) { setStatus('未连接。请先启动 Ubuntu 后端，或填写可访问的 HTTPS 地址。', 'error'); }
   }
   async function ask(message) {
@@ -3215,7 +3221,7 @@ show();
     const oldHistory = history.slice(-10); history.push({role:'user', content:message});
     const bubble = addMessage('assistant', '正在生成…'); send.disabled = true; input.disabled = true;
     try {
-      const r = await fetch(base + '/v1/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message, history:oldHistory, max_new_tokens:Number($('hzr-max').value), temperature:0.2})});
+      const r = await fetchWithTimeout(base + '/v1/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message, history:oldHistory, max_new_tokens:Number($('hzr-max').value), temperature:0.2})}, 120000);
       const data = await r.json().catch(() => ({})); if (!r.ok || !data.ok) throw Error(data.error || ('HTTP '+r.status));
       bubble.textContent = data.answer || '模型没有返回文本。'; history.push({role:'assistant', content:data.answer || ''});
       setStatus('已连接 · 本次输入 '+(data.input_tokens ?? '?')+' token · 输出 '+(data.output_tokens ?? '?')+' token', 'ok');
