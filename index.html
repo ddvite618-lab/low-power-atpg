@@ -3170,6 +3170,12 @@ show();
     #page-hzr-ai .hzr-metric span:last-child { color:#173f4d; font-weight:600; text-align:right; overflow-wrap:anywhere; }
     #page-hzr-ai .hzr-analysis { margin-top:10px; background:#eef8f5; border:1px solid #c8e1d9; border-radius:9px; padding:12px; color:#214d53; font-size:14px; line-height:1.7; }
     #page-hzr-ai .hzr-analysis strong { color:#075e59; }
+    #page-hzr-ai .hzr-auto-rule { flex:1 1 100%; color:#486a73; font-size:12px; line-height:1.5; }
+    #page-hzr-ai .hzr-chart-card { margin-top:12px; border:1px solid #cddfe1; border-radius:9px; background:#fff; padding:11px 12px; }
+    #page-hzr-ai .hzr-chart-card h3 { margin:0 0 5px; color:#0c625e; font-size:15px; }
+    #page-hzr-ai .hzr-chart-card p { margin:5px 0 0; color:#557179; font-size:12px; line-height:1.55; }
+    #page-hzr-ai .hzr-plot { min-height:190px; overflow:auto; background:#fbfdfd; border:1px solid #e0eaeb; border-radius:7px; }
+    #page-hzr-ai .hzr-plot svg { display:block; width:100%; min-width:600px; height:auto; }
     #page-hzr-ai .hzr-trace { margin-top:10px; background:#153948; color:#edf9f8; border-radius:8px; padding:10px 12px; font:12px/1.6 Consolas,monospace; overflow:auto; white-space:pre-wrap; }
     @media(max-width:720px){ #page-hzr-ai .hzr-monitor-grid { grid-template-columns:1fr; } }
     @media(max-width:560px){ #page-hzr-ai .hzr-form { align-items:stretch; flex-direction:column; } #page-hzr-ai .hzr-send { width:100%; } #page-hzr-ai .hzr-bubble { max-width:92%; } }
@@ -3199,7 +3205,7 @@ show();
       <div class="hzr-chat">
         <div class="hzr-messages" id="hzr-messages" aria-live="polite"></div>
         <form class="hzr-form" id="hzr-form"><textarea id="hzr-input" rows="2" placeholder="输入问题，按 Enter 发送，Shift+Enter 换行"></textarea><button class="hzr-send" id="hzr-send" type="submit">发送</button></form>
-        <div class="hzr-tools"><span>生成长度</span><select id="hzr-max"><option value="auto" selected>自动（直到模型结束，最多占满上下文）</option><option value="64">64 token</option><option value="128">128 token</option><option value="256">256 token</option><option value="512">512 token</option><option value="1024">1024 token</option></select><span>自动模式仍受上下文长度和显存限制</span><button type="button" class="hzr-clear" id="hzr-clear">清空对话</button></div>
+        <div class="hzr-tools"><span>生成长度</span><select id="hzr-max"><option value="auto" selected>自动（直到模型结束，最多占满上下文）</option><option value="64">64 token</option><option value="128">128 token</option><option value="256">256 token</option><option value="512">512 token</option><option value="1024">1024 token</option></select><span>自动模式仍受上下文长度和显存限制</span><button type="button" class="hzr-clear" id="hzr-clear">清空对话</button><div class="hzr-auto-rule" id="hzr-auto-rule">自动模式公式　有效上限 = context_len − 输入 token 数。模型生成 EOS 后会提前结束。</div></div>
       </div>
     </section>
     <section class="hzr-panel" id="hzr-monitor-panel" role="tabpanel" hidden>
@@ -3209,9 +3215,11 @@ show();
         <div class="hzr-monitor-grid">
           <div class="hzr-card"><h3>GPU 显存</h3><div class="hzr-metric"><span>设备</span><span id="hzr-gpu-name">—</span></div><div class="hzr-metric"><span>当前已分配</span><span id="hzr-gpu-allocated">—</span></div><div class="hzr-metric"><span>PyTorch 保留</span><span id="hzr-gpu-reserved">—</span></div><div class="hzr-metric"><span>本次峰值</span><span id="hzr-gpu-peak">—</span></div><div class="hzr-metric"><span>可用 / 总量</span><span id="hzr-gpu-free">—</span></div></div>
           <div class="hzr-card"><h3>KV Cache 调度</h3><div class="hzr-metric"><span>已使用块</span><span id="hzr-kv-used">—</span></div><div class="hzr-metric"><span>空闲块</span><span id="hzr-kv-free">—</span></div><div class="hzr-metric"><span>前缀缓存块</span><span id="hzr-kv-cached">—</span></div><div class="hzr-metric"><span>容量</span><span id="hzr-kv-capacity">—</span></div><div class="hzr-metric"><span>KV 张量大小</span><span id="hzr-kv-bytes">—</span></div></div>
-          <div class="hzr-card"><h3>最近一次生成</h3><div class="hzr-metric"><span>输入 / 输出</span><span id="hzr-last-tokens">—</span></div><div class="hzr-metric"><span>总耗时</span><span id="hzr-last-wall">—</span></div><div class="hzr-metric"><span>首 token 延迟</span><span id="hzr-last-ttft">—</span></div><div class="hzr-metric"><span>输出速度</span><span id="hzr-last-rate">—</span></div><div class="hzr-metric"><span>已分配变化</span><span id="hzr-last-memory">—</span></div></div>
+          <div class="hzr-card"><h3>最近一次生成</h3><div class="hzr-metric"><span>输入 / 输出</span><span id="hzr-last-tokens">—</span></div><div class="hzr-metric"><span>有效上限</span><span id="hzr-last-max">—</span></div><div class="hzr-metric"><span>总耗时</span><span id="hzr-last-wall">—</span></div><div class="hzr-metric"><span>首 token 延迟</span><span id="hzr-last-ttft">—</span></div><div class="hzr-metric"><span>输出速度</span><span id="hzr-last-rate">—</span></div><div class="hzr-metric"><span>已分配变化</span><span id="hzr-last-memory">—</span></div></div>
         </div>
         <div class="hzr-analysis" id="hzr-roofline"><strong>Roofline 判定</strong><br>等待一次生成后计算。这里使用实测耗时、模型参数量和 KV 池字节数做轻量估算，适合定位趋势，不能替代 Nsight Compute 硬件计数器。</div>
+        <div class="hzr-chart-card"><h3>Roofline 轻量实测图</h3><div class="hzr-plot" id="hzr-roofline-plot">发送一次消息后绘制算术强度和估算吞吐。</div><p>横轴是估算算术强度，纵轴是估算 TFLOP/s。斜线来自设备显存频率和总线宽度推导的带宽参考，计算峰值未配置时不画水平上限。</p></div>
+        <div class="hzr-chart-card"><h3>Perfetto 风格时间线</h3><div class="hzr-plot" id="hzr-perfetto-plot">发送一次消息后绘制 prefill、首 token 和 decode chunk。</div><p>数据来自后端 traceEvents。它是轻量时间线，适合看首 token 和逐段 decode，不包含 Nsight 的 SM、Tensor Core 或内存事务计数器。</p></div>
         <pre class="hzr-trace" id="hzr-trace-summary">尚未生成 trace。</pre>
       </div>
     </section>
@@ -3249,6 +3257,84 @@ show();
     return value.toFixed(value >= 100 ? 0 : value >= 10 ? 1 : 2) + ' ' + units[index];
   }
   function setMetric(id, value) { const el = $(id); if (el) el.textContent = value; }
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  function svgNode(tag, attrs={}, text='') {
+    const node = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([name, value]) => node.setAttribute(name, String(value)));
+    if (text) node.textContent = text;
+    return node;
+  }
+  function renderRooflineChart(roof) {
+    const host = $('hzr-roofline-plot'); if (!host || !roof) return;
+    const width = 720, height = 270, left = 62, right = 22, top = 20, bottom = 45;
+    const plotW = width - left - right, plotH = height - top - bottom;
+    const intensity = Math.max(0.01, Number(roof.arithmetic_intensity_flop_per_byte) || 0);
+    const performance = Math.max(0.001, Number(roof.measured_estimated_tflops) || 0);
+    const memoryCeiling = Number(roof.memory_ceiling_gbps) || 0;
+    const computeCeiling = Number(roof.compute_ceiling_tflops) || 0;
+    const xMax = Math.max(10, intensity * 1.8, computeCeiling > 0 ? computeCeiling * 1000 / Math.max(memoryCeiling, 1) * 1.5 : 0);
+    const yMax = Math.max(1, performance * 1.7, computeCeiling * 1.25, memoryCeiling * xMax / 1000 * 1.05);
+    const x = value => left + (value / xMax) * plotW;
+    const y = value => top + plotH - (value / yMax) * plotH;
+    const svg = svgNode('svg', {viewBox:`0 0 ${width} ${height}`, role:'img', 'aria-label':'Roofline 轻量实测图'});
+    svg.append(svgNode('rect',{x:0,y:0,width,height,fill:'#fbfdfd'}));
+    for (let i=0;i<=4;i++) {
+      const gx = left + plotW*i/4, gy = top + plotH*i/4;
+      svg.append(svgNode('line',{x1:gx,y1:top,x2:gx,y2:top+plotH,stroke:'#dce8e9','stroke-width':1}));
+      svg.append(svgNode('line',{x1:left,y1:gy,x2:left+plotW,y2:gy,stroke:'#dce8e9','stroke-width':1}));
+      svg.append(svgNode('text',{x:gx,y:height-17,'text-anchor':'middle',fill:'#56727a','font-size':11},(xMax*i/4).toFixed(i?1:0)));
+      svg.append(svgNode('text',{x:left-8,y:gy+4,'text-anchor':'end',fill:'#56727a','font-size':11},(yMax*(4-i)/4).toFixed(2)));
+    }
+    svg.append(svgNode('line',{x1:left,y1:top+plotH,x2:left+plotW,y2:top+plotH,stroke:'#42636a','stroke-width':1.5}));
+    svg.append(svgNode('line',{x1:left,y1:top,x2:left,y2:top+plotH,stroke:'#42636a','stroke-width':1.5}));
+    svg.append(svgNode('text',{x:left+plotW/2,y:height-2,'text-anchor':'middle',fill:'#214d53','font-size':12},'算术强度 FLOP / Byte'));
+    const ylabel = svgNode('text',{x:15,y:top+plotH/2,transform:`rotate(-90 15 ${top+plotH/2})`,'text-anchor':'middle',fill:'#214d53','font-size':12},'估算性能 TFLOP/s'); svg.append(ylabel);
+    if (memoryCeiling > 0) {
+      const lineEndX = Math.min(xMax, yMax * 1000 / memoryCeiling);
+      svg.append(svgNode('line',{x1:x(0),y1:y(0),x2:x(lineEndX),y2:y(memoryCeiling*lineEndX/1000),stroke:'#168578','stroke-width':2}));
+      svg.append(svgNode('text',{x:x(Math.max(lineEndX*0.52, xMax*0.25)),y:y(memoryCeiling*Math.max(lineEndX*0.52,xMax*0.25)/1000)-7,fill:'#168578','font-size':11},'显存带宽参考线'));
+    }
+    if (computeCeiling > 0) {
+      svg.append(svgNode('line',{x1:left,y1:y(computeCeiling),x2:left+plotW,y2:y(computeCeiling),stroke:'#b45026','stroke-width':2,'stroke-dasharray':'6 4'}));
+      svg.append(svgNode('text',{x:left+plotW-4,y:y(computeCeiling)-7,'text-anchor':'end',fill:'#b45026','font-size':11},'计算峰值'));
+    }
+    const point = svgNode('circle',{cx:x(intensity),cy:y(performance),r:6,fill:'#b45026',stroke:'#fff','stroke-width':2});
+    const title = svgNode('title',{},`实测点 ${intensity} FLOP/Byte, ${performance} TFLOP/s`); point.append(title); svg.append(point);
+    svg.append(svgNode('text',{x:Math.min(x(intensity)+10,left+plotW-80),y:Math.max(y(performance)-10,top+15),fill:'#b45026','font-size':12},'本次请求'));
+    host.replaceChildren(svg);
+  }
+  function renderPerfettoTrace(trace) {
+    const host = $('hzr-perfetto-plot'); if (!host || !trace?.traceEvents?.length) return;
+    const events = trace.traceEvents.filter(event => event.ph === 'X' && Number(event.dur) > 0);
+    if (!events.length) return;
+    const width = 720, rowH = 32, left = 132, right = 20, top = 24;
+    const totalUs = Math.max(...events.map(event => Number(event.ts) + Number(event.dur)), 1);
+    const rows = ['chat_request','prefill_and_first_decode','decode_chunk'];
+    const height = top + rows.length * rowH + 35, plotW = width-left-right;
+    const colors = {chat_request:'#a9d4c8', prefill_and_first_decode:'#168578', decode_chunk:'#70a8a0'};
+    const svg = svgNode('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':'Perfetto 风格请求时间线'});
+    svg.append(svgNode('rect',{x:0,y:0,width,height,fill:'#fbfdfd'}));
+    for(let i=0;i<=4;i++) {
+      const gx = left+plotW*i/4;
+      svg.append(svgNode('line',{x1:gx,y1:top-8,x2:gx,y2:top+rows.length*rowH,stroke:'#dce8e9','stroke-width':1}));
+      svg.append(svgNode('text',{x:gx,y:height-8,'text-anchor':'middle',fill:'#56727a','font-size':11},(totalUs*i/4/1000).toFixed(1)+' ms'));
+    }
+    rows.forEach((row,index) => {
+      const yy = top + index*rowH;
+      svg.append(svgNode('text',{x:left-8,y:yy+19,'text-anchor':'end',fill:'#315b65','font-size':11},row === 'chat_request' ? '请求总览' : row === 'prefill_and_first_decode' ? 'Prefill + 首 token' : 'Decode chunk'));
+      svg.append(svgNode('rect',{x:left,y:yy+5,width:plotW,height:18,rx:3,fill:'#eef3f3'}));
+    });
+    events.forEach(event => {
+      const row = rows.includes(event.name) ? event.name : 'decode_chunk', index = rows.indexOf(row);
+      const xx = left + Number(event.ts)/totalUs*plotW, ww = Math.max(1.5, Number(event.dur)/totalUs*plotW);
+      svg.append(svgNode('rect',{x:xx,y:top+index*rowH+5,width:ww,height:18,rx:3,fill:colors[row] || '#70a8a0'}));
+    });
+    host.replaceChildren(svg);
+  }
+  async function loadTrace() {
+    try { const r = await fetchWithTimeout(base + '/v1/trace', {cache:'no-store'}); if (r.ok) renderPerfettoTrace(await r.json()); }
+    catch { /* monitor status already reports the connection failure */ }
+  }
   function renderMonitor(data) {
     if (!data) return;
     const gpu = data.gpu || {}, kv = data.kv || {}, last = data.last_request || {};
@@ -3263,6 +3349,7 @@ show();
     setMetric('hzr-kv-capacity', (kv.capacity_tokens ?? '—') + ' token');
     setMetric('hzr-kv-bytes', formatBytes(kv.kv_tensor_bytes));
     setMetric('hzr-last-tokens', last.input_tokens == null ? '—' : last.input_tokens + ' / ' + last.output_tokens);
+    setMetric('hzr-last-max', last.max_new_tokens == null ? '—' : String(last.max_new_tokens) + ' token');
     setMetric('hzr-last-wall', last.wall_ms == null ? '—' : last.wall_ms + ' ms');
     setMetric('hzr-last-ttft', last.first_token_ms == null ? '—' : last.first_token_ms + ' ms');
     setMetric('hzr-last-rate', last.output_token_s == null ? '—' : last.output_token_s + ' tok/s');
@@ -3272,6 +3359,7 @@ show();
       $('hzr-roofline').innerHTML = '<strong>Roofline 判定</strong><br>' +
         '结论：' + roof.verdict + '。算术强度约 ' + roof.arithmetic_intensity_flop_per_byte + ' FLOP/Byte，估算吞吐 ' +
         roof.measured_estimated_tflops + ' TFLOP/s，估算带宽 ' + roof.measured_estimated_bandwidth_gbps + ' GB/s。<br><small>' + roof.method + '</small>';
+      renderRooflineChart(roof);
     }
     const trace = $('hzr-trace-summary');
     if (trace && last.request_id) trace.textContent = 'request_id: ' + last.request_id + '\n' +
@@ -3280,6 +3368,7 @@ show();
       'KV 块：' + last.kv_blocks_before + ' → ' + last.kv_blocks_after + '\n' +
       '点击“下载 Perfetto trace”可在 chrome://tracing 或 Perfetto UI 打开。';
     if (monitorStatus) { monitorStatus.textContent = last.request_id ? '已更新 · request #' + last.request_id : '已更新 GPU 和 KV Cache 当前状态'; monitorStatus.dataset.state = 'ok'; }
+    loadTrace();
   }
   async function refreshMonitor() {
     base = normalizedBase(); apiInput.value = base; localStorage.setItem(key, base);
@@ -3319,8 +3408,9 @@ show();
       const r = await fetchWithTimeout(base + '/v1/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message, history:oldHistory, max_new_tokens:maxNewTokens, temperature:0.2})}, 120000);
       const data = await r.json().catch(() => ({})); if (!r.ok || !data.ok) throw Error(data.error || ('HTTP '+r.status));
       bubble.textContent = data.answer || '模型没有返回文本。'; history.push({role:'assistant', content:data.answer || ''});
-      setStatus('已连接 · 本次输入 '+(data.input_tokens ?? '?')+' token · 输出 '+(data.output_tokens ?? '?')+' token', 'ok');
+      setStatus('已连接 · 输入 '+(data.input_tokens ?? '?')+' token · 输出 '+(data.output_tokens ?? '?')+' token · 有效上限 '+(data.max_new_tokens ?? '?'), 'ok');
       if (data.monitor) renderMonitor(data.monitor);
+      const autoRule = $('hzr-auto-rule'); if (autoRule && selectedLength === 'auto') autoRule.textContent = '本次自动计算　有效上限 = '+data.max_new_tokens+' token（上下文 2048 − 输入 '+data.input_tokens+'），模型在 EOS 处提前结束。';
     } catch (err) { bubble.textContent = '请求失败：' + (err.message || err); history.pop(); setStatus('请求失败。请检查服务地址、Ubuntu 进程和 GPU 显存。', 'error'); }
     finally { send.disabled = false; input.disabled = false; input.focus(); messages.scrollTop = messages.scrollHeight; }
   }
