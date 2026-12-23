@@ -3155,6 +3155,23 @@ show();
     #page-hzr-ai .hzr-tools { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; color:#587179; font-size:13px; }
     #page-hzr-ai .hzr-tools select { border:1px solid #a7c9c5; border-radius:6px; padding:5px 8px; color:#164354; background:#fff; }
     #page-hzr-ai .hzr-clear { margin-left:auto; font-size:13px; padding:5px 9px; }
+    #page-hzr-ai .hzr-subtabs { display:flex; gap:6px; margin:22px 0 12px; border-bottom:1px solid #c7dfe0; }
+    #page-hzr-ai .hzr-subtab { border-radius:8px 8px 0 0; border-color:#c7dfe0; border-bottom:0; background:#f5fafa; color:#315b65; font-weight:600; }
+    #page-hzr-ai .hzr-subtab[aria-selected="true"] { background:#006861; color:#fff; border-color:#006861; }
+    #page-hzr-ai .hzr-panel[hidden] { display:none; }
+    #page-hzr-ai .hzr-monitor { border:1px solid #cddfe1; border-radius:12px; background:#f8fbfb; padding:14px; }
+    #page-hzr-ai .hzr-monitor-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    #page-hzr-ai .hzr-monitor-head strong { margin-right:auto; color:#173f4d; }
+    #page-hzr-ai .hzr-monitor-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    #page-hzr-ai .hzr-card { background:#fff; border:1px solid #d4e3e4; border-radius:9px; padding:11px 12px; min-width:0; }
+    #page-hzr-ai .hzr-card h3 { margin:0 0 8px; font-size:15px; color:#0c625e; }
+    #page-hzr-ai .hzr-metric { display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed #e0e9ea; padding:4px 0; font-size:13px; }
+    #page-hzr-ai .hzr-metric:last-child { border-bottom:0; }
+    #page-hzr-ai .hzr-metric span:last-child { color:#173f4d; font-weight:600; text-align:right; overflow-wrap:anywhere; }
+    #page-hzr-ai .hzr-analysis { margin-top:10px; background:#eef8f5; border:1px solid #c8e1d9; border-radius:9px; padding:12px; color:#214d53; font-size:14px; line-height:1.7; }
+    #page-hzr-ai .hzr-analysis strong { color:#075e59; }
+    #page-hzr-ai .hzr-trace { margin-top:10px; background:#153948; color:#edf9f8; border-radius:8px; padding:10px 12px; font:12px/1.6 Consolas,monospace; overflow:auto; white-space:pre-wrap; }
+    @media(max-width:720px){ #page-hzr-ai .hzr-monitor-grid { grid-template-columns:1fr; } }
     @media(max-width:560px){ #page-hzr-ai .hzr-form { align-items:stretch; flex-direction:column; } #page-hzr-ai .hzr-send { width:100%; } #page-hzr-ai .hzr-bubble { max-width:92%; } }
   `;
   document.head.append(style);
@@ -3177,17 +3194,35 @@ show();
     <div class="hzr-intro"><strong>基于 dzyy vllm-v1 的 Qwen3 推理助手</strong><p>这个页面只提供聊天界面，模型权重和推理代码留在 Ubuntu。先启动 Ubuntu 后端，再在这里输入问题。默认连接本机的 18080 端口。</p></div>
     <div class="hzr-connect"><label for="hzr-api">Ubuntu 服务地址</label><input id="hzr-api" type="url" spellcheck="false" placeholder="http://127.0.0.1:18080"><button type="button" id="hzr-connect-btn">检查连接</button></div>
     <div class="hzr-status" id="hzr-status" role="status" data-state="idle">尚未检查连接</div>
-    <div class="hzr-chat">
-      <div class="hzr-messages" id="hzr-messages" aria-live="polite"></div>
-      <form class="hzr-form" id="hzr-form"><textarea id="hzr-input" rows="2" placeholder="输入问题，按 Enter 发送，Shift+Enter 换行"></textarea><button class="hzr-send" id="hzr-send" type="submit">发送</button></form>
-      <div class="hzr-tools"><span>生成长度</span><select id="hzr-max"><option value="64">64 token</option><option value="128" selected>128 token</option><option value="256">256 token</option></select><span>模型响应会占用 Ubuntu GPU 显存</span><button type="button" class="hzr-clear" id="hzr-clear">清空对话</button></div>
-    </div>
+    <div class="hzr-subtabs" role="tablist" aria-label="AI 助手功能"><button type="button" class="hzr-subtab" id="hzr-chat-tab" role="tab" aria-selected="true">聊天</button><button type="button" class="hzr-subtab" id="hzr-monitor-tab" role="tab" aria-selected="false">显存监视</button></div>
+    <section class="hzr-panel" id="hzr-chat-panel" role="tabpanel">
+      <div class="hzr-chat">
+        <div class="hzr-messages" id="hzr-messages" aria-live="polite"></div>
+        <form class="hzr-form" id="hzr-form"><textarea id="hzr-input" rows="2" placeholder="输入问题，按 Enter 发送，Shift+Enter 换行"></textarea><button class="hzr-send" id="hzr-send" type="submit">发送</button></form>
+        <div class="hzr-tools"><span>生成长度</span><select id="hzr-max"><option value="auto" selected>自动（直到模型结束，最多占满上下文）</option><option value="64">64 token</option><option value="128">128 token</option><option value="256">256 token</option><option value="512">512 token</option><option value="1024">1024 token</option></select><span>自动模式仍受上下文长度和显存限制</span><button type="button" class="hzr-clear" id="hzr-clear">清空对话</button></div>
+      </div>
+    </section>
+    <section class="hzr-panel" id="hzr-monitor-panel" role="tabpanel" hidden>
+      <div class="hzr-monitor">
+        <div class="hzr-monitor-head"><strong>显存调度与推理性能观测</strong><button type="button" id="hzr-refresh-monitor">刷新监视</button><button type="button" id="hzr-download-trace">下载 Perfetto trace</button></div>
+        <div class="hzr-status" id="hzr-monitor-status" role="status" data-state="idle">发送一次消息后，这里会显示该请求的实测数据。</div>
+        <div class="hzr-monitor-grid">
+          <div class="hzr-card"><h3>GPU 显存</h3><div class="hzr-metric"><span>设备</span><span id="hzr-gpu-name">—</span></div><div class="hzr-metric"><span>当前已分配</span><span id="hzr-gpu-allocated">—</span></div><div class="hzr-metric"><span>PyTorch 保留</span><span id="hzr-gpu-reserved">—</span></div><div class="hzr-metric"><span>本次峰值</span><span id="hzr-gpu-peak">—</span></div><div class="hzr-metric"><span>可用 / 总量</span><span id="hzr-gpu-free">—</span></div></div>
+          <div class="hzr-card"><h3>KV Cache 调度</h3><div class="hzr-metric"><span>已使用块</span><span id="hzr-kv-used">—</span></div><div class="hzr-metric"><span>空闲块</span><span id="hzr-kv-free">—</span></div><div class="hzr-metric"><span>前缀缓存块</span><span id="hzr-kv-cached">—</span></div><div class="hzr-metric"><span>容量</span><span id="hzr-kv-capacity">—</span></div><div class="hzr-metric"><span>KV 张量大小</span><span id="hzr-kv-bytes">—</span></div></div>
+          <div class="hzr-card"><h3>最近一次生成</h3><div class="hzr-metric"><span>输入 / 输出</span><span id="hzr-last-tokens">—</span></div><div class="hzr-metric"><span>总耗时</span><span id="hzr-last-wall">—</span></div><div class="hzr-metric"><span>首 token 延迟</span><span id="hzr-last-ttft">—</span></div><div class="hzr-metric"><span>输出速度</span><span id="hzr-last-rate">—</span></div><div class="hzr-metric"><span>已分配变化</span><span id="hzr-last-memory">—</span></div></div>
+        </div>
+        <div class="hzr-analysis" id="hzr-roofline"><strong>Roofline 判定</strong><br>等待一次生成后计算。这里使用实测耗时、模型参数量和 KV 池字节数做轻量估算，适合定位趋势，不能替代 Nsight Compute 硬件计数器。</div>
+        <pre class="hzr-trace" id="hzr-trace-summary">尚未生成 trace。</pre>
+      </div>
+    </section>
   `;
   main.append(page);
 
   const $ = id => page.querySelector('#' + id);
   const input = $('hzr-input'), send = $('hzr-send'), messages = $('hzr-messages');
   const apiInput = $('hzr-api'), status = $('hzr-status');
+  const monitorStatus = $('hzr-monitor-status');
+  const chatPanel = $('hzr-chat-panel'), monitorPanel = $('hzr-monitor-panel');
   let base = localStorage.getItem(key) || defaultBase;
   let history = [];
   apiInput.value = base;
@@ -3206,6 +3241,63 @@ show();
     row.append(who, bubble); messages.append(row); messages.scrollTop = messages.scrollHeight;
     return bubble;
   }
+  function formatBytes(bytes) {
+    const n = Number(bytes) || 0;
+    if (Math.abs(n) < 1024) return n + ' B';
+    const units = ['KB','MB','GB','TB']; let value = n; let index = -1;
+    do { value /= 1024; index++; } while (Math.abs(value) >= 1024 && index < units.length - 1);
+    return value.toFixed(value >= 100 ? 0 : value >= 10 ? 1 : 2) + ' ' + units[index];
+  }
+  function setMetric(id, value) { const el = $(id); if (el) el.textContent = value; }
+  function renderMonitor(data) {
+    if (!data) return;
+    const gpu = data.gpu || {}, kv = data.kv || {}, last = data.last_request || {};
+    setMetric('hzr-gpu-name', gpu.name || 'CPU');
+    setMetric('hzr-gpu-allocated', formatBytes(gpu.allocated_bytes));
+    setMetric('hzr-gpu-reserved', formatBytes(gpu.reserved_bytes));
+    setMetric('hzr-gpu-peak', formatBytes(gpu.peak_allocated_bytes));
+    setMetric('hzr-gpu-free', formatBytes(gpu.free_bytes) + ' / ' + formatBytes(gpu.total_bytes));
+    setMetric('hzr-kv-used', String(kv.used_blocks ?? '—'));
+    setMetric('hzr-kv-free', String(kv.free_blocks ?? '—'));
+    setMetric('hzr-kv-cached', String(kv.cached_blocks ?? '—'));
+    setMetric('hzr-kv-capacity', (kv.capacity_tokens ?? '—') + ' token');
+    setMetric('hzr-kv-bytes', formatBytes(kv.kv_tensor_bytes));
+    setMetric('hzr-last-tokens', last.input_tokens == null ? '—' : last.input_tokens + ' / ' + last.output_tokens);
+    setMetric('hzr-last-wall', last.wall_ms == null ? '—' : last.wall_ms + ' ms');
+    setMetric('hzr-last-ttft', last.first_token_ms == null ? '—' : last.first_token_ms + ' ms');
+    setMetric('hzr-last-rate', last.output_token_s == null ? '—' : last.output_token_s + ' tok/s');
+    setMetric('hzr-last-memory', last.memory_delta_bytes == null ? '—' : formatBytes(last.memory_delta_bytes));
+    const roof = last.roofline;
+    if (roof) {
+      $('hzr-roofline').innerHTML = '<strong>Roofline 判定</strong><br>' +
+        '结论：' + roof.verdict + '。算术强度约 ' + roof.arithmetic_intensity_flop_per_byte + ' FLOP/Byte，估算吞吐 ' +
+        roof.measured_estimated_tflops + ' TFLOP/s，估算带宽 ' + roof.measured_estimated_bandwidth_gbps + ' GB/s。<br><small>' + roof.method + '</small>';
+    }
+    const trace = $('hzr-trace-summary');
+    if (trace && last.request_id) trace.textContent = 'request_id: ' + last.request_id + '\n' +
+      '事件：chat_request → prefill_and_first_decode → decode_chunk × ' + (last.output_tokens || 0) + '\n' +
+      '首 token：' + last.first_token_ms + ' ms，后续 decode：' + last.decode_ms_after_first + ' ms\n' +
+      'KV 块：' + last.kv_blocks_before + ' → ' + last.kv_blocks_after + '\n' +
+      '点击“下载 Perfetto trace”可在 chrome://tracing 或 Perfetto UI 打开。';
+    if (monitorStatus) { monitorStatus.textContent = last.request_id ? '已更新 · request #' + last.request_id : '已更新 GPU 和 KV Cache 当前状态'; monitorStatus.dataset.state = 'ok'; }
+  }
+  async function refreshMonitor() {
+    base = normalizedBase(); apiInput.value = base; localStorage.setItem(key, base);
+    if (monitorStatus) { monitorStatus.textContent = '正在读取 GPU 和 KV Cache…'; monitorStatus.dataset.state = 'idle'; }
+    try {
+      const r = await fetchWithTimeout(base + '/v1/monitor', {cache:'no-store'});
+      const data = await r.json().catch(() => ({})); if (!r.ok || !data.ok) throw Error(data.error || ('HTTP '+r.status));
+      renderMonitor(data);
+    } catch (err) { if (monitorStatus) { monitorStatus.textContent = '监视读取失败，请检查 Ubuntu 后端。'; monitorStatus.dataset.state = 'error'; } }
+  }
+  async function downloadTrace() {
+    try {
+      const r = await fetchWithTimeout(base + '/v1/trace', {cache:'no-store'}); if (!r.ok) throw Error('HTTP '+r.status);
+      const blob = await r.blob(), url = URL.createObjectURL(blob), link = document.createElement('a');
+      link.href = url; link.download = 'hzr-vllm-v1-trace.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+      if (monitorStatus) monitorStatus.textContent = 'Perfetto trace 已下载';
+    } catch (err) { if (monitorStatus) { monitorStatus.textContent = 'trace 下载失败，请先发送一次消息。'; monitorStatus.dataset.state = 'error'; } }
+  }
   function resetConversation() {
     history = []; messages.replaceChildren();
     addMessage('assistant', '你好，我运行在 Ubuntu 的 dzyy vllm-v1 上。你可以问我 CUDA、KV Cache、推理引擎或项目代码问题。');
@@ -3219,12 +3311,16 @@ show();
   async function ask(message) {
     base = normalizedBase(); apiInput.value = base; localStorage.setItem(key, base);
     const oldHistory = history.slice(-10); history.push({role:'user', content:message});
+    addMessage('user', message);
     const bubble = addMessage('assistant', '正在生成…'); send.disabled = true; input.disabled = true;
     try {
-      const r = await fetchWithTimeout(base + '/v1/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message, history:oldHistory, max_new_tokens:Number($('hzr-max').value), temperature:0.2})}, 120000);
+      const selectedLength = $('hzr-max').value;
+      const maxNewTokens = selectedLength === 'auto' ? null : Number(selectedLength);
+      const r = await fetchWithTimeout(base + '/v1/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message, history:oldHistory, max_new_tokens:maxNewTokens, temperature:0.2})}, 120000);
       const data = await r.json().catch(() => ({})); if (!r.ok || !data.ok) throw Error(data.error || ('HTTP '+r.status));
       bubble.textContent = data.answer || '模型没有返回文本。'; history.push({role:'assistant', content:data.answer || ''});
       setStatus('已连接 · 本次输入 '+(data.input_tokens ?? '?')+' token · 输出 '+(data.output_tokens ?? '?')+' token', 'ok');
+      if (data.monitor) renderMonitor(data.monitor);
     } catch (err) { bubble.textContent = '请求失败：' + (err.message || err); history.pop(); setStatus('请求失败。请检查服务地址、Ubuntu 进程和 GPU 显存。', 'error'); }
     finally { send.disabled = false; input.disabled = false; input.focus(); messages.scrollTop = messages.scrollHeight; }
   }
@@ -3232,6 +3328,17 @@ show();
   input.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); $('hzr-form').requestSubmit(); } });
   $('hzr-connect-btn').onclick = checkConnection;
   $('hzr-clear').onclick = resetConversation;
+  $('hzr-refresh-monitor').onclick = refreshMonitor;
+  $('hzr-download-trace').onclick = downloadTrace;
+  function selectPanel(name) {
+    const chat = name === 'chat';
+    chatPanel.hidden = !chat; monitorPanel.hidden = chat;
+    $('hzr-chat-tab').setAttribute('aria-selected', String(chat));
+    $('hzr-monitor-tab').setAttribute('aria-selected', String(!chat));
+    if (!chat) refreshMonitor();
+  }
+  $('hzr-chat-tab').onclick = () => selectPanel('chat');
+  $('hzr-monitor-tab').onclick = () => selectPanel('monitor');
   resetConversation();
 
   function showAssistant(updateHash) {
@@ -3240,8 +3347,11 @@ show();
     if (updateHash && location.hash !== '#hzr-ai') { try { history.pushState(null, '', '#hzr-ai'); } catch { location.hash = 'hzr-ai'; } }
     document.title = 'hzr的AI助手 · 低功耗 ATPG'; window.scrollTo({top:0, behavior:'instant'});
   }
-  document.addEventListener('click', ev => { if (ev.target.closest('#tab-hzr-ai')) { ev.preventDefault(); showAssistant(true); } });
-  window.addEventListener('hashchange', () => { if (location.hash.slice(1) === 'hzr-ai') showAssistant(false); });
+  document.addEventListener('click', ev => {
+    if (ev.target.closest('#tab-hzr-ai')) { ev.preventDefault(); showAssistant(true); }
+    else if (ev.target.closest('.switch a')) page.hidden = true;
+  });
+  window.addEventListener('hashchange', () => { if (location.hash.slice(1) === 'hzr-ai') showAssistant(false); else page.hidden = true; });
   if (location.hash.slice(1) === 'hzr-ai') showAssistant(false);
 })();
 </script>
