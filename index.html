@@ -327,7 +327,8 @@ body.mm-on #sections .switch a{padding:0 17px}
 @media (max-width:760px){.cal-shell{padding:22px 14px 34px}.cal-header{align-items:flex-start;flex-direction:column}.cal-header h2{font-size:25px}.cal-month-nav{align-self:stretch;justify-content:space-between}.cal-month-nav strong{flex:1}.cal-layout{grid-template-columns:1fr}.cal-day-paper{padding:20px 18px}.cal-timeline{padding:19px 18px}.cal-timeline>header{display:block}.cal-timeline small{display:block;margin-top:3px}.cal-timeline-card header{display:flex;align-items:center}.cal-add-timeline{margin-top:8px}}
 @media (max-width:540px){#sections .switch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}#sections .switch a{font-size:clamp(10px,2.6vw,13px);padding:0 2px}.cal-days button{min-height:41px;font-size:13px}.cal-weekdays{gap:4px}.cal-days{gap:4px}}
 
-</style></head>
+</style><style id="mm-resize-style">.mm-node.resizing{cursor:ew-resize!important}.mm-resize-grip{position:absolute;right:-7px;top:50%;width:14px;height:30px;transform:translateY(-50%);border:1px solid #78bcb1;border-radius:6px;background:repeating-linear-gradient(135deg,#ffffff 0 3px,#78bcb1 3px 5px);box-shadow:0 1px 4px #17374722;opacity:0;z-index:6;cursor:ew-resize;touch-action:none}.mm-node:hover .mm-resize-grip,.mm-node.active .mm-resize-grip{opacity:.78}</style>
+</head>
 <body><nav id="sections" aria-label="项目导航"><div class="nav-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-width="2" stroke="currentColor"><rect width="32" height="32" rx="8" stroke="none" fill="#006b63"/><path stroke="#fff" d="M6 20h6l4-11 4 14 3-8h4"/><circle cx="6" cy="20" r="2" fill="#fff" stroke="none"/></svg>低功耗 ATPG</div><div class="switch"><a id="tab-report" href="#report" aria-controls="page-report" aria-current="page">开题报告</a><a id="tab-plan" href="#plan" aria-controls="page-plan" >项目路线</a><a id="tab-read" href="#read" aria-controls="page-read" >文献阅读</a><a id="tab-quiz" href="#quiz" aria-controls="page-quiz" aria-label="研究方向选择题"><span class="mm-long">研究方向</span>选择题</a><a id="tab-map" href="#map" aria-controls="page-map">思维导图</a><a id="tab-calendar" href="#calendar" aria-controls="page-calendar">日程</a><a id="tab-talks" href="#talks" aria-controls="page-talks">组会汇报</a></div></div></nav>
 <main><div class="topline"><span>低功耗 ATPG　／　2026.12.13</span><div class="act"><button type="button" id="share-site">复制网站链接</button><button type="button" id="project-export">导出项目 ZIP</button><button type="button" id="project-import">导入项目 ZIP</button><button type="button" id="project-auto">设置午夜自动备份</button><input type="file" id="project-file" accept=".zip,application/zip" hidden><button type="button" onclick="window.print()">打印当前页</button></div></div>
 <article class="paper" id="page-report" data-key="report" aria-labelledby="tab-report" >
@@ -1422,23 +1423,32 @@ function renderNode(el,n,d){
   const label=create('span','mm-label',el.textContent);
   el.replaceChildren(silhouette(d,s),label);
  }
+  const grip=create('span','mm-resize-grip');
+  grip.title='拖动调整主题框宽度';grip.setAttribute('aria-label','拖动调整主题框宽度');
+  el.append(grip);
 }
 const measure=document.createElement('canvas').getContext('2d');
+ function wrappedLines(text,maxWidth){
+  const lines=[];
+  for(const para of String(text??'').split('\n')){
+   let s='';
+   for(const c of para){
+    if(s&&measure.measureText(s+c).width>maxWidth){lines.push(s);s=''}
+    s+=c;
+   }
+   lines.push(s);
+  }
+  return lines.length?lines:[''];
+ }
 function metrics(n){
  const st=appearance(n),fs=st.size,lh=Math.round(fs*(n.root?1.45:1.5));
  const font=(st.italic?'italic ':'')+st.weight+' '+fs+'px '+families[st.family][1];
  measure.font=font;
- const lines=[];
- for(const para of n.text.split('\n')){
-  let s='';
-  for(const c of para){
-   if(s&&measure.measureText(s+c).width>250){lines.push(s);s=''}
-   s+=c;
-  }
-  lines.push(s);
- }
+  const minWidth=n.root?164:108,padding=n.root?60:42;
+  const chosenWidth=Number.isFinite(n.width)?limit(n.width,minWidth,1600):null;
+  const lines=wrappedLines(n.text,chosenWidth?Math.max(40,chosenWidth-padding):250);
  const tw=Math.ceil(Math.max(...lines.map(s=>measure.measureText(s).width))),th=lines.length*lh;
- let w=Math.max(n.root?164:108,tw+(n.root?60:42)),h=th+(n.root?35:24);
+  let w=chosenWidth??Math.max(minWidth,tw+padding),h=th+(n.root?35:24);
  switch(st.shape){
   case 'diamond':w=Math.max(w,Math.ceil(1.8*tw+34));h=Math.max(h+16,Math.ceil(2.25*th+14));break;
   case 'ellipse':case 'pill':
@@ -1449,6 +1459,7 @@ function metrics(n){
   case 'io':case 'trapezoid':case 'hex':w=Math.max(w,tw+88);break;
   case 'process':w=Math.max(w,tw+56);break;
  }
+  if(chosenWidth)w=Math.max(chosenWidth,w);
  return {w,h,lh,font,lines,...outline(st.shape,w,h,n.root)};
 }
 // Store a curve parameter and a bounded, signed normal offset, never screen coordinates.
@@ -1960,7 +1971,8 @@ function pasteSelection(value){
  const oldIds=new Set(packet.nodes.map(n=>n.id)),mapIds=new Map();
  const copyNodes=packet.nodes.map(raw=>{
   if(typeof raw.text!=='string'||raw.text.length>600)throw Error();
-  const n={id:id(),x:Number.isFinite(raw.x)?raw.x:0,y:Number.isFinite(raw.y)?raw.y:0,text:raw.text,color:Number.isInteger(raw.color)&&raw.color>=0&&raw.color<palette.length?raw.color:0,root:!!raw.root};
+   const n={id:id(),x:Number.isFinite(raw.x)?raw.x:0,y:Number.isFinite(raw.y)?raw.y:0,text:raw.text,color:Number.isInteger(raw.color)&&raw.color>=0&&raw.color<palette.length?raw.color:0,root:!!raw.root};
+   if(Number.isFinite(raw.width))n.width=limit(raw.width,n.root?164:108,1600);
   setStyle(n,raw.style);mapIds.set(raw.id,n.id);return n;
  });
  const copyEdges=(packet.edges||[]).filter(e=>oldIds.has(e.a)&&oldIds.has(e.b)).map(e=>({id:id(),a:mapIds.get(e.a),b:mapIds.get(e.b),kind:e.kind==='branch'?'branch':'line',arrow:!!e.arrow,...normalizedLabel(e.label)}));
@@ -2483,7 +2495,8 @@ function validateImport(data){
  copy.nodes=m.nodes.map(n=>{
   if(typeof n.id!=='string'||ids.has(n.id)||typeof n.text!=='string'||n.text.length>600||![n.x,n.y].every(x=>Number.isFinite(x)&&Math.abs(x)<1e9)||!Number.isInteger(n.color)||!palette[n.color])throw Error();
   const key=id();ids.set(n.id,key);
-  const item={id:key,x:n.x,y:n.y,text:n.text,color:n.color,root:!!n.root};
+   const item={id:key,x:n.x,y:n.y,text:n.text,color:n.color,root:!!n.root};
+   if(Number.isFinite(n.width))item.width=limit(n.width,item.root?164:108,1600);
   setStyle(item,n.style);
   return item;
  });
@@ -2724,7 +2737,8 @@ function help(){
   ['连线','点「连线」后依次选两个主题，也可把 ＋ 拖到另一个主题。点线可设箭头或删除。'],
   ['连线文字','双击线条或文字直接输入，按 Enter 确认，Shift + Enter 换行。拖动文字可沿线调整，点「居中」回到中点。点文字后选「删字」可保留连线。'],
   ['找回中心','中心主题移出视野后，点画布边缘的方向箭头即可返回。'],
-  ['移动','拖动选中主题会整体移动选中部分，拖动空白平移。按住空格可在任意位置拖动画布。'],
+   ['移动','拖动选中主题会整体移动选中部分，拖动空白平移。按住空格可在任意位置拖动画布。'],
+   ['调整框宽','选中主题后，拖动主题框右侧中部的手柄可调整宽度，文字会按新宽度重排。调整结果会随导图保存。'],
   ['缩放','滚轮或双指缩放，按 0 查看全部，点百分比恢复原始大小。'],
   ['固定连接','选中主题后点「固定连接」，会把相关连线当前的出入边固定下来。未选中时固定整张导图。'],
   ['整理','从中心主题向四面八方做径向整理。选中一部分时只整理选中部分，未选中时整理全图。'],
@@ -2755,7 +2769,7 @@ function finishPointer(e,cancel=false){
   return;
  }
  if(d.pointer!==e.pointerId)return;
- drag=null;stage.classList.remove('grabbing');
+  drag=null;stage.classList.remove('grabbing','resizing');
  const n=nodes.get(d.id),p=point(e);
  if(d.kind==='create-child'&&d.moved){
   if(!cancel){const target=toWorld(p),side=inferSide(n,target);add(d.id,side,target)}
@@ -2776,7 +2790,11 @@ function finishPointer(e,cancel=false){
   }
   refresh();return;
  }
- if(d.kind==='caption'&&d.moved){
+  if(d.kind==='resize'&&!d.moved){choose(d.id);return}
+  if(d.kind==='resize'&&cancel){
+   [model.nodes,model.edges]=JSON.parse(d.before);draw();return
+  }
+  if(d.kind==='caption'&&d.moved){
   lastTap=null;
   if(cancel){d.line.label=d.initial;refresh()}
   else{commit(d.before);refresh()}
@@ -2784,7 +2802,7 @@ function finishPointer(e,cancel=false){
  }
  if(d.moved){
   lastTap=null;
-  if(d.kind==='move')commit(d.before);else dirty(180);
+   if(d.kind==='move'||d.kind==='resize')commit(d.before);else dirty(180);
   floatBar();updateHome();return;
  }
  if(cancel||d.kind==='hand'){floatBar();return}
@@ -2815,7 +2833,7 @@ function multi(){
 stage.addEventListener('pointerdown',e=>{
  if(!model||e.button>2||e.target.closest('textarea'))return;
  e.preventDefault();
- const p=point(e),el=e.target.closest('[data-node]'),key=el?.dataset.node,port=e.target.closest('[data-side]'),wire=e.target.dataset.edge;
+  const p=point(e),el=e.target.closest('[data-node]'),key=el?.dataset.node,resize=e.target.closest('.mm-resize-grip'),port=e.target.closest('[data-side]'),wire=e.target.dataset.edge;
  const caption=e.target.closest('.mm-caption');
  if(editing)editing.end();
  stage.focus({preventScroll:true});stage.setPointerCapture(e.pointerId);pointers.set(e.pointerId,p);
@@ -2830,10 +2848,11 @@ stage.addEventListener('pointerdown',e=>{
   drag={kind:'box',pointer:e.pointerId,p,startScreen:p,startWorld:toWorld(p),moved:false};paintSelectionBox(p,p);return;
  }
  const hand=space||mode==='hand'||e.button===1;
- const kind=hand?'hand':port?'connector':key?(mode==='link'?'target':(e.shiftKey&&mode==='select'?'create-child':'move')):caption&&mode==='select'?'caption':'pan';
+  const kind=resize&&key&&mode==='select'?'resize':hand?'hand':port?'connector':key?(mode==='link'?'target':(e.shiftKey&&mode==='select'?'create-child':'move')):caption&&mode==='select'?'caption':'pan';
  const n=nodes.get(key);
  drag={kind,id:key,edge:wire,side:Number(port?.dataset.side),pointer:e.pointerId,p,view:{...model.view},start:n&&{x:n.x,y:n.y}};
- if(kind==='move'){
+  if(kind==='move'||kind==='resize'){
+   if(kind==='resize')drag.startWidth=layout.get(key)?.w||108;
   const group=selected.has(key)&&selected.size>1?[...selected].filter(k=>nodes.has(k)):[key];
   drag.group=group.map(k=>{const q=nodes.get(k);return {id:k,x:q.x,y:q.y}});
   drag.before=snapshot();
@@ -2856,18 +2875,23 @@ stage.addEventListener('pointermove',e=>{
   pastePoint=null;
   drag.moved=true;context.hidden=true;$('guide').hidden=true;
   if(drag.kind==='target'){drag.kind='connector';drag.linkTool=true}
-  if(drag.kind==='move'&&drag.group.length===1)choose(drag.id);
+   if(drag.kind==='move'&&drag.group.length===1)choose(drag.id);
+   if(drag.kind==='resize'){selected=new Set([drag.id]);selection=drag.id;refresh();stage.classList.add('resizing')}
   if(drag.kind==='caption'){
    choose(drag.edge,true);
    drag.el=Array.from(captions.children).find(el=>el.dataset.edge===drag.edge);
   }
-  if(drag.kind!=='connector')stage.classList.add('grabbing');
+   if(drag.kind!=='connector'&&drag.kind!=='resize')stage.classList.add('grabbing');
  }
  if(drag.kind==='box'){
   paintSelectionBox(drag.startScreen,p);updateBoxSelection(p,drag.startWorld);
  }else if(drag.kind==='create-child'){
   drag.preview=toWorld(p);lines();
- }else if(drag.kind==='move'){
+  }else if(drag.kind==='resize'){
+   const n=nodes.get(drag.id);if(!n)return;
+   n.width=limit(drag.startWidth+dx/z,n.root?164:108,1600);
+   const d=metrics(n);layout.set(n.id,d);renderNode(elements.get(n.id),n,d);place(n);lines();updateHome();
+  }else if(drag.kind==='move'){
   for(const item of drag.group){const n=nodes.get(item.id);if(!n)continue;n.x=item.x+dx/z;n.y=item.y+dy/z;place(n)}
   lines();updateHome();
  }else if(drag.kind==='caption'){
