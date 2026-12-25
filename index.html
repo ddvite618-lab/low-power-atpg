@@ -3288,6 +3288,14 @@ show();
     #page-hzr-ai .hzr-connect { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:18px 0 12px; }
     #page-hzr-ai .hzr-connect label { color:#245866; font-weight:600; }
     #page-hzr-ai .hzr-connect input { flex:1; min-width:230px; border:1px solid #a7c9c5; border-radius:7px; padding:9px 11px; font:14px Consolas,monospace; color:#163d4d; }
+    #page-hzr-ai .hzr-code-paths { margin:16px 0 18px; padding:14px 16px; border:1px solid #c7dfe0; border-radius:10px; background:#f8fcfb; }
+    #page-hzr-ai .hzr-code-paths h2 { margin:0 0 5px; font-size:17px; color:#174b4a; }
+    #page-hzr-ai .hzr-code-paths p { margin:0 0 10px; color:#5b777c; font-size:13px; line-height:1.6; }
+    #page-hzr-ai .hzr-code-path { display:grid; grid-template-columns:180px minmax(0,1fr) auto; gap:8px; align-items:center; padding:7px 0; border-top:1px dashed #d7e6e4; }
+    #page-hzr-ai .hzr-code-path label { color:#245866; font-weight:600; font-size:13px; }
+    #page-hzr-ai .hzr-code-path code { min-width:0; overflow-wrap:anywhere; color:#163d4d; font:12px/1.55 Consolas,monospace; }
+    #page-hzr-ai .hzr-code-path button { border:1px solid #a7c9c5; border-radius:6px; background:#fff; color:#166b66; padding:5px 8px; cursor:pointer; white-space:nowrap; }
+    @media(max-width:560px){#page-hzr-ai .hzr-code-path{grid-template-columns:1fr;gap:4px}#page-hzr-ai .hzr-code-path button{justify-self:start}}
     #page-hzr-ai .hzr-status { font-size:13px; color:#557179; margin:4px 0 14px; }
     #page-hzr-ai .hzr-status[data-state="ok"] { color:#087043; font-weight:600; }
     #page-hzr-ai .hzr-status[data-state="error"] { color:#a64022; }
@@ -3357,6 +3365,8 @@ show();
   page.innerHTML = `
     <h1>hzr的AI助手</h1>
     <div class="hzr-intro"><strong>基于 dzyy vllm-v1 的 Qwen3 推理助手</strong><p>这个页面只提供聊天界面，模型权重和推理代码留在 Ubuntu。先启动 Ubuntu 后端，再在这里输入问题。默认连接本机的 18080 端口。</p></div>
+    <section class="hzr-code-paths" aria-labelledby="hzr-code-heading"><h2 id="hzr-code-heading">本地代码地址</h2><p>这些路径只是源码位置提示，网页不会自动读取、上传或修改本地文件。点击右侧按钮可复制路径。注意，此区域属于公开网页，访问者也能看到这些文字。</p><div class="hzr-code-path"><label>低功耗 ATPG 项目根目录</label><code>D:/BaiduSyncdisk/chiplet+interface论文集，20250812/低功耗ATPG</code><button type="button" data-code-path="D:/BaiduSyncdisk/chiplet+interface论文集，20250812/低功耗ATPG">复制</button></div><div class="hzr-code-path"><label>Ubuntu ATPG 源码</label><code>/home/ubuntu/project/low_power/low_power_research</code><button type="button" data-code-path="/home/ubuntu/project/low_power/low_power_research">复制</button></div><div class="hzr-code-path"><label>思维导图编辑器</label><code>D:/BaiduSyncdisk/chiplet+interface论文集，20250812/低功耗ATPG/work/map_20261218-1000/map.js</code><button type="button" data-code-path="D:/BaiduSyncdisk/chiplet+interface论文集，20250812/低功耗ATPG/work/map_20261218-1000/map.js">复制</button></div><div class="hzr-code-path"><label>网页发布文件</label><code>D:/BaiduSyncdisk/chiplet+interface论文集，20250812/低功耗ATPG/work/map_20261218-1000/site/index.html</code><button type="button" data-code-path="D:/BaiduSyncdisk/chiplet+interface论文集，20250812/低功耗ATPG/work/map_20261218-1000/site/index.html">复制</button></div></section>
+
     <div class="hzr-connect"><label for="hzr-api">Ubuntu 服务地址</label><input id="hzr-api" type="url" spellcheck="false" placeholder="http://127.0.0.1:18080"><button type="button" id="hzr-connect-btn">检查连接</button></div>
     <div class="hzr-status" id="hzr-status" role="status" data-state="idle">尚未检查连接</div>
     <div class="hzr-subtabs" role="tablist" aria-label="AI 助手功能"><button type="button" class="hzr-subtab" id="hzr-chat-tab" role="tab" aria-selected="true">聊天</button><button type="button" class="hzr-subtab" id="hzr-monitor-tab" role="tab" aria-selected="false">显存监视</button></div>
@@ -3393,6 +3403,7 @@ show();
   let base = localStorage.getItem(key) || defaultBase;
   let history = [];
   apiInput.value = base;
+  page.querySelectorAll('[data-code-path]').forEach(button => { button.addEventListener('click', async () => { const value=button.dataset.codePath||''; try { await navigator.clipboard.writeText(value); button.textContent='已复制'; setTimeout(()=>button.textContent='复制',1200); } catch { button.textContent='复制失败'; setTimeout(()=>button.textContent='复制',1200); } }); });
 
   function setStatus(text, state='idle') { status.textContent = text; status.dataset.state = state; }
   async function fetchWithTimeout(url, options={}, timeout=8000) {
