@@ -328,7 +328,7 @@ body.mm-on #sections .switch a{padding:0 17px}
 @media (max-width:540px){#sections .switch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}#sections .switch a{font-size:clamp(10px,2.6vw,13px);padding:0 2px}.cal-days button{min-height:41px;font-size:13px}.cal-weekdays{gap:4px}.cal-days{gap:4px}}
 
 </style><style id="mm-resize-style">.mm-node.resizing{cursor:ew-resize!important}.mm-resize-grip{position:absolute;right:-7px;top:50%;width:14px;height:30px;transform:translateY(-50%);border:1px solid #78bcb1;border-radius:6px;background:repeating-linear-gradient(135deg,#ffffff 0 3px,#78bcb1 3px 5px);box-shadow:0 1px 4px #17374722;opacity:0;z-index:6;cursor:ew-resize;touch-action:none}.mm-node:hover .mm-resize-grip,.mm-node.active .mm-resize-grip{opacity:.78}</style>
-<style id="mm-map-enhancements">.mm-node.resizing{cursor:ew-resize!important}.mm-resize-grip{position:absolute;right:-7px;top:50%;width:14px;height:30px;transform:translateY(-50%);border:1px solid #78bcb1;border-radius:6px;background:repeating-linear-gradient(135deg,#ffffff 0 3px,#78bcb1 3px 5px);box-shadow:0 1px 4px #17374722;opacity:0;z-index:6;cursor:ew-resize;touch-action:none}.mm-node:hover .mm-resize-grip,.mm-node.active .mm-resize-grip{opacity:.78}.mm-frame{display:block;border:2px dashed #5d9f98!important;border-radius:16px!important;background:#e5f5f133!important;box-shadow:0 2px 8px #24455912!important;z-index:0!important;overflow:visible!important}.mm-frame-title{position:absolute;left:14px;top:8px;right:14px;text-align:left;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.mm-frame:after{content:"";position:absolute;left:12px;right:12px;top:34px;border-top:1px solid #8cbdb633;pointer-events:none}.cal-timeline-drag{flex:0 0 auto;width:28px;height:28px;border:1px solid #b9d8d1;border-radius:8px;background:#edf8f5;color:#087a70;cursor:grab;font-weight:900;letter-spacing:-3px;line-height:1}.cal-timeline-drag:active{cursor:grabbing}.cal-timeline-card.dragging{opacity:.52;border-color:#087a70;box-shadow:0 8px 20px #087a7028}</style>
+<style id="mm-map-enhancements">.mm-node.resizing{cursor:ew-resize!important}.mm-resize-grip{position:absolute;right:-7px;top:50%;width:14px;height:30px;transform:translateY(-50%);border:1px solid #78bcb1;border-radius:6px;background:repeating-linear-gradient(135deg,#ffffff 0 3px,#78bcb1 3px 5px);box-shadow:0 1px 4px #17374722;opacity:0;z-index:6;cursor:ew-resize;touch-action:none}.mm-node:hover .mm-resize-grip,.mm-node.active .mm-resize-grip{opacity:.78}.mm-frame{display:block;border:2px solid #1d272c!important;border-radius:8px!important;background:#ffffff22!important;box-shadow:0 2px 8px #1d272c22!important;z-index:0!important;overflow:visible!important}.mm-frame-title{position:absolute;left:14px;top:8px;right:14px;text-align:left;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.mm-frame:after{content:"";position:absolute;left:12px;right:12px;top:34px;border-top:1px solid #1d272c66;pointer-events:none}.cal-timeline-drag{flex:0 0 auto;width:28px;height:28px;border:1px solid #b9d8d1;border-radius:8px;background:#edf8f5;color:#087a70;cursor:grab;font-weight:900;letter-spacing:-3px;line-height:1}.cal-timeline-drag:active{cursor:grabbing}.cal-timeline-card.dragging{opacity:.52;border-color:#087a70;box-shadow:0 8px 20px #087a7028}</style>
 </head>
 <body><nav id="sections" aria-label="项目导航"><div class="nav-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-width="2" stroke="currentColor"><rect width="32" height="32" rx="8" stroke="none" fill="#006b63"/><path stroke="#fff" d="M6 20h6l4-11 4 14 3-8h4"/><circle cx="6" cy="20" r="2" fill="#fff" stroke="none"/></svg>低功耗 ATPG</div><div class="switch"><a id="tab-report" href="#report" aria-controls="page-report" aria-current="page">开题报告</a><a id="tab-plan" href="#plan" aria-controls="page-plan" >项目路线</a><a id="tab-read" href="#read" aria-controls="page-read" >文献阅读</a><a id="tab-quiz" href="#quiz" aria-controls="page-quiz" aria-label="研究方向选择题"><span class="mm-long">研究方向</span>选择题</a><a id="tab-map" href="#map" aria-controls="page-map">思维导图</a><a id="tab-calendar" href="#calendar" aria-controls="page-calendar">日程</a><a id="tab-talks" href="#talks" aria-controls="page-talks">组会汇报</a></div></div></nav>
 <main><div class="topline"><span>低功耗 ATPG　／　2026.12.13</span><div class="act"><button type="button" id="share-site">复制网站链接</button><button type="button" id="project-export">导出项目 ZIP</button><button type="button" id="project-import">导入项目 ZIP</button><button type="button" id="project-auto">设置午夜自动备份</button><input type="file" id="project-file" accept=".zip,application/zip" hidden><button type="button" onclick="window.print()">打印当前页</button></div></div>
@@ -1596,8 +1596,12 @@ function nearestSides(a,b){
   }
   return [side,oppositeSide(side)];
 }
-function sidePoint(n,side){
- const d=layout.get(n.id),s=side||'right',x=n.x+(s==='right'?d.w/2:s==='left'?-d.w/2:0),y=n.y+(s==='bottom'?d.h/2:s==='top'?-d.h/2:0);
+function sidePoint(n,side,edge=null){
+ const d=layout.get(n.id),s=side||'right';
+ const peers=model?.edges?.filter(e=>{if(e.id===edge?.id)return true;const same=e.a===n.id&&e.aSide===s,other=e.b===n.id&&e.bSide===s;return same||other})||[];
+ const index=Math.max(0,peers.findIndex(e=>e.id===edge?.id)),count=Math.max(1,peers.length),span=s==='left'||s==='right'?Math.max(18,Math.min(72,d.h-18)):Math.max(18,Math.min(96,d.w-18));
+ const along=(index-(count-1)/2)*(span/(count+1));
+ const x=n.x+(s==='right'?d.w/2:s==='left'?-d.w/2:along),y=n.y+(s==='bottom'?d.h/2:s==='top'?-d.h/2:along);
  return {x,y,side:s};
 }
 function syncAutoEdges(){
@@ -1610,15 +1614,22 @@ function syncAutoEdges(){
   }
   return changed;
  }
+let routeOffsets=new Map();
+function routeOffset(edge){return routeOffsets.get(edge?.id)||0}
+function routeChannel(axis,base,a,b,edge){
+ const off=routeOffset(edge),step=18, candidates=[base,base+off,base-off,base+off+step,base+off-step,base-off+step,base-off-step];
+ const others=[...nodes.values()].filter(n=>n.id!==a.id&&n.id!==b.id),da=layout.get(a.id),db=layout.get(b.id);
+ const score=value=>{let bad=0;for(const n of others){const d=layout.get(n.id),pad=16;if(axis==='y'){if(n.y-d.h/2-pad<value&&n.y+d.h/2+pad>value){const near=Math.min(Math.abs(n.x-a.x),Math.abs(n.x-b.x));if(near<(da.w+db.w)/2+pad)bad+=1000-near}}else if(n.x-d.w/2-pad<value&&n.x+d.w/2+pad>value){const near=Math.min(Math.abs(n.y-a.y),Math.abs(n.y-b.y));if(near<(da.h+db.h)/2+pad)bad+=1000-near}}return bad+Math.abs(value-base)*.02};return candidates.reduce((best,v)=>score(v)<score(best)?v:best,candidates[0])
+}
 function curve(a,b,target=true,edge=null){
  const u=layout.get(a.id),v=target?layout.get(b.id):{w:0,h:0,inset:0,bottom:0};
  const sa=edge?.aSide||inferSide(a,b),sb=edge?.bSide||oppositeSide(sa);
  if(target&&(['top','bottom'].includes(sa)||['top','bottom'].includes(sb))){
-  const pa=sidePoint(a,sa),pb=sidePoint(b,sb),vertical=sa==='top'||sa==='bottom'||sb==='top'||sb==='bottom';
-  if(vertical){const mid=(pa.y+pb.y)/2;return [pa.x,pa.y,pa.x,mid,pb.x,mid,pb.x,pb.y]}
+  const pa=sidePoint(a,sa,edge),pb=sidePoint(b,sb,edge),vertical=sa==='top'||sa==='bottom'||sb==='top'||sb==='bottom';
+  if(vertical){const mid=routeChannel('y',(pa.y+pb.y)/2,a,b,edge||{});return [pa.x,pa.y,pa.x,mid,pb.x,mid,pb.x,pb.y]}
  }
  if(target&&(['left','right'].includes(sa)||['left','right'].includes(sb))){
-  const pa=sidePoint(a,sa),pb=sidePoint(b,sb),mid=(pa.x+pb.x)/2;
+  const pa=sidePoint(a,sa,edge),pb=sidePoint(b,sb,edge),mid=routeChannel('x',(pa.x+pb.x)/2,a,b,edge||{});
   return [pa.x,pa.y,mid,pa.y,mid,pb.y,pb.x,pb.y];
  }
  const dx=b.x-a.x,dy=b.y-a.y;
@@ -1646,6 +1657,9 @@ function path(e,d,hit=false){
 function lines(){
  updateFrames();
   syncAutoEdges();
+  routeOffsets=new Map();
+  const laneCounts=new Map();
+  for(const e of model.edges){if(!nodes.has(e.a)||!nodes.has(e.b))continue;const a=nodes.get(e.a),b=nodes.get(e.b),axis=Math.abs(b.x-a.x)>=Math.abs(b.y-a.y)?'x':'y',key=axis+'|'+(e.aSide||'')+'|'+(e.bSide||'');const n=laneCounts.get(key)||0;routeOffsets.set(e.id,(n%2===0?1:-1)*Math.ceil((n+1)/2)*14);laneCounts.set(key,n+1)}
  const frag=document.createDocumentFragment(),labels=document.createDocumentFragment();
  for(const e of model.edges){
   const d=curve(nodes.get(e.a),nodes.get(e.b),true,e);
@@ -1660,7 +1674,7 @@ function renderEndpoints(){
  endpoints.replaceChildren();const e=edge();if(!e||mode!=='select'||!nodes.has(e.a)||!nodes.has(e.b))return;
  for(const which of ['a','b']){
   const n=nodes.get(which==='a'?e.a:e.b),d=layout.get(n.id),side=which==='a'?(e.aSide||inferSide(n,nodes.get(e.b))):(e.bSide||oppositeSide(e.aSide||inferSide(nodes.get(e.a),n)));
-  const p=toScreen(sidePoint(n,side)),b=create('button','mm-endpoint','');b.type='button';b.title='拖动调整'+(which==='a'?'起点':'终点')+'连接边';b.setAttribute('aria-label',b.title);b.dataset.which=which;b.style.left=p.x+'px';b.style.top=p.y+'px';
+  const p=toScreen(sidePoint(n,side,e)),b=create('button','mm-endpoint','');b.type='button';b.title='拖动调整'+(which==='a'?'起点':'终点')+'连接边';b.setAttribute('aria-label',b.title);b.dataset.which=which;b.style.left=p.x+'px';b.style.top=p.y+'px';
   b.addEventListener('pointerdown',ev=>startEndpoint(ev,e,which));endpoints.append(b);
  }
 }
@@ -3127,6 +3141,7 @@ show();
 
 
 
+
 </script><script>
 (() => {
  'use strict';
@@ -3791,6 +3806,7 @@ show();
  'use strict';
  const READING='lp-atpg-reading-v1:', CALENDAR='lp-atpg-calendar-v1', MAPDB='lp-atpg-mindmaps-v1', BACKDB='lp-atpg-backup-v1';
  const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder();
+ const notify=(...args)=>{if(typeof toast==='function')toast(...args)};
  const b64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)};
  const from64=s=>{const x=atob(s),a=new Uint8Array(x.length);for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a};
  const crcTable=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -3817,7 +3833,7 @@ show();
    const actions=document.createElement('div');actions.className='project-restore-actions';const cancel=document.createElement('button');cancel.type='button';cancel.textContent='取消';const applyButton=document.createElement('button');applyButton.type='submit';applyButton.className='primary';applyButton.textContent='开始恢复';actions.append(cancel,applyButton);form.append(actions);dialog.append(title,intro,form);document.body.append(dialog);
    const finish=value=>{if(dialog.open)dialog.close();dialog.remove();resolve(value)};
    cancel.onclick=()=>finish(null);dialog.addEventListener('cancel',ev=>{ev.preventDefault();finish(null)});dialog.addEventListener('close',()=>{if(document.body.contains(dialog)){dialog.remove();resolve(null)}});
-   form.addEventListener('submit',ev=>{ev.preventDefault();const value={reading:boxes.reading.checked,map:boxes.map.checked,calendar:boxes.calendar.checked};if(!Object.values(value).some(Boolean)){toast('请至少选择一项要恢复的内容');return}finish(value)});
+   form.addEventListener('submit',ev=>{ev.preventDefault();const value={reading:boxes.reading.checked,map:boxes.map.checked,calendar:boxes.calendar.checked};if(!Object.values(value).some(Boolean)){notify('请至少选择一项要恢复的内容');return}finish(value)});
    if(dialog.showModal)dialog.showModal();else{const value={reading:true,map:true,calendar:true};dialog.remove();resolve(value)}
   })
  }
@@ -3830,7 +3846,7 @@ show();
   if(choices.map){const db=await openDB(MAPDB,1,d=>{if(!d.objectStoreNames.contains('maps'))d.createObjectStore('maps',{keyPath:'id'});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta')});const tx=db.transaction(['maps','meta'],'readwrite');tx.objectStore('maps').clear();tx.objectStore('meta').clear();for(const m of bundle.maps)tx.objectStore('maps').put(m);if(bundle.last)tx.objectStore('meta').put(bundle.last,'last');await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error)});db.close()}
   location.reload()
  }
- async function importProject(file){try{const raw=unzip(await file.arrayBuffer()).get('low-power-atpg/project.json');if(!raw)throw Error();const bundle=JSON.parse(dec.decode(raw)),choices=await restorePrompt(bundle);if(!choices)return;await apply(bundle,choices)}catch(error){if(error?.message!=='cancelled')toast('ZIP 导入失败，请选择本网站导出的项目备份')}}
+ async function importProject(file){try{const raw=unzip(await file.arrayBuffer()).get('low-power-atpg/project.json');if(!raw)throw Error();const bundle=JSON.parse(dec.decode(raw)),choices=await restorePrompt(bundle);if(!choices)return;await apply(bundle,choices)}catch(error){if(error?.message!=='cancelled')notify('ZIP 导入失败，请选择本网站导出的项目备份')}}
  function localDay(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`}
   function downloadBlob(blob,name){
    const url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -3851,22 +3867,22 @@ show();
    if(auto)return blob;
    const stamp=new Date(Date.now()+28800000).toISOString().slice(0,16).replace(/[-:]/g,'').replace('T','-'),name='低功耗atpg项目_'+stamp+'.zip';
    const started=downloadBlob(blob,name);
-   toast(started?'ZIP 已发送到浏览器默认下载文件夹。若未出现文件，请点击页面下方的“点击下载 ZIP 文件”。':'请点击页面下方的“点击下载 ZIP 文件”保存到下载文件夹。');
+   notify(started?'ZIP 已发送到浏览器默认下载文件夹。若未出现文件，请点击页面下方的“点击下载 ZIP 文件”。':'请点击页面下方的“点击下载 ZIP 文件”保存到下载文件夹。');
   }
  async function backupDB(){return openDB(BACKDB,1,d=>{if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta')})}
- async function chooseDir(){if(!window.showDirectoryPicker){toast('当前浏览器不支持自动写入文件夹，请使用手动导出');return}try{const h=await showDirectoryPicker({id:'low-power-atpg'});if(h.requestPermission&&await h.requestPermission({mode:'readwrite'})!=='granted')throw Error();const db=await backupDB(),tx=db.transaction('meta','readwrite');tx.objectStore('meta').put(h,'directory');await new Promise((r,j)=>{tx.oncomplete=r;tx.onabort=()=>j(tx.error)});db.close();toast('已设置自动备份文件夹，午夜后打开网页会检查备份');}catch{toast('未设置自动备份文件夹')}}
+ async function chooseDir(){if(!window.showDirectoryPicker){notify('当前浏览器不支持自动写入文件夹，请使用手动导出');return}try{const h=await showDirectoryPicker({id:'low-power-atpg'});if(h.requestPermission&&await h.requestPermission({mode:'readwrite'})!=='granted')throw Error();const db=await backupDB(),tx=db.transaction('meta','readwrite');tx.objectStore('meta').put(h,'directory');await new Promise((r,j)=>{tx.oncomplete=r;tx.onabort=()=>j(tx.error)});db.close();notify('已设置自动备份文件夹，午夜后打开网页会检查备份');}catch{notify('未设置自动备份文件夹')}}
  async function dailyBackupOnOpen(){
   const now=new Date();
   if(now.getHours()===0&&now.getMinutes()<5)return false;
   const today=localDay(now),db=await backupDB(),h=await get(db,'meta','directory');db.close();
   if(!h)return false;
-  if(h.queryPermission&&await h.queryPermission({mode:'readwrite'})!=='granted'){toast('今天尚未自动备份，请点击“设置午夜自动备份”重新授权文件夹');return false}
+  if(h.queryPermission&&await h.queryPermission({mode:'readwrite'})!=='granted'){notify('今天尚未自动备份，请点击“设置午夜自动备份”重新授权文件夹');return false}
   const f=await h.getFileHandle('低功耗atpg-自动备份.zip',{create:true});
   const w=await f.createWritable();await w.write(await exportProject(true));await w.close();
-  const saved=await backupDB(),tx=saved.transaction('meta','readwrite');tx.objectStore('meta').put(today,'lastAutoDay');await new Promise((r,j)=>{tx.oncomplete=r;tx.onabort=()=>j(tx.error)});saved.close();toast('已检查并完成今天的午夜自动备份');return true
+  const saved=await backupDB(),tx=saved.transaction('meta','readwrite');tx.objectStore('meta').put(today,'lastAutoDay');await new Promise((r,j)=>{tx.oncomplete=r;tx.onabort=()=>j(tx.error)});saved.close();notify('已检查并完成今天的午夜自动备份');return true
  }
- function timer(){const now=new Date(),next=new Date(now);next.setHours(0,5,0,0);if(next<=now)next.setDate(next.getDate()+1);setTimeout(()=>{dailyBackupOnOpen().catch(()=>toast('自动备份未写入，请重新设置文件夹或手动导出'));timer()},Math.max(1000,next-now))}
- function init(){const ex=$('project-export'),im=$('project-import'),file=$('project-file'),dir=$('project-auto');if(!ex)return;ex.onclick=()=>exportProject(false).catch(()=>toast('导出失败，请先保存当前数据'));im.onclick=()=>file.click();file.onchange=()=>{const f=file.files[0];file.value='';if(f)importProject(f)};dir.onclick=chooseDir;dailyBackupOnOpen().catch(()=>toast('今天的自动备份检查失败，请重试'));document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailyBackupOnOpen().catch(()=>{})});timer()}
+ function timer(){const now=new Date(),next=new Date(now);next.setHours(0,5,0,0);if(next<=now)next.setDate(next.getDate()+1);setTimeout(()=>{dailyBackupOnOpen().catch(()=>notify('自动备份未写入，请重新设置文件夹或手动导出'));timer()},Math.max(1000,next-now))}
+ function init(){const ex=$('project-export'),im=$('project-import'),file=$('project-file'),dir=$('project-auto');if(!ex)return;ex.onclick=()=>exportProject(false).catch(()=>notify('导出失败，请先保存当前数据'));im.onclick=()=>file.click();file.onchange=()=>{const f=file.files[0];file.value='';if(f)importProject(f)};dir.onclick=chooseDir;dailyBackupOnOpen().catch(()=>notify('今天的自动备份检查失败，请重试'));document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailyBackupOnOpen().catch(()=>{})});timer()}
  window.lpAtpgProject={exportProject,importProject};init();
 })();
 
