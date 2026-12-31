@@ -4687,12 +4687,21 @@ label{font-size:12px;color:var(--muted);min-width:0}
 #meta{margin:7px 0;font-weight:600}
 .legend{margin:8px 0 12px;font-size:13px}
 .dot{display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:4px}
-.good{color:#006541!important}.bad{color:#a92c32!important}.tie{color:#5d7482}
+.good{color:#006541!important}.warn{color:#785300!important}.bad{color:#a92c32!important}.tie{color:#5d7482}
+.mark,.checks span{font-size:12px;font-weight:670;border-radius:5px;padding:2px 6px}
+.mark.good,.checks .good{background:#d7f4e3}
+.mark.warn,.checks .warn{background:#fff0aa}
+.mark.bad,.checks .bad{background:#ffe4e1}
+.checks{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+.lostnote{font-weight:700;color:#a32323;background:#ffe2e0;border-radius:5px;padding:2px 4px}
+.grade{font-size:12px;font-weight:720;display:block;margin:3px 0}
+.cell .delta{background:#ffffffd9;padding:0 3px;border-radius:4px}
 .scroller{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px;max-height:min(80vh,1050px);scrollbar-color:#8bb5bb #e9f0f1}
 table{border-spacing:0;width:100%;font-size:13px;text-align:left}
 th,td{border-bottom:1px solid #e0eaed;padding:6px;vertical-align:middle}
 th{background:#eff5f7;color:#284759;font-weight:650}
 thead th{position:sticky;top:0;z-index:2;text-align:center}
+#grids thead th:not(.left){min-width:91px;white-space:nowrap}
 tbody tr:last-child>*{border-bottom:none}
 th.left{width:265px;min-width:232px;text-align:left;padding:9px 12px;position:sticky;left:0;background:#f6f9fa;z-index:1;border-right:1px solid var(--line)}
 thead .left{z-index:3;background:#eaf2f4}
@@ -4701,6 +4710,7 @@ th.left strong{display:block;font-size:14px}
 th.left small{font-size:12px;font-weight:500}
 .cell{width:100%;padding:8px 6px;min-width:109px;line-height:1.5;text-align:left;color:#153a4b;display:block;border-radius:9px;border:1px solid #cadde8;background:#f2f8fc}
 .cell.good{background:#e7f6ed;border-color:#b4e1c4}
+.cell.warn{background:#fff4bd;border-color:#dfbf46}
 .cell.bad{background:#fff0ef;border-color:#f2c7c4}
 .cell.tie{background:#f7f9fa;border-color:#d5e0e4}
 .cell .big{font-size:16px;font-weight:720}
@@ -4709,7 +4719,7 @@ th.left small{font-size:12px;font-weight:500}
 .result{display:flex;gap:4px;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
 .mini{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .mini i{font-style:normal;font-size:11px;font-weight:700;line-height:1.4}
-.good .mini,.bad .mini{background:#ffffffbd;border-radius:4px;padding:2px 4px}
+.good .mini,.warn .mini,.bad .mini{background:#ffffffbd;border-radius:4px;padding:2px 4px}
 .section{margin-top:23px}
 .section h3 span{font-size:13px;color:#547480;font-weight:500}
 .flow{font-size:12px;margin-top:5px;gap:4px;font-weight:500}
@@ -4761,6 +4771,12 @@ root.innerHTML=`<style>${css}
 #bars .measure{background:#e9eff2;display:block;height:13px;border-radius:4px;overflow:hidden}
 #bars .measure i{display:block;height:100%;background:#396592;border-radius:4px}
 #bars .gain i{background:#128b74}
+#bars .partial i{background:#e6ae16}
+#summaryRate{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:8px 0 10px;font-size:13px}
+#summaryRate .mark{min-height:30px;padding:3px 9px;border:1px solid transparent;font-weight:700}
+#brief .stat span{color:#416272;font-size:12px}
+#brief .stat{white-space:normal}
+#bars .flag{white-space:nowrap}
 #bars .loss i{background:#d96959}
 #bars .flat i{background:#90a4aa}
 #bars strong,#bars .delta,#bars .flag{text-align:right}
@@ -4782,7 +4798,11 @@ root.innerHTML=`<style>${css}
 #brief .stat b{font-size:20px}
 #brief .stat b small{font-size:12px}
 #brief .stats{gap:5px}
-#bars button{grid-template-columns:minmax(68px,1fr) auto minmax(65px,auto) minmax(57px,auto);gap:1px 4px;padding:2px 0;font-size:12px}
+#bars button{grid-template-columns:minmax(68px,1fr) auto minmax(57px,auto) minmax(63px,auto);gap:1px 4px;padding:2px 0;font-size:12px}
+#brief .stat span{font-size:11px}
+#summaryRate{font-size:12px}
+#summaryRate>span{flex-basis:100%}
+#summaryRate .mark{padding:3px 5px;font-size:11px}
 #bars .measure{height:6px;grid-column:1/-1;grid-row:2}
 #bars strong{font-size:13px}
 #bars .flag{font-size:11px}
@@ -4800,9 +4820,10 @@ root.innerHTML=`<style>${css}
 <section id="Grid"><section id="brief" aria-label="实验概览">
 <div class="bar"><b id="sample"></b><button id="jump" class="link">查看完整矩阵 ↓</button></div>
 <div class="stats">
-<button class="stat" id="whole" aria-label="查看完整序列">完整序列达标<b></b></button>
-<button class="stat" id="distinct" aria-label="查看保序去重后的结果">去重后达标<b></b></button>
+<button class="stat" id="whole" aria-label="查看完整序列">完整序列 · 绿<b></b><span></span></button>
+<button class="stat" id="distinct" aria-label="查看保序去重后的结果">去重后 · 绿<b></b><span></span></button>
 <div class="stat" id="retain">保留原检出<b></b></div></div>
+<div id="summaryRate" aria-live="polite"></div>
 <div class="pair">
 <div class="bar"><h3>五种选点方法对比</h3>
 <div class="views"><select id="which" aria-label="对比电路和引擎"></select><select id="budget" aria-label="每个 FFR 的点数"></select><select id="measure" aria-label="对比指标"></select></div></div>
@@ -4813,10 +4834,10 @@ root.innerHTML=`<style>${css}
 <label>实验范围<select id="scope"><option value="all">全部实验</option><option value="original">首批 111 组</option><option value="extension">新增选点 + 原版</option><option hidden value="custom">自选 + 原版</option></select></label>
 <label>电路<select id="chip">${opt({all:'全部电路',...Object.fromEntries(chips.map(c=>[c,c]))})}</select></label>
 <label>ATPG 引擎<select id="engine">${opt({all:'两种引擎',...engines})}</select></label>
-<label>着色与主数值<select id="goal"><option value="all">综合判定 · 显示 H</option>${opt(Object.fromEntries([...new Set([...core,...lower,...up,'K','mean_K','gate_fraction','calls','reviews','retry','sat_gained','x_pct','base_nrmse','nrmse','r2','peak_nrmse','recall','fpr','vif_finite','vif_infinite','proxy_s'])].map(k=>[k,names[k]])))}</select></label>
-<label>序列口径<select id="protocol"><option value="full">完整序列</option><option value="unique">保序去重</option></select></label><button id="reset">重置</button></div>
+<label>格内主指标<select id="goal"><option value="all">区域峰值 H（默认）</option>${opt(Object.fromEntries([...new Set([...core,...lower,...up,'K','mean_K','gate_fraction','calls','reviews','retry','sat_gained','x_pct','base_nrmse','nrmse','r2','peak_nrmse','recall','fpr','vif_finite','vif_infinite','proxy_s'])].filter(k=>k!=='H').map(k=>[k,names[k]])))}</select></label>
+<label>序列口径<select id="protocol"><option value="full">完整序列</option><option value="unique">保序去重</option></select></label><label>综合颜色<select id="grade"><option value="all">全部颜色</option><option value="good">绿色 4–5 项</option><option value="perfect">仅 5 项全过</option><option value="warn">黄色 3 项</option><option value="bad">红色 0–2 项</option><option value="lost">有漏检</option></select></label><button id="reset">重置</button></div>
 <div id="meta" aria-live="polite"></div><div id="rule" class="hint"></div>
-<div class="legend"><span><i class="dot" style="background:#14714d"></i>优于原版</span><span><i class="dot" style="background:#be4949"></i>未优于</span><span>蓝色为基线，灰色为无可比值</span></div>
+<div class="legend"><span class="mark bad">红 ≤40% · 0–2 项</span><span class="mark warn">黄 &gt;40% 且 &lt;70% · 3 项</span><span class="mark good">绿 ≥70% · 4–5 项</span><span>蓝色为原版，单项无记录显示 —</span></div>
 <div class="minor">点击数字看完整指标和差值，点击架构看流程。H 区域峰值，P 全局峰值，A 总活动，N 向量数。小箭头表示数值方向。窄屏可在表内左右滑动。</div><div id="grids"></div></section>
 <section id="Build" hidden></section><section id="Refs" hidden></section>
 <dialog id="dlg"><div class="bar"><h3 id="title"></h3><button id="close">关闭 ×</button></div><div id="inside"></div></dialog></section>`;
@@ -4829,17 +4850,29 @@ const direction=(r,b,k)=>{let v=diff(r[k],b[k]);return v==null?0:Math.sign(v)*(l
 const cls=n=>n>0?'good':n<0?'bad':'tie';
 const arrow=n=>n==null?'—':n>0?'↑':n<0?'↓':'＝';
 const pct=(x,y)=>(!y||x==null)?'—':arrow(x-y)+(x===y?'':Math.abs((x-y)/y*100).toFixed(2)+'%');
-const score=(r,b,k)=>{
- if(r.mode==='raw')return 'base';
- if(!b)return 'tie';
- if(k==='all')return r.lost===0&&r.H<b.H&&r.P<=b.P&&r.A<=b.A&&r.N<=b.N?'good':'bad';
- if(diff(r[k],b[k])==null||(!lower.has(k)&&!up.has(k)))return 'tie';
- return r.lost===0&&direction(r,b,k)>0?'good':'bad'
-};
+const gradeByRatio=(passed,total)=>100*passed<=40*total?'bad':100*passed<70*total?'warn':'good';
+const colorName={base:'原版',bad:'红',warn:'黄',good:'绿'};
+const passNames=['原检出全保留','H 降低','P 不增','A 不增','N 不增'];
+const failNames=['原版有漏检','H 未降','P 增加','A 增加','N 增加'];
+function assess(r,b){
+ if(r.mode==='raw')return {tag:'base',label:'原版',miss:'',rate:'',count:'',checks:[]};
+ const checks=[r.lost===0,r.H<b.H,r.P<=b.P,r.A<=b.A,r.N<=b.N];
+ const count=checks.filter(Boolean).length,total=checks.length,rate=100*count/total;
+ const tag=gradeByRatio(count,total);
+ const miss=failNames.filter((_,i)=>!checks[i]).join('、');
+ return {checks,count,rate,tag,miss,label:count+'/'+total+' · '+rate+'%'};
+}
+const score=(r,b)=>assess(r,b).tag;
+function breakdown(r,b){
+ const g=assess(r,b);
+ if(g.tag==='base')return '';
+ return '<div class="checks">'+g.checks.map((ok,i)=>'<span class="'+(ok?'good':'bad')+'">'+(ok?'✓ '+passNames[i]:'× '+failNames[i])+'</span>').join('')+'</div>';
+}
 function reason(r,b){
  if(r.mode==='raw')return '同电路同引擎的原始参照，无 AI、无观察、无反馈。';
+ const g=assess(r,b);
  const why=[r.lost?'漏掉原版 '+r.lost+' 个故障':'',r.H>=b.H?'H 未下降':'',...['P','A','N'].map(k=>r[k]>b[k]?k+' 增加 '+fmt(r[k]-b[k]):'')].filter(Boolean);
- return why.length?'综合未达标 · '+why.join('，'):'综合达标 · 原检出全部保留，H 降低且 P、A、N 均未增加。'
+ return colorName[g.tag]+' · '+g.label+(why.length?'　未通过 '+why.join('，'):'　五项全部通过')
 }
 function steps(r,detail=false){
  const E=engines[r.engine],f=['feedback','fixed_fb','no_search','fixed_local'].includes(r.mode),a=['feedback','adaptive','no_search'].includes(r.mode);
@@ -4856,12 +4889,12 @@ function rowTitle(r){
 function idLabel(r){return (r.batch==='original'?'首批 ':r.batch==='custom'?'自选 ':r.selector.toUpperCase()+' ')+String(r.num).padStart(3,'0')}
 function cell(r){
  if(!r)return '<td>—</td>';
- const k=$('goal').value,base=baseline(r),v=project(r),b=project(base),m=k==='all'?'H':k,shade=score(v,b,k);
- const change=shade==='base'?'基线':m==='fc'||m==='ufp'?arrow(diff(v[m],b[m]))+Math.abs(v[m]-b[m]).toFixed(2)+'pp':pct(v[m],b[m]);
+ const k=$('goal').value,base=baseline(r),v=project(r),b=project(base),m=k==='all'?'H':k,g=assess(v,b),shade=g.tag;
+ const change=shade==='base'?'基线':b[m]==null||v[m]==null?'—':m==='fc'||m==='ufp'?arrow(diff(v[m],b[m]))+Math.abs(v[m]-b[m]).toFixed(2)+'pp':pct(v[m],b[m]);
  const mini=shade==='base'?'':`<div class="mini">${core.map(t=>`<i class="${cls(direction(v,b,t))}">${short[t]}${arrow(diff(v[t],b[t]))}</i>`).join('')}</div>`;
  shown.push(r);
  const title=[idLabel(r),r.circuit,engines[r.engine],sels[r.selector]||'',modes[r.mode],layouts[r.layout]||'',names[m],fmt(v[m]),reason(v,b)].join(' · ');
- return `<td><button data-id="${r.id}" class="cell ${shade}" title="${title}" aria-label="${title}"><span class="result"><span class="big">${m==='H'?'H ':''}${fmt(v[m])}</span><span class="pct">${change}</span></span><span class="small">P ${fmt(v.P)} · N ${fmt(v.N)}</span><span class="small">A ${fmt(v.A)}${r.K?' · K '+r.K:''}</span>${mini}<span class="small">${shade==='base'?'检出 '+r.detected+'/'+r.faults:shade==='good'?'✓ 优于原版':shade==='bad'?'× 未优于':'无可比值'}${r.missing_pre?' · 补救前漏 '+r.missing_pre:''}</span></button></td>`
+ return `<td><button data-id="${r.id}" class="cell ${shade}" data-passed="${g.count}" data-rate="${g.rate}" title="${title}" aria-label="${title}"><span class="result"><span class="big">${m==='H'?'H ':''}${fmt(v[m])}</span><span class="pct delta ${cls(direction(v,b,m))}">${change}</span></span><span class="small">P ${fmt(v.P)} · N ${fmt(v.N)}</span><span class="small">A ${fmt(v.A)}${r.K?' · K '+r.K:''}</span>${mini}<span class="grade">${shade==='base'?'检出 '+r.detected+'/'+r.faults:g.label}</span>${shade==='base'?'':'<span class="small">'+(g.miss||'五项全过')+'</span>'}${r.lost?'<span class="lostnote">漏检 '+r.lost+' 个</span>':r.missing_pre?'<span class="small">补救前漏 '+r.missing_pre+'</span>':''}</button></td>`
 }
 function block(label,subtitle,list,uniform){
  if(!list.length)return '';
@@ -4881,9 +4914,17 @@ function render(){
  for(let o of $('goal').options)o.disabled=dedup&&!eligible.includes(o.value);
  if($('goal').selectedOptions[0].disabled){$('goal').value='all';return render()}
  view=data.filter(r=>(scope==='all'||r.batch===scope||r.mode==='raw')&&['chip','engine'].every(i=>val(i)==='all'||r[i==='chip'?'circuit':'engine']===val(i)));
- const mods=view.filter(r=>r.mode!=='raw'),win=mods.filter(r=>score(project(r),project(baseline(r)),goal)==='good').length;
- $('meta').textContent=data.length?'显示 '+view.length+' 组　·　原版 '+(view.length-mods.length)+'　·　改动 '+mods.length+'　·　优于原版 '+win+'　·　'+(goal==='all'?'综合判定':names[goal]):'当前浏览器尚未载入实验明细';
- $('rule').textContent=(goal!=='all'&&!up.has(goal)&&!lower.has(goal)?'此项缺少可比的原版指标，只显示各组数值，灰色不判优劣。':goal==='all'?'综合绿色要求原版检出的故障全部保留，H 严格降低，P、A、N 均不增加。耗时另列。':'单项绿色要求原版检出全部保留，且「'+names[goal]+'」严格'+(up.has(goal)?'提高':'降低')+'。')+' 均与同电路、同引擎的原版比较。'+(dedup?'去重仅重算 H、P、A、N，时间仍为原运行值。':'');
+ const pick=val('grade');
+ if(pick!=='all')view=view.filter(r=>{
+   if(r.mode==='raw')return true;
+   const g=assess(project(r),project(baseline(r)));
+   return pick==='perfect'?g.count===g.checks.length:pick==='lost'?r.lost>0:g.tag===pick
+ });
+ const mods=view.filter(r=>r.mode!=='raw');
+ const tallies={good:0,warn:0,bad:0,perfect:0};
+ for(const r of mods){const g=assess(project(r),project(baseline(r)));tallies[g.tag]++;if(g.count===g.checks.length)tallies.perfect++}
+ $('meta').textContent=data.length?'显示 '+view.length+' 组 · 原版 '+(view.length-mods.length)+' · 绿 '+tallies.good+'（全过 '+tallies.perfect+'） · 黄 '+tallies.warn+' · 红 '+tallies.bad:'当前浏览器尚未载入实验明细';
+ $('rule').textContent='和同电路、同引擎的原版比较，每项 1 分。保留原检出、H 降低、P 不增、A 不增、N 不增。底色按五项总分，主指标只影响格内数值。'+(dedup?'保序去重后重算 H、P、A、N，时间仍为原运行值。':'');
  shown=[];
  let html=block('01　原始 ATPG','无 AI · 无反馈',view.filter(r=>r.mode==='raw'),false);
  html+=block('02　工程对照','无学习选点',view.filter(r=>r.mode!=='raw'&&r.layout==='-'),false);
@@ -4923,8 +4964,8 @@ function explain(r,only=false){
   return body?`<details ${i<2?'open':''}><summary>${title}</summary><div style="overflow:auto"><table><thead><tr><th>指标</th><th>原版</th><th>本组</th><th>变化</th></tr></thead><tbody>${body}</tbody></table></div></details>`:''
  }).join('');
  const better=core.filter(k=>direction(v,b,k)>0&&k!=='new'&&k!=='fc_imp'&&k!=='pc_red');
- modal(idLabel(r)+' · '+r.circuit+' · '+(de?'保序去重':'完整序列'),head+`<p class="outcome ${orig?'':score(v,b,'all')}"><b>${reason(v,b)}</b></p>${!orig?'<p class="minor">改善项　'+(better.filter(k=>!de||!['pattern_bits','p95','toggles','avg','max_t','area_hits'].includes(k)).map(k=>names[k]).join('、')||'无')+'</p>':''}
- <p class="minor">${de?'核心 H、P、A、N 已换成去重结果，其余统计保留完整序列。':''}变化以本组减原版计算，箭头表示升降，绿字表示有利。— 表示无记录、不适用或分母为零。运行时间含验证，不含训练。${r.engine==='ocas'?'原版时间还包含导出核对。':''}</p><details><summary>展开架构与执行流程</summary>${process}</details>${lines}<details><summary>原始记录字段 · 完整序列</summary><pre id="rowJson"></pre></details><div class="strip">${r.layout==='-'?'':'<button class="primary" id="reuse">在搭建区使用此配置</button>'}<button id="seeRefs">查看指标定义</button></div>`);
+ modal(idLabel(r)+' · '+r.circuit+' · '+(de?'保序去重':'完整序列'),head+`<p class="outcome ${orig?'':score(v,b,'all')}"><b>${reason(v,b)}</b></p>${breakdown(v,b)}${v.lost?'<p class="lostnote">原检出有损失，未通过故障保留要求。</p>':''}${!orig?'<p class="minor">改善项　'+(better.filter(k=>!de||!['pattern_bits','p95','toggles','avg','max_t','area_hits'].includes(k)).map(k=>names[k]).join('、')||'无')+'</p>':''}
+ <p class="minor">${de?'核心 H、P、A、N 已换成去重结果，其余统计保留完整序列。':''}变化以本组减原版计算，箭头表示升降，差值绿字表示变好，灰字表示持平或无方向。— 表示无记录、不适用或分母为零。运行时间含验证，不含训练。${r.engine==='ocas'?'原版时间还包含导出核对。':''}</p><details><summary>展开架构与执行流程</summary>${process}</details>${lines}<details><summary>原始记录字段 · 完整序列</summary><pre id="rowJson"></pre></details><div class="strip">${r.layout==='-'?'':'<button class="primary" id="reuse">在搭建区使用此配置</button>'}<button id="seeRefs">查看指标定义</button></div>`);
  $('rowJson').textContent=JSON.stringify(r,null,2);
  if($('reuse'))$('reuse').onclick=()=>{$('dlg').close();use(r);tab('Build')};
  $('seeRefs').onclick=()=>{$('dlg').close();tab('Refs')}
@@ -4932,12 +4973,12 @@ function explain(r,only=false){
 $('grids').onclick=e=>{const t=e.target.closest('button');if(t?.dataset.setup){const [s,l]=t.dataset.setup.split(' ');$('M1').value=s;$('M2').value=l;update();tab('Build');return}if(t)explain(byID.get(+(t.dataset.id??t.dataset.flow)),!!t.dataset.flow)};
 $('close').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg')&&e.clientX<$('dlg').getBoundingClientRect().left)$('dlg').close()};
-for(const id of ['scope','chip','engine','goal','protocol'])$(id).onchange=render;
-$('reset').onclick=()=>{for(const id of ['scope','chip','engine','goal','protocol'])$(id).selectedIndex=0;render()};
+for(const id of ['scope','chip','engine','goal','protocol','grade'])$(id).onchange=render;
+$('reset').onclick=()=>{for(const id of ['scope','chip','engine','goal','protocol','grade'])$(id).selectedIndex=0;render()};
 const stamp=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date()).replaceAll('-','').replace(' ','-').replace(':','');
 $('csv').onclick=()=>{
- const csv=[['批次编号','电路','引擎','选点','模式','分布','口径','着色','综合判定',...Object.keys(names).flatMap(k=>[names[k],names[k]+' 原版',names[k]+' 差值'])]];
- for(const r of shown){const x=project(r),b=project(baseline(r));csv.push([idLabel(r),r.circuit,engines[r.engine],sels[r.selector]||'无',modes[r.mode],layouts[r.layout]||'无',$('protocol').selectedOptions[0].textContent,score(x,b,$('goal').value),score(x,b,'all'),...Object.keys(names).flatMap(k=>[x[k],b[k],typeof x[k]==='number'&&typeof b[k]==='number'?+(x[k]-b[k]).toFixed(9):null])])}
+ const csv=[['批次编号','电路','引擎','选点','模式','分布','口径','综合颜色','达标项数','达标率 %','未通过项',...passNames,...Object.keys(names).flatMap(k=>[names[k],names[k]+' 原版',names[k]+' 差值'])]];
+ for(const r of shown){const x=project(r),b=project(baseline(r)),g=assess(x,b);csv.push([idLabel(r),r.circuit,engines[r.engine],sels[r.selector]||'无',modes[r.mode],layouts[r.layout]||'无',$('protocol').selectedOptions[0].textContent,colorName[g.tag],g.count,g.rate,g.miss,...(g.tag==='base'?passNames.map(()=>null):g.checks.map(ok=>ok?'通过':'未过')),...Object.keys(names).flatMap(k=>[x[k],b[k],typeof x[k]==='number'&&typeof b[k]==='number'?+(x[k]-b[k]).toFixed(9):null])])}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.download='同引擎原版对照_'+stamp()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 };
 
@@ -4993,7 +5034,7 @@ $('default').onclick=()=>{for(const [id,,,v] of modules)$(id).value=v;$('device'
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copymsg').textContent='　已复制'}catch{const range=document.createRange();range.selectNodeContents($('cmd'));const s=getSelection();s.removeAllRanges();s.addRange(range);$('copymsg').textContent='　命令已选中，可手动复制'}};
 $('Refs').innerHTML=`<div class="section"><h3>先看能否保留故障，再看代价</h3>
 <div class="hint">原版 raw 共 6 组。每个引擎和电路各有唯一基线。首批另有 PodemQuest G1 共 3 组，双引擎保留前值共 6 组，层次 GNN 方案 96 组。新增的 4 种 M1 各有 24 组，仅比较自适应反馈模式。首批和新增使用种子 0，各配置运行一次。</div>
-<p>红绿只与同电路、同引擎的原版比较。所有相对变化用（本组 − 原版）÷ 原版，差值写成方向和绝对幅度。覆盖率差用百分点 pp。相同不算改进。G1 用于部分内部搜索阈值，表格仍以原版为参照。</p>
+<p>综合颜色只与同电路、同引擎的原版比较。达标率为通过项数除以 5。≤40% 红，超过 40% 且低于 70% 黄，≥70% 绿。绿包含 4 项和 5 项，验收时应单独检查漏检和五项全过数量。所有相对变化用（本组 − 原版）÷ 原版，差值写成方向和绝对幅度。覆盖率差用百分点 pp。相同不算下降。P、A、N 持平可得分，H 持平不得分。G1 用于部分内部搜索阈值，表格仍以原版为参照。</p>
 <details open><summary>本项目 · 活动与验收</summary>
 <p>初始为全零主输入对应的稳定状态。每一步把翻转门的权重 1 + 扇出引脚数相加。H 为所有逻辑区域和时刻的最大值，P 为单步全局最大值，A 为所有步骤之和，N 含重复向量。区域按 m64 合并，观察预算按原始 FFR 计。区域超限步数以原版 H 的 80% 为界。去重先保留每条向量的首次出现再重放。</p>
 <p>检出对象为主输入和门输出的单固定故障。新增检出不能抵消丢掉的原版故障。补救前漏检、补回后的最终结果分开报告。PodemQuest 改动组采用修订引擎和每故障 0.05 秒上限，原版保留原行为。oCASatpg 原版运行时间含额外导出核对。时间为墙钟时间，不能直接推出加速。</p>
@@ -5032,7 +5073,7 @@ function install(obj){
   safe.push({...r,id:safe.length+1})
  }
  if(safe.some(r=>!bases[r.engine+r.circuit]||r.faults!==bases[r.engine+r.circuit].faults))fail();
- refs=bases;data=safe;$('scope').options[3].hidden=!data.some(r=>r.batch==='custom');byID=new Map(data.map(r=>[r.id,r]));$('scope').value=data.some(r=>r.batch==='custom')?'custom':'all';$('chip').value='all';$('engine').value='all';
+ refs=bases;data=safe;$('scope').options[3].hidden=!data.some(r=>r.batch==='custom');byID=new Map(data.map(r=>[r.id,r]));$('grade').value='all';$('scope').value=data.some(r=>r.batch==='custom')?'custom':'all';$('chip').value='all';$('engine').value='all';
  briefInit();render();update(false)
 }
 $('import').onclick=()=>$('file').click();
@@ -5060,9 +5101,12 @@ function briefInit(){
  $('which').innerHTML=opt(Object.fromEntries(choices),'c1908_ocas');
  const mods=getSummary();
  const keep=mods.filter(r=>r.lost===0).length;
- const full=mods.filter(r=>score(r,baseline(r),'all')==='good').length;
- const compact=mods.filter(r=>{const b=baseline(r);return r.lost===0&&r.dedup_H<b.dedup_H&&r.dedup_P<=b.dedup_P&&r.dedup_A<=b.dedup_A&&r.unique<=b.unique}).length;
- for(const [key,value] of Object.entries({whole:full,distinct:compact,retain:keep})){
+ const dedup=r=>({...r,H:r.dedup_H,P:r.dedup_P,A:r.dedup_A,N:r.unique});
+ const full=mods.map(r=>assess(r,baseline(r)));
+ const compact=mods.map(r=>assess(dedup(r),dedup(baseline(r))));
+ for(const [key,grades] of Object.entries({whole:full,distinct:compact,retain:keep})){
+   const value=key==='retain'?keep:grades.filter(g=>g.tag==='good').length;
+   if(key!=='retain')$(key).querySelector('span').textContent='五项全过 '+grades.filter(g=>g.count===g.checks.length).length;
    $(key).querySelector('b').innerHTML=value+' <small>/ '+mods.length+'</small>'
  }
  $('sample').textContent='共 '+data.length+' 组 · '+choices.length+' 组原版';
@@ -5072,6 +5116,8 @@ function drawBars(){
  if(!data.length)return;
  const unique=$('protocol').value==='unique',k=$('measure').value,l=$('budget').value;
  $('whole').setAttribute('aria-pressed',String(!unique));$('distinct').setAttribute('aria-pressed',String(unique));
+ const grades=getSummary().map(r=>assess(project(r),project(baseline(r))));
+ $('summaryRate').innerHTML='<span>'+(unique?'去重后':'完整序列')+' · 按达标项数筛选</span>'+[['bad','红 0–2 项'],['warn','黄 3 项'],['good','绿 4–5 项']].map(([tag,title])=>'<button class="mark '+tag+'" data-tag="'+tag+'">'+title+' · '+grades.filter(g=>g.tag===tag).length+' 组</button>').join('');
  const [circuit,engine]=$('which').value.split('_');
  const b=project(refs[engine+circuit]);
  const rows=[b];
@@ -5083,21 +5129,26 @@ function drawBars(){
  $('what').textContent=(unique?'保序去重':'完整序列')+' · 自适应观察 + 反馈 · '+briefKeys[k];
  const html=[];
  for(const r of rows){
-  const tag=score(r,b,'all'),base=tag==='base',d=direction(r,b,k);
+  const g=assess(r,b),tag=g.tag,base=tag==='base',d=direction(r,b,k);
   const item=document.createElement('button');
-  const shade=base?'':d>0?'gain':d<0?'loss':'flat';
+  const shade=base?'':tag==='good'?'gain':tag==='warn'?'partial':'loss';
   const p=base?'原版':r[k]===b[k]?'持平':pct(r[k],b[k]);
-  const label=base?'基线':tag==='good'?'✓ 达标':'× 未达标';
+  const label=base?'基线':(r.lost?'⚠ ':'')+g.label;
   item.dataset.bar=r.id;
   item.title=reason(r,b);
   item.innerHTML='<span class="name">'+shortSelectors[r.selector]+'</span><span class="measure '+shade+'"><i style="width:'+100*r[k]/top+'%"></i></span><strong>'+fmt(r[k])+'</strong><span class="delta '+cls(d)+'">'+p+'</span><span class="flag '+tag+'">'+label+'</span>';
   item.onclick=()=>explain(byID.get(r.id));html.push(item)
  }
  $('bars').replaceChildren(...html);
- const count=rows.slice(1).filter(r=>score(r,b,'all')==='good').length;
  $('chartnote').textContent=rows.length===1?'此配置在当前数据里只有基线。':
- '综合达标 '+count+' / '+(rows.length-1)+'。保留原检出，H 降低，P、A 和 N 均不增加。'+(k==='total_s'?'时间按原记录展示，含验证，原版 oCASatpg 另含导出核对。':'条形颜色只比较所选指标。WSA 为逻辑活动量。');
+ '条形按五项综合着色，箭头只比较所选指标。保留原检出、H 降低、P 不增、A 不增、N 不增各计一项。'+(k==='total_s'?'时间按原记录展示，含验证，原版 oCASatpg 另含导出核对。':'WSA 为逻辑活动量。');
 }
+$('summaryRate').onclick=e=>{
+ const tag=e.target.closest('[data-tag]')?.dataset.tag;
+ if(!tag)return;
+ for(const id of ['scope','chip','engine'])$(id).value='all';
+ $('grade').value=tag;render();$('jump').click()
+};
 for(const id of ['measure','which','budget'])$(id).onchange=drawBars;
 for(const [id,v] of [['whole','full'],['distinct','unique']])$(id).onclick=()=>{$('protocol').value=v;render()};
 $('jump').onclick=()=>$('matrixtop').scrollIntoView({block:'start'});
